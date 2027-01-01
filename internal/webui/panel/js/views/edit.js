@@ -294,6 +294,14 @@ function setupReverseEditor(root, settings, tunnel) {
     const tr = field('transport').value;
     const throughput = root.querySelector('.sel[data-name="preset"] .selopt[data-value="throughput"]');
     if (throughput) throughput.hidden = tr !== 'kcp';
+    const finland = root.querySelector('.sel[data-name="preset"] .selopt[data-value="finland"]');
+    if (finland) finland.hidden = tr !== 'tcp';
+    if (tr !== 'tcp' && field('preset').value === 'finland') {
+      const menu = root.querySelector('.sel[data-name="preset"]');
+      menu.dataset.value = field('preset').value = 'custom';
+      menu.childNodes[0].textContent = 'Custom';
+      field('preset').dispatchEvent(new Event('change', { bubbles: true }));
+    }
     shapeForTransport(root, { ...settings, transport: tr }, tunnel);
     for (const [tab, cls] of [['Ports','ports'], ['Carrier','carrier'], ['Security','sec']]) {
       const pane = root.querySelector(`[data-tab="${tab}"]`);
@@ -361,9 +369,9 @@ function paintDescriptions(root, opts) {
   if (trDesc) { trDesc.textContent = entry?.desc || ''; trDesc.hidden = !entry?.desc; }
   if (prDesc) {
     const manual = !pr || pr === 'custom';
-    prDesc.textContent = manual ? 'مقادیر فعلی حفظ می‌شوند. برای تغییر دستی به Advanced و سپس Fine Tune بروید.' : preset?.desc || '';
+    prDesc.textContent = manual ? 'مقادیر فعلی حفظ می‌شوند. برای تغییر دستی به Advanced و سپس Fine Tune بروید.' : pr === 'finland' ? 'آزمایشی برای TCP معکوس، با ۴۸ اتصال آماده در کلاینت، TCP_NODELAY روشن و ضربان هر ۱۰ ثانیه. سرعت بیشتر تضمین نمی‌شود.' : preset?.desc || '';
     prDesc.dir = manual ? 'rtl' : 'auto';
-    prDesc.classList.toggle('ed-help', manual);
+    prDesc.classList.toggle('ed-help', manual || pr === 'finland');
     prDesc.hidden = !prDesc.textContent;
   }
 }

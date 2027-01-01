@@ -35,6 +35,7 @@ const (
 	PresetTurbo      = tunnelspec.PresetTurbo
 	PresetAggressive = tunnelspec.PresetAggressive
 	PresetThroughput = tunnelspec.PresetThroughput
+	PresetFinland    = tunnelspec.PresetFinland
 
 	// TelegramHost is the Telegram API endpoint the bot relay forwards to.
 	TelegramHost       = tunnelspec.TelegramHost

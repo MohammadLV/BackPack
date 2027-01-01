@@ -191,7 +191,7 @@ export function addView(ctx) {
         const t = chosen.transport || '';
         root.querySelectorAll('.rp').forEach(b => {
           const key = b.querySelector('.key2')?.textContent.trim();
-          const hide = key === 'throughput' && t !== 'kcp';
+          const hide = (key === 'throughput' && t !== 'kcp') || (key === 'finland' && t !== 'tcp');
           b.hidden = hide;
           if (hide && b.classList.contains('on')) {
             b.classList.remove('on');
@@ -910,7 +910,7 @@ export function addView(ctx) {
               ['No-delay', d.nodelay ? 'on' : 'off'],
             ].filter(c => c.length === 2);
           }
-          const label = p[0].toUpperCase() + p.slice(1);
+          const label = p === 'finland' ? 'Finland Custom' : p[0].toUpperCase() + p.slice(1);
           box.innerHTML = `<div class="rp-sets-h"><b>What ${esc(label)} sets</b>
               <small>${direct ? (chosen.carrier === 'pck' ? 'on PCK' : 'on this direct tunnel') : `on ${esc((chosen.transport || '').toUpperCase())}`} · change in ${direct && chosen.carrier === 'pck' ? 'PCK fine-tune' : 'Optional → Fine Tune'}</small></div>
             <div class="rp-sets-g">${cells.map(([k, v], i) =>
@@ -1134,13 +1134,14 @@ export function addView(ctx) {
         throughput: { icon: '<svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4.5-6"/><circle cx="12" cy="18" r="1.4"/></svg>',
           line: 'Bandwidth over steady ping', fits: 'udp + kcp + fec only', load: 3 },
       };
+      PRESET_ART.finland = { icon: PRESET_ART.turbo.icon, line: '48 ready connections', fits: 'TCP_NODELAY · experimental', load: 3 };
       function dressPresets() {
         root.querySelectorAll('.rp').forEach(b => {
           const v = (b.dataset.pre || b.querySelector('.key2')?.textContent || '').trim().toLowerCase();
           const a = PRESET_ART[v];
           if (!a || b.dataset.dressed) return;
           b.dataset.dressed = '1';
-          const label = v[0].toUpperCase() + v.slice(1);
+          const label = v === 'finland' ? 'Finland Custom' : v[0].toUpperCase() + v.slice(1);
           b.classList.add('rp2');
           b.innerHTML = `<span class="rp-ic">${a.icon}</span>
             <span class="rp-tx"><b>${label}${a.rec ? '<em>Recommended</em>' : ''}</b>

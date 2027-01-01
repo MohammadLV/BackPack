@@ -712,6 +712,9 @@ func specFromNew(n NewTunnel) (TunnelSpec, error) {
 	// Caught here rather than silently applied, for the reason given in the edit
 	// path: on a kernel-stack transport this profile's knobs would be written and
 	// then ignored.
+	if n.Preset == PresetFinland && (managed || s.Transport != "tcp") {
+		return s, fmt.Errorf("Finland Custom requires reverse TCP")
+	}
 	if !presetSuitsTransport(n.Preset, s.Transport) {
 		return s, fmt.Errorf("the %s preset applies to the udp+kcp+fec transport only, not %q",
 			presetLabel(n.Preset), s.Transport)
@@ -905,6 +908,9 @@ func (e TunnelEdit) editTransport(s *TunnelSpec) (bool, error) {
 	// source on a websocket one is a setting that looks live and is not, which
 	// is the hardest kind to debug.
 	clearForTransport(s)
+	if s.Preset == PresetFinland && t != "tcp" {
+		s.Preset = ""
+	}
 	return true, nil
 }
 
@@ -924,6 +930,9 @@ func (e TunnelEdit) editTuning(s *TunnelSpec, shown FineTune) (bool, error) {
 		// Refused rather than quietly applied: on a transport whose congestion
 		// control belongs to the kernel, every knob this profile changes would be
 		// written to the config and ignored, which looks like a setting that took.
+		if p == PresetFinland && selectedTransport(*s) != "tcp" {
+			return false, fmt.Errorf("Finland Custom requires reverse TCP")
+		}
 		if !presetSuitsTransport(p, string(s.Transport)) {
 			return false, fmt.Errorf("the %s preset applies to the udp+kcp+fec transport only, not %q",
 				presetLabel(p), s.Transport)

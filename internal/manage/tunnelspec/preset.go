@@ -42,6 +42,7 @@ const (
 	// worse still: every knob it changes belongs to the kernel's stack rather
 	// than to this process, so choosing it there would change nothing at all.
 	PresetThroughput = "throughput"
+	PresetFinland    = "finland"
 )
 
 // PresetOption is one preset as the setup and edit menus and the panel offer it.
@@ -59,6 +60,7 @@ var PresetOptions = []PresetOption{
 	{"Balance", "light on CPU and RAM — best for small or shared VPS", PresetBalance, false},
 	{"Turbo", "recommended — the tuned default for Iran to abroad links", PresetTurbo, false},
 	{"Aggressive", "highest speed and lowest ping — holds more connections, for strong servers", PresetAggressive, false},
+	{"Finland Custom", "experimental TCP profile with 48 client connections, TCP_NODELAY and a 10s heartbeat", PresetFinland, false},
 	{"Throughput", "maximum bandwidth for udp+kcp+fec — trades steady ping for speed", PresetThroughput, true},
 }
 
@@ -67,7 +69,7 @@ var PresetOptions = []PresetOption{
 // loading, and the transport check belongs where a choice is being made.
 func ValidPreset(p string) bool {
 	switch p {
-	case PresetBalance, PresetTurbo, PresetAggressive, PresetThroughput:
+	case PresetBalance, PresetTurbo, PresetAggressive, PresetFinland, PresetThroughput:
 		return true
 	}
 	return false
@@ -77,6 +79,9 @@ func ValidPreset(p string) bool {
 // Throughput is for the plain udp+kcp+fec transport alone — see the constant for
 // why the other KCP carriers are excluded rather than merely discouraged.
 func PresetSuitsTransport(preset, transport string) bool {
+	if preset == PresetFinland {
+		return transport == "tcp"
+	}
 	if preset != PresetThroughput {
 		return true
 	}
@@ -87,7 +92,7 @@ func PresetSuitsTransport(preset, transport string) bool {
 func PresetOptionsFor(transport string) []PresetOption {
 	out := PresetOptions[:0:0]
 	for _, o := range PresetOptions {
-		if o.KCPOnly && !PresetSuitsTransport(o.Value, transport) {
+		if !PresetSuitsTransport(o.Value, transport) {
 			continue
 		}
 		out = append(out, o)
@@ -461,6 +466,9 @@ func applyPlainDefaults(s *Spec) {
 func applyPlainPreset(s *Spec, preset string) {
 	applyPlainDefaults(s)
 	switch preset {
+	case PresetFinland:
+		s.ConnectionPool = 48
+		s.Heartbeat = 10
 	case PresetBalance:
 		if !isMux(s.Transport) {
 			s.ConnectionPool = 4
