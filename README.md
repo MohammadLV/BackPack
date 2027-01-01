@@ -63,6 +63,7 @@ This fork supports `encryption = "mtls"` on standalone reverse TCP. Install it o
 | Task | Panel path |
 | --- | --- |
 | Create | **Add a tunnel → Reverse → Tunnel → TCP → Encryption → Mutual TLS 1.3** |
+| Verify mTLS | Update both panels. Set the tunnel port, then copy the automatic exchange code to **Add tunnel → Kharej · Prepare mTLS** abroad. Trust it there and verify the signed reply in Iran. Only then create the tunnel and apply its setup link abroad. |
 | Edit | **Pencil → Security → Encryption**. Expand **Certificate exchange** to manage public certificates. |
 | Panel theme | Select **Appearance → Lagoon** for the turquoise LV Tunnel accent. The light and dark modes both support it. |
 | Custom VIP | Experimental reverse TCP preset with 48 client connections, TCP_NODELAY and a 10-second heartbeat. Encryption stays unchanged. |

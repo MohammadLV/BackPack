@@ -18,6 +18,7 @@ const attrs = ['aria-label','title','placeholder'];
 const oldAttrs = new WeakMap();
 // Only interpolate known numeric summaries. Never translate fragments of a command.
 const summaries = [
+  [/^Tunnel port · (\d+)$/, 'پورت تونل · $1'],
   [/^Happy New Year (\d{4})$/, 'سال نو میلادی $1 مبارک'],
   [/^(\d+) cores · load (.+)$/, '$1 هسته · بار $2'],
   [/^Peak (.+?) in the last (\d+) readings$/, 'اوج \u2066$1\u2069 در $2 نمونهٔ اخیر'],

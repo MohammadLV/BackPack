@@ -478,6 +478,11 @@ html[lang=fa] .dlg.add .rp2 .rp-load::after{content:"مصرف منابع";font-f
 .dlg.add .ed-cert input{direction:ltr;min-width:0;width:100%;font:12px ui-monospace,monospace}
 .dlg.add .ed-cert .ed-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .dlg.add .ed-cert button{min-height:36px}
+.dlg.add .lv-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.dlg.add .lv-flow :is(.ed-help,[role=status]){font-size:12px;line-height:1.75;color:var(--tx2);overflow-wrap:anywhere;white-space:normal}
+.dlg.add .lv-flow [role=status]{color:var(--ac);display:block}
+.dlg.add .lv-flow input{height:38px;padding:0 9px;border:1px solid var(--ln2);background:var(--s1);border-radius:8px}
+.dlg.add .lv-flow button{white-space:normal;height:auto;padding:6px 10px}
 .dlg.add .ed-cert button:disabled{opacity:.45;cursor:default}
 .dlg.add .ed-cert [role=status]:empty{display:none}
 .dlg.add .f3,.dlg.add .tg3 .tx,.dlg.add .rp-tx{min-width:0}

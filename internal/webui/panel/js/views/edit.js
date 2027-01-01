@@ -289,7 +289,7 @@ function setupReverseEditor(root, settings, tunnel) {
       ? 'Both servers verify each other’s certificates. An active tunnel does not require another exchange.'
       : 'Match encryption on both ends. Changing one side disconnects the tunnel.';
   }
-  function refresh() {
+  function refresh(auto = false) {
     const tr = field('transport').value;
     const throughput = root.querySelector('.sel[data-name="preset"] .selopt[data-value="throughput"]');
     if (throughput) throughput.hidden = tr !== 'kcp';
@@ -307,12 +307,12 @@ function setupReverseEditor(root, settings, tunnel) {
       root.querySelector('.ed-' + cls).hidden = !pane.querySelector('.f:not([hidden]), .tg:not([hidden])');
     }
     const mtls = tr === 'tcp' && field('tune.encryption').value === 'mtls';
-    showMTLS(root, picker, mtls, role);
+    showMTLS(root, picker, mtls, role, auto);
     render();
   }
   refresh();
   root.addEventListener('change', e => {
-    if (['transport','tune.encryption'].includes(e.target.name)) refresh();
+    if (['transport','tune.encryption'].includes(e.target.name)) refresh(true);
   });
   root.addEventListener('input', e => { if (e.target === map || e.target === port) render(); });
 }

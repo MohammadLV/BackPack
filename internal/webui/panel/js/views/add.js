@@ -13,7 +13,7 @@ import { $$, el, esc, dialogSubtitle } from '../lib/dom.js';
 import { isUp } from '../lib/tstate.js';
 import { NUMERIC } from '../lib/numeric.js';
 import * as api from '../api.js';
-import { showMTLS } from '../ui/mtls.js';
+import { clientExchange, serverExchange } from '../ui/exchange.js';
 import { explainFields, explainMethods, guideWizard } from '../ui/add-guide.js';
 import { setupLinkHTML, bindSetupLink } from '../ui/setuplink.js';
 import * as store from '../store.js';
@@ -41,6 +41,14 @@ export function addView(ctx) {
          the kharej side owns the address that is dialled. */
       const chosen = { side: 'server', direction: 'reverse', transport: null,
                        family: 0, carrier: 'pck', preset: null };
+
+      let exchange;
+      const needsExchange = () => chosen.direction !== 'direct' && chosen.transport === 'tcp'
+        && root.querySelector('input[name="tune.encryption"]')?.value === 'mtls';
+      function syncExchange() {
+        if (needsExchange()) exchange ??= serverExchange(root);
+        else { exchange?.dispose(); exchange = null; }
+      }
 
       /* The preset the form is already showing counts as chosen.
        *
@@ -164,7 +172,7 @@ export function addView(ctx) {
             if (enc.childNodes[0]) enc.childNodes[0].textContent = 'None';
           }
         }
-        showMTLS(root, enc, t === 'tcp' && enc?.nextElementSibling?.value === 'mtls', chosen.side);
+        syncExchange();
         // Speed: stripe where the transport carries it (manage.StripeTransports);
         // elsewhere it falls back to none.
         const speedOK = (opts.speed || []).includes(t);
@@ -607,6 +615,7 @@ export function addView(ctx) {
         // The token and the far end's address are the panel's business now.
         root.querySelectorAll('.tokgone, .addrgone').forEach(n => { n.hidden = true; });
         if (!direct) transportRows();
+        else syncExchange();
         paintRail();
 
         /* The spoof settings belong to the spoof carrier. They used to hang off
@@ -762,8 +771,51 @@ export function addView(ctx) {
 
       /* The numbered header moved with the step in the preview; it is wired to
          the same event the Back and Continue buttons raise. */
+      // Reject forward navigation before showing the result or posting a tunnel.
+      // Back and non-mTLS routes keep the normal wizard behavior.
+      let checking = false;
+      function returnToExchange(message) {
+        const steps = paneList();
+        steps.forEach((pane, i) => { pane.hidden = i !== 1; });
+        root.dispatchEvent(new CustomEvent('step', {detail:{at:1,of:steps.length}}));
+        exchange?.warn(message);
+      }
+      root.addEventListener('click', async ev => {
+        const next = ev.target.closest('#nextb');
+        if (!next || !needsExchange()) return;
+        const steps = paneList();
+        const at = steps.findIndex(s => !s.hidden);
+        if (at < 1 || at === steps.length - 1) return;
+        const receipt = exchange?.receipt();
+        if (receipt && at < steps.length - 2) return;
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if (!receipt) { returnToExchange(); return; }
+        if (checking) return;
+        checking = true;
+        next.disabled = true;
+        const port = root.querySelector('#aport').value.trim().split(':').pop().trim();
+        try {
+          const res = await api.tunnelMTLS({action:'verify',role:'server',port,peer:receipt});
+          if (!root.isConnected || steps[at].hidden || exchange?.receipt() !== receipt) return;
+          if (!res.verified) throw Error('Complete the mTLS exchange before continuing.');
+          steps[at].hidden = true;
+          steps[at+1].hidden = false;
+          root.dispatchEvent(new CustomEvent('step', {detail:{at:at+1,of:steps.length}}));
+        } catch (err) {
+          if (root.isConnected && !steps[at].hidden) returnToExchange(err.message);
+        } finally {
+          checking = false;
+          next.disabled = false;
+        }
+      }, true);
+
       root.addEventListener('step', ev => {
         const { at, of } = ev.detail;
+        if (at === of - 1 && needsExchange() && !exchange?.receipt()) {
+          returnToExchange();
+          return;
+        }
         if (skipEmpty(at)) return;
         lastStep = at;
         root.querySelectorAll('.steps .st2').forEach(x =>
@@ -1205,6 +1257,7 @@ export function addView(ctx) {
            it follows the choice. Above it, it came first, and its button sat
            flush against the card underneath (issue #218). */
         const link = side.querySelector('#linkGrp');
+        clientExchange(side);
         if (link) side.append(link);
         const swap = root.querySelector('.modeswap');
         const markKind = () => kind.querySelectorAll('[data-kind]').forEach(b =>
@@ -1336,6 +1389,10 @@ export function addView(ctx) {
           payload.transport = chosen.transport;
         }
         if (chosen.preset) payload.preset = chosen.preset;
+        if (needsExchange()) {
+          if (!exchange?.receipt()) throw Error('Complete the mTLS exchange before continuing.');
+          payload.mtlsReceipt = exchange.receipt();
+        }
 
         // Only this end: the other is built from its setup link.
         const r = chosen.direction === 'direct'
@@ -1344,7 +1401,7 @@ export function addView(ctx) {
         return { r, name: payload.name };
       }
 
-      ctx.setTeardown(close);
+      ctx.setTeardown(() => { exchange?.dispose(); close(); });
     },
   }).catch(oops);
 }

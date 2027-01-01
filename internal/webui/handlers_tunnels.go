@@ -7,7 +7,9 @@ import (
 	"strings"
 
 	"github.com/backpack/backpack/internal/manage"
+	"github.com/backpack/backpack/internal/manage/spec"
 	"github.com/backpack/backpack/internal/manage/tunnelspec"
+	"github.com/backpack/backpack/internal/mtls"
 	"github.com/backpack/backpack/internal/node"
 )
 
@@ -94,11 +96,25 @@ func (s *server) handleTunnelDefaults(w http.ResponseWriter, r *http.Request) {
 func (s *server) handleTunnelCreate(w http.ResponseWriter, r *http.Request) {
 	// The HTTPS transports name the address Kharej dials in their private
 	// certificate: the one this panel was reached on, as the setup link uses.
-	create := func(n manage.NewTunnel) (string, bool, error) {
+	type wizardTunnel struct {
+		manage.NewTunnel
+		Receipt string `json:"mtlsReceipt"`
+	}
+	create := func(form wizardTunnel) (string, bool, error) {
+		n := form.NewTunnel
+		if n.Role == "server" && n.Tune != nil && strings.EqualFold(strings.TrimSpace(n.Tune.Encryption), "mtls") {
+			bind, err := spec.ParseTunnelBind(n.TunnelPort)
+			if err != nil {
+				return "", false, err
+			}
+			if err := mtls.Confirm(mtls.Root, bind.Port, form.Receipt, false); err != nil {
+				return "", false, err
+			}
+		}
 		n.Host = panelHost(r)
 		return manage.CreateTunnel(n)
 	}
-	serveCreate(w, r, create, func(n manage.NewTunnel) string { return n.Name })
+	serveCreate(w, r, create, func(n wizardTunnel) string { return n.Name })
 }
 
 // handleTunnelSettings serves one tunnel's editable settings, for filling the

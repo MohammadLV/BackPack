@@ -34,6 +34,26 @@ func serveMTLS(root string, w http.ResponseWriter, r *http.Request) {
 	var pub strings.Builder
 	local := []string{"public", req.Role, req.Port}
 	switch req.Action {
+	case "offer", "reply", "confirm", "verify":
+		var code string
+		var err error
+		switch {
+		case req.Action == "offer" && req.Role == "server":
+			code, err = mtls.Offer(root, req.Port)
+		case req.Action == "reply" && req.Role == "client":
+			code, err = mtls.Reply(root, req.Port, req.Peer)
+		case (req.Action == "confirm" || req.Action == "verify") && req.Role == "server":
+			err = mtls.Confirm(root, req.Port, req.Peer, req.Action == "confirm")
+		default:
+			http.Error(w, "Invalid exchange role", http.StatusBadRequest)
+			return
+		}
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		writeJSON(w, map[string]any{"code": code, "verified": req.Action == "confirm" || req.Action == "verify"})
+		return
 	case "identity":
 		err := mtls.Command(root, local, &pub)
 		if errors.Is(err, os.ErrNotExist) {

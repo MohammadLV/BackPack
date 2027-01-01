@@ -2,7 +2,7 @@
 
 [LV Tunnel installation and updates](../../../docs/install.md) · [راهنمای فارسی](../../../README_FA.md) · [TODO](../../../TODO.md)
 
-Select English or فارسی in the header or on either sign-in screen. The panel stores the choice in `bp_lang` for the current origin. The wizard uses `js/ui/add-guide.js` for field help and port previews. Pair new English labels with their Persian text in `js/lib/persian.js`. Keep protocol identifiers, command output and submitted values independent of translated labels. The pencil editor groups encryption under **Security**. Both screens share `js/ui/mtls.js`. When changing options, update the hints, the three top-level READMEs and the [mTLS guide](../../../docs/reverse-mtls.md).
+Select English or فارسی in the header or on either sign-in screen. The panel stores the choice in `bp_lang` for the current origin. The wizard uses `js/ui/add-guide.js` for field help and port previews. Pair new English labels with their Persian text in `js/lib/persian.js`. Keep protocol identifiers, command output and submitted values independent of translated labels. The pencil editor groups encryption under **Security**. The wizard uses `js/ui/exchange.js` for signed replies. The editor uses `js/ui/mtls.js` for manual certificate exchange. When changing options, update the hints, the three top-level READMEs and the [mTLS guide](../../../docs/reverse-mtls.md).
 
 The web UI the Go binary serves at `/panel/`. It is plain ES modules and plain
 CSS — no build step, no bundler, no dependencies. What is in this directory is
