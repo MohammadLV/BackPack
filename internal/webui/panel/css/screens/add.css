@@ -449,3 +449,49 @@ body[data-t][data-accent] .dlg.add .rp2.on .rp-load i.on{background:var(--ac)}
 .dlg.add .rp-sets-g span{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:var(--dim)}
 .dlg.add .rp-sets-g b{display:block;font-size:14px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){ .dlg.add .rp-sets-g > div{animation:none} }
+
+/* Persian guidance stays separate from technical identifiers and input values. */
+.dlg.add .guide-toggle{font:12px/1.6 Tahoma,sans-serif;border-radius:9px;border:1px solid var(--ln2);padding:6px 10px;background:var(--sunk);color:var(--mu);cursor:pointer;white-space:nowrap}
+.dlg.add .guide-toggle[aria-pressed=true]{color:var(--tx);background:var(--s3)}
+.dlg.add .guide-toggle[aria-pressed=true]::before{content:"✓";margin-left:5px;color:var(--ok)}
+.dlg.add #dlgSub{text-align:left}
+.dlg.add .add-fa,.dlg.add [lang=fa]:not(.guide-toggle),.dlg.add #dirnote{font-family:Tahoma,sans-serif;letter-spacing:normal;line-height:1.9}
+.dlg.add .add-fa,.dlg.add #dirnote,.dlg.add .ed-help,.dlg.add .typegrp [lang=fa]{text-align:right;direction:rtl;font-size:12px;color:var(--tx2);white-space:normal;overflow-wrap:anywhere}
+.dlg.add .add-fa{margin-top:5px}
+.dlg.add .dr2b > .add-fa{padding:0 12px 12px;margin-top:-4px;cursor:default}
+.dlg.add .add-fa:has(+ #trlist){margin-block:9px}
+.dlg.add #dirnote{max-width:none}
+.dlg.add .add-fa:empty{display:none}
+.dlg.add .rp2 .rp-load::after{content:"مصرف منابع";font-family:Tahoma,sans-serif}
+.dlg.add .guide-toggle:focus-visible,.dlg.add summary:focus-visible{outline:2px solid var(--ac,var(--tx));outline-offset:2px}
+.dlg.add .trgrid button:has(.add-fa){display:block;min-width:0;height:auto}
+.dlg.add .trgrid button.rp2:has(.add-fa){display:grid}
+.dlg.add .trgrid .add-fa{font-size:11.5px}
+.dlg.add .sel4opt:has(.add-fa){white-space:normal;overflow:visible}
+.dlg.add .sel4opt .add-fa{font-size:11.5px;margin-top:2px}
+.dlg.add .add-section{font-size:13px;padding-top:12px;margin:4px 0 10px;border-top:1px solid var(--ln);color:var(--tx);text-align:right}
+.dlg.add:not(.help-off) [data-explained] > .hint:not(.warn),.dlg.add:not(.help-off) [data-explained] .tx > span:not(.warn),.dlg.add:not(.help-off) .rp2 .rp-line,.dlg.add:not(.help-off) .rp2 .rp-tx small,.dlg.add.help-off .add-fa{display:none}
+.dlg.add .ed-cert{font-size:13px;border:1px solid var(--ln2);margin-top:12px;padding:12px;border-radius:11px;background:var(--field)}
+.dlg.add .ed-cert summary{direction:rtl;text-align:right;cursor:pointer;color:var(--tx);font:13px/1.7 Tahoma,sans-serif}
+.dlg.add .ed-cert [data-mtls]{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.dlg.add .ed-cert input{direction:ltr;min-width:0;width:100%;font:12px ui-monospace,monospace}
+.dlg.add .ed-cert .ed-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.dlg.add .ed-cert button{min-height:36px}
+.dlg.add .ed-cert button:disabled{opacity:.45;cursor:default}
+.dlg.add .ed-cert [role=status]:empty{display:none}
+.dlg.add .f3,.dlg.add .tg3 .tx,.dlg.add .rp-tx{min-width:0}
+.dlg.add .port-preview>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--tx2);font-size:12px;margin-top:8px}
+.dlg.add .port-preview code{overflow-wrap:anywhere}
+.dlg.add .port-preview small{margin-left:auto;color:var(--wr);font-size:12px}
+.dlg.add .step [hidden]{display:none!important}
+.dlg.add .guide-toggle:hover{border-color:var(--tx2)}
+.dlg.add .typegrp .ch4{height:auto}
+@media(max-width:540px){
+  .dlg.add .dh .fl{display:none}
+  .dlg.add .dh{gap:8px;padding-inline:12px}
+  .dlg.add .guide-toggle{padding:6px;font-size:11px}
+  .dlg.add .steps{padding-inline:12px}
+  .dlg.add .here-card .here-flag{display:none}
+  .dlg.add .kindgrp .ch4 .ic4{display:none}
+  .dlg.add .kindgrp .ch4{padding:12px}
+}

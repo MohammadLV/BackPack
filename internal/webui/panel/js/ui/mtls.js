@@ -70,7 +70,8 @@ export function showMTLS(root, picker, enabled, role) {
   panel.disposeMTLS = () => port.removeEventListener('input', reset);
   panel.append(el('div', { class: 'hint', text: 'Exchange public certificates over a trusted channel. Keys stay on each server. Trust is saved immediately for this port.' }),
     create, local, peer, trust, status);
-  if (picker.dataset?.name !== 'tune.encryption') { row.append(panel); return; }
+  const creating = picker.id === 'ft-encryption';
+  if (!creating && picker.dataset?.name !== 'tune.encryption') { row.append(panel); return; }
   const fold = el('details', {class:'ed-cert'});
   const other = role === 'server' ? 'خارج' : 'ایران';
   const help = text => el('div', {class:'ed-help',dir:'rtl',lang:'fa',text});
@@ -79,7 +80,11 @@ export function showMTLS(root, picker, enabled, role) {
     el('div', {class:'ed-actions'}, create, copy), local,
     help('گواهی عمومی سرور ' + other + ' را وارد کنید. ثبت اعتماد فوری است و با لغو ویرایش برنمی‌گردد.'),
     peer, trust, status);
-  fold.append(el('summary', {text:'Certificate exchange'}), panel);
+  if (creating) {
+    fold.open = true;
+    panel.prepend(help('لینک راه‌اندازی فقط حالت رمزنگاری را منتقل می‌کند. روی سرور خارج هم باید گواهی همین پورت را ثبت کنید.'));
+  }
+  fold.append(el('summary', {text:creating ? 'تبادل گواهی‌های mTLS' : 'Certificate exchange'}), panel);
   row.append(fold);
   const dispose = panel.disposeMTLS;
   panel.disposeMTLS = () => { dispose(); fold.remove(); };

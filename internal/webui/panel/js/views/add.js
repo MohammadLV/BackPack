@@ -13,6 +13,7 @@ import { isUp } from '../lib/tstate.js';
 import { NUMERIC } from '../lib/numeric.js';
 import * as api from '../api.js';
 import { showMTLS } from '../ui/mtls.js';
+import { explainFields, explainMethods, guideWizard } from '../ui/add-guide.js';
 import { setupLinkHTML, bindSetupLink } from '../ui/setuplink.js';
 import * as store from '../store.js';
 import { openScreen } from '../ui/screen.js';
@@ -253,6 +254,7 @@ export function addView(ctx) {
         try { d = (await api.nativeOptions(c.value)).defaults || {}; } catch (e) { oops(e); }
         if (nativePainted !== c.value) return;
         pane.querySelector('.nbody').innerHTML = nativeRows(nativeFields(c.value, c, d));
+        explainFields(pane);
         pane.querySelector('.ndesc').textContent = c.desc || '';
       }
       async function paintCarriers() {
@@ -269,6 +271,7 @@ export function addView(ctx) {
             <span class="tn2"><b>${esc(c.label)}</b>
             <span class="key2">${esc(c.value)}</span>${needsRoot}</span></button>`;
         }).join('');
+        explainMethods(grid);
         chosen.carrier = carriers[0].value;
         if (!root.querySelector('#nativepane')) {
           grid.closest('.grp3').insertAdjacentHTML('afterend', `<div class="grp3" id="nativepane" hidden>
@@ -290,6 +293,7 @@ export function addView(ctx) {
             <span class="tn2"><b>${esc(e.label)}</b>
             <span class="key2">${esc(e.value)}</span>${root2}</span></button>`;
         }).join('');
+        explainMethods(list);
         chosen.transport = fam.entries[0]?.value || null;
         applyFields();
         applyPresets();
@@ -535,8 +539,8 @@ export function addView(ctx) {
            under "Reverse — the kharej server dials in to Iran". */
         const note = root.querySelector('#dirnote');
         if (note) note.textContent = direct
-          ? 'Direct — this server dials out.'
-          : 'Reverse: the kharej dials in.';
+          ? 'روش اتصال مستقیم را بر اساس امکانات دو سرور انتخاب کنید.'
+          : 'در اتصال معکوس، سرور خارج به ایران وصل می‌شود.';
         if (direct) suggestDirect(chosen.side);
 
         /* "server" is the Iran side, "client" the kharej side — the words the
@@ -963,7 +967,10 @@ export function addView(ctx) {
             try {
               const r = await api.tunnelSuggest();
               const field = wrap.querySelector('input[name="tunnelPort"]');
-              if (field && r.port) field.value = r.port;
+              if (field && r.port) {
+                field.value = r.port;
+                field.dispatchEvent(new Event('input', { bubbles:true }));
+              }
             } catch (e) { oops(e); }
           });
         }));
@@ -1177,18 +1184,18 @@ export function addView(ctx) {
         const kind = el('div', { class: 'typegrp' });
         kind.innerHTML = `<div class="here-card">
             <span class="here-flag"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
-            <div><b>Iran — this server</b><small>Paste its one line on the kharej.</small></div></div>
-          <div class="lede2 kindq">How do they connect?</div>
+            <div><b>Iran · راه‌اندازی از ایران</b><small dir="rtl" lang="fa">ساخت تونل را از ایران شروع کنید. روی سرور خارج، لینک راه‌اندازی را در بخش پایین وارد کنید.</small></div></div>
+          <div class="lede2 kindq" dir="rtl" lang="fa">ارتباط بین دو سرور چگونه برقرار شود؟</div>
           <div class="grp3 kindgrp"><div class="choices">
             <button type="button" class="ch4" data-kind="rev">
               <span class="ic4"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></span>
               <b>Reverse<span class="rec">Usual</span></b>
-              <i>Kharej dials in. Try this first.</i>
+              <i lang="fa" dir="rtl">خارج به ایران وصل می‌شود. برای تونل معکوس با mTLS این گزینه را انتخاب کنید.</i>
               <div class="diagram"><span class="route"><span>kharej</span><i class="rt"></i><span>Iran</span></span></div></button>
             <button type="button" class="ch4" data-kind="dir">
               <span class="ic4"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></span>
               <b>Direct</b>
-              <i>This server dials out. If reverse is filtered.</i>
+              <i lang="fa" dir="rtl">اتصال مستقیم یا شبکهٔ خصوصی بین دو سرور. جهت اتصال به روش انتخابی بستگی دارد.</i>
               <div class="diagram"><span class="route"><span>Iran</span><i class="rt"></i><span>kharej</span></span></div></button>
           </div></div>`;
         side.append(kind);
@@ -1245,6 +1252,7 @@ export function addView(ctx) {
         applyShape();
       }
       stageSingle();
+      guideWizard(root);
       reveal();
 
       /* The token, made here.
