@@ -13,7 +13,7 @@ Run as root on Linux amd64 with systemd. This build excludes PCK. Use this insta
 bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
-The installer backs up existing settings and restarts the active panel only. See [certificate setup](docs/reverse-mtls.md) before changing a tunnel. [Matching source](https://github.com/MohammadLV/BackPack/tree/a9292d4cda520c30e3242d15de2afabb9daa15c5) was built with Go 1.26.12 using `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -tags netgo,osusergo -ldflags '-s -w' .`.
+The installer backs up existing settings and restarts the active panel only. See [certificate setup](docs/reverse-mtls.md) before changing a tunnel. [Matching source](https://github.com/MohammadLV/BackPack/tree/cd4eb5bbcac085c4e25d48f2afd2a50421a3145c) was built with Go 1.26.12 using `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -tags netgo,osusergo -ldflags '-s -w' .`.
 
 ## Documentation
 
