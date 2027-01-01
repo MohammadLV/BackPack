@@ -98,23 +98,15 @@ Scrap — для TCP), а для TCP и TCP Mux — [Stripe](docs/speed.md).
 
 ## 1. Установка
 
-> Приведённый ниже установщик загружает релиз исходного проекта. Для mTLS соберите эту ветку в Linux с Go 1.26.12 или новее командой `go build -mod=readonly -o ./backpack .` из корня репозитория. Установите полученный файл на обоих узлах.
-
-На обоих серверах:
+Запустите от root на обоих серверах Linux amd64 с systemd. Сборка не включает PCK.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/AminMGMT/BackPack/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
 ```
 
-Затем:
+Установщик проверяет файл, сохраняет настройки и перезапускает только активную панель. Для меню используйте `sudo backpack`. [Настройка mTLS](docs/reverse-mtls.md).
 
-```bash
-sudo backpack
-```
-
-Установщик скачивает релиз для архитектуры сервера, проверяет опубликованную контрольную сумму, устанавливает программу и открывает CLI.
-
-Сейчас поддерживаются следующие архитектуры релизов:
+Следующие архитектуры относятся только к релизам исходного проекта.
 
 ```text
 x86_64  → amd64

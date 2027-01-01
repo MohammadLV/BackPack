@@ -3,6 +3,8 @@
 Unofficial reverse TCP mTLS build. Based on BackPack by Amin Mohammadi (AminMGMT)
 https://github.com/AminMGMT/BackPack
 
+## One-command installation · [راهنمای فارسی](README_FA.md)
+
 Run as root on Linux amd64 with systemd. This build excludes PCK. Use this installer for the fork. The upstream update channel can replace it with a build without mTLS.
 
 ```bash
@@ -107,23 +109,15 @@ Scrap on TCP), and TCP and TCP Mux take [Stripe](docs/speed.md).
 
 ## 1. Install
 
-> The installer below downloads an upstream release. For mTLS, build this branch on Linux with Go 1.26.12 or later using `go build -mod=readonly -o ./backpack .` from the repository root. Deploy the resulting binary on both hosts.
-
-On both servers:
+Run as root on both Linux amd64 servers with systemd. This fork excludes PCK.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/AminMGMT/BackPack/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
 ```
 
-Then:
+The installer verifies the binary, backs up existing settings and restarts only the active panel. Run `sudo backpack` to open the menu. [Configure mTLS separately](docs/reverse-mtls.md).
 
-```bash
-sudo backpack
-```
-
-The installer downloads the release for the server architecture, verifies its published checksum, installs it and opens the CLI.
-
-Supported release architectures currently include:
+The following architectures apply to upstream releases only.
 
 ```text
 x86_64  → amd64

@@ -1,5 +1,11 @@
 # Installing Backpack
 
+Install LV Tunnel on both Linux amd64 hosts as root. This build excludes PCK. The upstream instructions below install a different build without this mTLS option.
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+```
+
 ## The normal way
 
 One command as root on the VPS:

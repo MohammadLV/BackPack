@@ -2,7 +2,17 @@
 
 <p align="center"><img src="img/image.png" alt="BackPack" width="100%"></p>
 
-# بک‌پک 🎒
+# LV Tunnel
+
+**نصب تک‌دستوری نسخهٔ mTLS روی لینوکس amd64 با کاربر root**
+
+</div>
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+```
+
+<div dir="rtl">
 
 <p align="center">
   <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/AminMGMT/BackPack?logo=go&label=Go"></a>
@@ -52,20 +62,17 @@
 
 ## نصب
 
-> اسکریپت زیر نسخهٔ منتشرشدهٔ پروژهٔ اصلی را نصب می‌کند. برای استفاده از mTLS، در لینوکس با Go نسخهٔ 1.26.12 یا جدیدتر، دستور `go build -mod=readonly -o ./backpack .` را در پوشهٔ اصلی این شاخه اجرا کنید. فایل خروجی را روی هر دو سرور نصب کنید.
-
-فقط یک دستور با کاربر root روی VPS. آرشیو ریلیز مخصوص معماری سرورت را دانلود
-می‌کند، **با چک‌سام منتشرشده تأیید می‌کند**، نصب می‌کند و خودش منو را باز می‌کند:
+برای نصب یا به‌روزرسانی نسخهٔ دارای mTLS، دستور زیر را با کاربر root روی هر دو سرور اجرا کنید. این نسخه برای Linux amd64 با systemd ساخته شده و از PCK پشتیبانی نمی‌کند.
 
 </div>
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/AminMGMT/BackPack/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
 ```
 
 <div dir="rtl">
 
-دفعات بعد هر وقت خواستی با `sudo backpack` بازش کن.
+نصاب صحت فایل را بررسی می‌کند، از تنظیمات موجود پشتیبان می‌گیرد و فقط پنل فعال را دوباره راه‌اندازی می‌کند. برای باز کردن منو از `sudo backpack` استفاده کنید. برای فعال‌سازی رمزنگاری داخلی، [راهنمای mTLS](docs/reverse-mtls.md) را ببینید. به‌روزرسانی از پروژهٔ اصلی ممکن است این قابلیت را حذف کند.
 
 > **سرور به اینترنت دسترسی ندارد؟** یک مسیر نصب آفلاین کامل وجود دارد — فقط یک
 > آرشیو را کپی کن. build از سورس هم به‌عنوان راه دوم کار می‌کند.
