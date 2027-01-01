@@ -1,6 +1,6 @@
 # LV Tunnel
 
-[English](README.md) · [فارسی](README_FA.md) · [TODO](TODO.md)
+[English](README.md) · [فارسی](README_FA.md) · [TODO](TODO.md) · [История изменений](CHANGELOG.md) · [Проверка версии панели и значка вкладки](docs/updates.md#verify-the-running-panel)
 
 Для установки и обновления этой сборки используйте [установщик форка](install-mtls.sh) на обоих серверах Linux amd64 с systemd. Сборка не включает PCK. Обновление из основного проекта может заменить её версией без mTLS.
 

@@ -1,10 +1,12 @@
-# Installing Backpack
+# Installing LV Tunnel
 
 Install LV Tunnel on both Linux amd64 hosts as root. This build excludes PCK. The upstream instructions below install a different build without this mTLS option.
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
+
+If the panel runs a separate executable, [check its path](updates.md#verify-the-running-panel) before updating. The installer replaces `/usr/local/bin/backpack` only.
 
 ## Offline LV Tunnel
 
@@ -116,6 +118,12 @@ installed. [More](updates.md).
 <div dir="rtl">
 
 ## خلاصهٔ فارسی
+
+### نصب LV Tunnel
+
+برای نصب یا به‌روزرسانی روی Linux amd64 دستور ابتدای صفحه را با کاربر root اجرا کن. برای [نصب آفلاین](#offline-lv-tunnel) نصاب و بسته را از یک کامیت بگیر. اگر پنل فایل اجرایی جدا دارد، اول [مسیر اجرای پنل](updates.md#lv-fa) را بررسی کن.
+
+### نصب نسخهٔ اصلی BackPack
 
 **نصب عادی:** یک دستور با کاربر root روی سرور — آرشیو ریلیز مخصوص معماری سرور را
 دانلود می‌کند، با چک‌سام منتشرشده **تأیید** می‌کند، نصب می‌کند و خودش منو را باز

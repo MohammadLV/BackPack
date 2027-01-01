@@ -2,7 +2,7 @@
 
 # LV Tunnel
 
-[کارهای انجام‌شده و باقی‌مانده](TODO.md) · [English](README.md) · [Русский](README_RU.md)
+[پیگیری کارها](TODO.md) · [تغییرات](CHANGELOG.md) · [بررسی نسخه و آیکون تب](docs/updates.md#lv-fa) · [English](README.md) · [Русский](README_RU.md)
 
 **نصب تک‌دستوری نسخهٔ mTLS روی لینوکس amd64 با کاربر root**
 

@@ -1,10 +1,28 @@
 # Updates & rollback
 
-**LV Tunnel** — rerun the [fork installer](install.md) on both hosts. Keep the backup path printed on each host. The upstream updater described below may replace the fork with a binary that cannot load `encryption = "mtls"`.
+For LV Tunnel, check the active executable below before running the [fork installer](install.md) on each host. Keep the backup path printed during installation. Installing an upstream binary can remove support for `encryption = "mtls"`.
 
-## Upstream release channel
+## Verify the running panel
 
-The **Update** menu detects a newer GitHub release and installs the prebuilt
+Run these read-only commands as root on each host while the panel is active.
+
+```bash
+pid=$(systemctl show backpack-webui.service -p MainPID --value)
+if [ "${pid:-0}" -gt 0 ]; then
+  readlink "/proc/$pid/exe"
+  sha256sum "/proc/$pid/exe"
+else
+  echo "Panel is not running"
+fi
+```
+
+Compare the SHA-256 with `hash=` in the [installer](../install-mtls.sh) from the intended commit. The installer updates `/usr/local/bin/backpack`. A service pinned to a separate executable keeps using that file. Check its service configuration before updating. The base version alone cannot identify a fork build.
+
+If a tab still has an old icon, open the same panel URL in a private tab. Compare the responses for `icon.svg` and `icons/icon-192.png` under the panel’s base path. Both allow seven days of caching. If a fresh tab shows the LV logo, close the old tab and reopen the panel. A stale tab alone does not justify restarting tunnels.
+
+## Release channel
+
+The **Update** menu checks GitHub releases for the configured repository. A new commit on `main` does not automatically create a release. The release installer expects the prebuilt
 `backpack_linux_<arch>.tar.gz`.
 
 ## How it downloads
@@ -71,7 +89,17 @@ release-based.
 
 <div dir="rtl">
 
+<a id="lv-fa"></a>
+
 ## خلاصهٔ فارسی
+
+### بررسی نسخه و آیکون LV Tunnel
+
+روی هر سرور [دستورهای بررسی نسخه](#verify-the-running-panel) را با کاربر root اجرا کن. هش فایل در حال اجرا را با مقدار `hash=` در نصاب همان کامیت مقایسه کن. نصاب فقط `/usr/local/bin/backpack` را جایگزین می‌کند. اگر پنل از فایل دیگری اجرا می‌شود، به‌روزرسانی این مسیر برای تغییر نسخهٔ پنل کافی نیست.
+
+اگر آیکون تب قدیمی است، همان آدرس را در تب ناشناس باز کن. مرورگر می‌تواند آیکون را هفت روز نگه دارد. اگر لوگوی LV در تب ناشناس درست است، تب قدیمی را ببند و پنل را دوباره باز کن. نیازی به ری‌استارت تونل‌ها نیست.
+
+### به‌روزرسانی از کانال انتشار
 
 منوی **Update** ریلیز جدیدتر گیت‌هاب را پیدا و نصب می‌کند.
 

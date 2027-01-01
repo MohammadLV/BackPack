@@ -1,5 +1,7 @@
 // English UI copy is the lookup key. Protocol identifiers and form values stay unchanged.
 export const persian = {
+  "give a host name or IP address and a port from 1 to 65535": "نام میزبان یا آدرس IP و یک پورت بین ۱ تا ۶۵۵۳۵ وارد کنید.",
+  "an analysis is already running": "یک تحلیل در حال اجراست.",
   "Kharej · Prepare mTLS": "خارج · آماده‌سازی mTLS",
   "Paste the Iran exchange code": "کد تبادل ایران را وارد کنید",
   "Signed reply": "پاسخ امضاشده",

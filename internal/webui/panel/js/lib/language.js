@@ -1,3 +1,4 @@
+import { pathFa } from './path-fa.js';
 import { persian } from './persian.js';
 
 // Keep the original labels available to screens that still bind actions by
@@ -49,7 +50,12 @@ export function translate(s, fa) {
 function paint(node, fa) {
   if (node.nodeType === 3) {
     const source = original(node);
-    const rendered = translate(source, fa);
+    let rendered = translate(source, fa);
+    if (fa && node.parentElement?.closest('.pa')) {
+      const key = source.trim();
+      const localized = pathFa(key);
+      if (localized !== key) rendered = source.replace(key, () => localized);
+    }
     if (rendered !== node.data) {
       if (fa) originals.set(node, { source, rendered });
       else originals.delete(node);

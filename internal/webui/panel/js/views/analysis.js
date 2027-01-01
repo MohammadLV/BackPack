@@ -15,6 +15,7 @@ import { $, $$, esc, copyText, flashCopied } from '../lib/dom.js';
 import * as api from '../api.js';
 import * as store from '../store.js';
 import { oops } from '../ui/toast.js';
+import { pathReportFa } from '../lib/path-fa.js';
 import { clockSVG } from '../ui/dial.js';
 
 const ICON = {
@@ -52,12 +53,12 @@ export function analysisView(ctx) {
     <div class="ct-duo">
       <section class="tl-card ct-l" id="paLeft"></section>
       <section class="tl-card ct-r">
-        <div class="ct-rh"><div class="ct-rt"><b>Measurements</b><small id="paFar"></small></div></div>
+        <div class="ct-rh"><div class="ct-rt"><b>Measurements</b><small id="paFar" translate="no"></small></div></div>
         <div class="ct-list" id="paList"></div>
         <div class="ct-rf" id="paFoot" hidden>
           <label class="pa-mask"><input type="checkbox" id="paMask" checked> Hide IPs</label>
           <span class="sp"></span>
-          <button class="tl-btn" id="paCopy">Copy report</button>
+          <button class="tl-btn" id="paCopy" data-label="Copy report">Copy report</button>
         </div>
       </section>
     </div>
@@ -79,7 +80,7 @@ export function analysisView(ctx) {
       const was = list.findIndex(t => t.host === last.host && t.port === last.port);
       chosen = !list.length ? -1 : was < 0 ? 0 : was;
     }
-    const option = (i, name, sub) => `<button type="button" data-i="${i}" class="${chosen === i ? 'on' : ''}" aria-pressed="${chosen === i}">
+    const option = (i, name, sub) => `<button type="button" data-i="${i}" ${i >= 0 ? 'translate="no"' : ''} class="${chosen === i ? 'on' : ''}" aria-pressed="${chosen === i}">
       <b>${esc(name)}</b><small>${esc(sub)}</small></button>`;
     return `<div class="ct-l-in fade">
       <span class="ct-kick">Far end</span>
@@ -99,7 +100,7 @@ export function analysisView(ctx) {
     <div class="ct-clock" id="paClock">${clockSVG()}
       <div class="ck-read"><b id="paCount"></b><small>of ${STEPS.length}</small></div></div>
     <div class="ct-wtitle"><b id="paStep"></b><i class="ct-dots"><i></i><i></i><i></i></i></div>
-    <p class="ct-wsub">${esc(v.host)}:${esc(v.port)} · about 30 s</p>
+    <p class="ct-wsub"><bdi translate="no">${esc(v.host)}:${esc(v.port)}</bdi> · <span>about 30 s</span></p>
   </div>`;
 
   const donePane = v => {
@@ -156,7 +157,7 @@ export function analysisView(ctx) {
         <span class="st">${WORD[c.status] || ''}</span>`;
       return (c.evidence || []).length
         ? `<details class="pa-check ${tone}"><summary class="pa-row ${tone}">${head}</summary>
-            <div class="pa-ev">${c.evidence.map(e => `<code>${esc(e)}</code>`).join('')}</div></details>`
+            <div class="pa-ev">${c.evidence.map(e => `<span>${esc(e)}</span>`).join('')}</div></details>`
         : `<div class="pa-row ${tone}">${head}</div>`;
     }).join('');
   };
@@ -213,7 +214,9 @@ export function analysisView(ctx) {
     if (e.target.id === 'paPort') typed.port = e.target.value;
   });
   $('#paCopy', view).addEventListener('click', e => {
-    copyText(maskBox.checked ? last.textMasked : last.text);
+    const text = maskBox.checked ? last.textMasked : last.text;
+    if (!text) return;
+    copyText(document.documentElement.lang === 'fa' ? pathReportFa(text) : text);
     flashCopied(e.currentTarget);
   });
 

@@ -3,7 +3,7 @@
 Unofficial reverse TCP mTLS build. Based on BackPack by Amin Mohammadi (AminMGMT)
 https://github.com/AminMGMT/BackPack
 
-[فارسی](README_FA.md) · [Русский](README_RU.md) · [TODO](TODO.md)
+[فارسی](README_FA.md) · [Русский](README_RU.md) · [TODO](TODO.md) · [Changelog](CHANGELOG.md) · [Check the panel version and tab icon](docs/updates.md#verify-the-running-panel)
 
 ## One-command installation and updates
 

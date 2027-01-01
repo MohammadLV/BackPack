@@ -1,6 +1,21 @@
 # Changelog
 
-All notable changes to Backpack are documented here.
+## LV Tunnel — Persian path analysis (2027-01-01)
+
+- Persian path analysis now covers progress, findings, advice, measurements and copied reports. Switching languages keeps expanded measurements open. Copying respects the selected IP masking option.
+
+## LV Tunnel — 2027-01-01
+
+[Linux amd64 package](https://github.com/MohammadLV/BackPack/commit/43fe6e3459442b01f4520b370ca1e812be5f7ed8) · [Source](https://github.com/MohammadLV/BackPack/tree/cd4eb5bbcac085c4e25d48f2afd2a50421a3145c) · [Installation](docs/install.md)
+
+- Published LV Tunnel on `main`. The default Linux amd64 install uses the fork’s verified mTLS package.
+- Removed the sponsored dashboard tile, its download endpoints, donation and star prompts, weekly promotional bot messages and sponsor banners in all three READMEs.
+- Added automatic identity creation and signed peer confirmation for reverse TCP mTLS. The wizard checks the exchange before tunnel creation.
+- Added Custom VIP and bilingual controls. Persian help reads right to left while navigation and controls keep their positions.
+
+**Known issue.** A mobile tab can retain an earlier icon. [Check the running panel and icon](docs/updates.md#verify-the-running-panel) before reinstalling.
+
+The following entries describe the upstream BackPack release history.
 
 ## v2.2.0 — 2026-12-26
 
