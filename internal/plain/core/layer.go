@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"crypto/tls"
 	"errors"
 	"io"
 	"math/rand/v2"
@@ -11,6 +12,7 @@ import (
 	"time"
 
 	"github.com/backpack/backpack/config"
+	"github.com/backpack/backpack/internal/mtls"
 	"github.com/backpack/backpack/internal/utils/acceptloop"
 	"github.com/backpack/backpack/internal/utils/network"
 	"github.com/sirupsen/logrus"
@@ -34,12 +36,44 @@ const layerHandshakes = 256
 // Layer is one tunnel's encryption. A nil *Layer is none: every method passes
 // the connection through.
 type Layer struct {
-	mode   string // an encryption mode; none with splash alone
-	splash bool
-	token  string
-	host   string // the Iran server's host, which scrap's request names
-	cham   *chameleonState
-	stripe int // sockets to a tunnel connection under Stripe; 0 is off
+	mutual    *tls.Config
+	mutualErr error
+	mode      string // an encryption mode; none with splash alone
+	splash    bool
+	token     string
+	host      string // the Iran server's host, which scrap's request names
+	cham      *chameleonState
+	stripe    int // sockets to a tunnel connection under Stripe; 0 is off
+}
+
+// WithIdentity loads a fresh identity for each tunnel start. Fail closed if
+// credentials disappear between config validation and listener startup.
+func (l *Layer) WithIdentity(role, addr string) *Layer {
+	if l != nil && l.mode == config.EncMTLS {
+		l.mutual, l.mutualErr = mtls.Load(mtls.Root, role, addr)
+	}
+	return l
+}
+
+func (l *Layer) mutualHandshake(c net.Conn, server bool) (net.Conn, error) {
+	if l.mutualErr != nil {
+		return nil, l.mutualErr
+	}
+	if l.mutual == nil {
+		return nil, errors.New("missing mTLS identity")
+	}
+	var t *tls.Conn
+	if server {
+		t = tls.Server(c, l.mutual)
+	} else {
+		t = tls.Client(c, l.mutual)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), layerHandshakeTimeout)
+	defer cancel()
+	if err := t.HandshakeContext(ctx); err != nil {
+		return nil, err
+	}
+	return t, nil
 }
 
 // ForHost sets the host scrap's request names (the kharej's remote address)
@@ -160,6 +194,8 @@ func (l *Layer) handshake(c net.Conn) (net.Conn, error) {
 	switch l.mode {
 	case config.EncNone:
 		w = c
+	case config.EncMTLS:
+		w, err = l.mutualHandshake(c, false)
 	case config.EncStealth:
 		w, err = network.NoiseClientConn(c, l.token, layerHandshakeTimeout)
 	case config.EncStealthPlus:
@@ -208,6 +244,8 @@ func (l *Layer) Server(c net.Conn) (net.Conn, error) {
 	switch l.mode {
 	case config.EncNone:
 		w = c
+	case config.EncMTLS:
+		w, err = l.mutualHandshake(c, true)
 	case config.EncStealth:
 		w, err = network.NoiseServerConn(c, l.token, layerHandshakeTimeout)
 	case config.EncStealthPlus:

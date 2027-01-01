@@ -1,5 +1,7 @@
 # Setting up a TCP tunnel
 
+This fork also supports [mutual TLS 1.3 for reverse TCP](../docs/reverse-mtls.md). The following describes the default plaintext setting.
+
 The plain TCP transport: one reliable stream, no encryption of its own, the
 lowest overhead of anything here. **Start with this one.** If it works, you are
 done; if it connects and then misbehaves, the other tutorials tell you what to

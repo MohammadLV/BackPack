@@ -12,6 +12,7 @@ import { $$, el, esc, dialogSubtitle } from '../lib/dom.js';
 import { isUp } from '../lib/tstate.js';
 import { NUMERIC } from '../lib/numeric.js';
 import * as api from '../api.js';
+import { showMTLS } from '../ui/mtls.js';
 import { setupLinkHTML, bindSetupLink } from '../ui/setuplink.js';
 import * as store from '../store.js';
 import { openScreen } from '../ui/screen.js';
@@ -161,6 +162,7 @@ export function addView(ctx) {
             if (enc.childNodes[0]) enc.childNodes[0].textContent = 'None';
           }
         }
+        showMTLS(root, enc, t === 'tcp' && enc?.nextElementSibling?.value === 'mtls', chosen.side);
         // Speed: stripe where the transport carries it (manage.StripeTransports);
         // elsewhere it falls back to none.
         const speedOK = (opts.speed || []).includes(t);

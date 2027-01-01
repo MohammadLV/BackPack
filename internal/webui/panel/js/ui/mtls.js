@@ -1,0 +1,71 @@
+import { el } from '../lib/dom.js';
+import { tunnelMTLS } from '../api.js';
+
+// The certificate fields have no names. Save and setup links must never
+// collect either of them as tunnel settings.
+export function showMTLS(root, picker, enabled, role) {
+  if (!picker) return;
+  const row = picker.closest('.f3, .f');
+  if (!row) return;
+  const existing = row.querySelector('[data-mtls]');
+  if (existing && (!enabled || existing.dataset.mtls !== role)) {
+    existing.disposeMTLS();
+    existing.remove();
+  }
+  if (!enabled || row.querySelector('[data-mtls]')) return;
+  const port = root.querySelector('#aport') || root.querySelector('input[name="tunnelPort"]');
+  if (!port) return;
+  const panel = el('div', { 'data-mtls': role });
+  const button = (text) => el('button', { type: 'button', class: picker.id ? 'mini3' : 'mini', text });
+  const create = button('Get local certificate');
+  const trust = button('Trust peer certificate');
+  const local = el('input', { readonly: true, 'aria-label': 'Local public certificate', placeholder: 'Local public certificate' });
+  const peer = el('input', { autocomplete: 'off', 'aria-label': 'Peer public certificate', placeholder: 'Paste the peer public certificate' });
+  const status = el('div', { class: 'hint', role: 'status' });
+  const number = () => port.value.trim().split(':').pop();
+  let loaded = '';
+  const reset = () => {
+    loaded = local.value = peer.value = '';
+    status.textContent = '';
+    trust.disabled = true;
+  };
+  reset();
+  const submit = async action => {
+    const p = number();
+    if (!/^\d+$/.test(p) || Number(p) < 1 || Number(p) > 65535) {
+      status.textContent = 'Enter the tunnel port first.';
+      return;
+    }
+    if (action === 'trust' && (loaded !== p || !peer.value.trim())) {
+      status.textContent = 'Get the local certificate for this port and paste the peer certificate.';
+      return;
+    }
+    create.disabled = trust.disabled = true;
+    try {
+      const result = await tunnelMTLS({ action, role, port: p, peer: action === 'trust' ? peer.value.trim() : '' });
+      if (number() !== p) { reset(); return; }
+      if (action === 'identity') {
+        loaded = p;
+        local.value = result.public;
+        local.select();
+        status.textContent = 'Copy this public certificate to the other server.';
+      } else {
+        peer.value = '';
+        status.textContent = 'Peer pinned. Complete the same steps on the other server before saving.';
+      }
+    } catch (err) {
+      status.textContent = err.message;
+    } finally {
+      create.disabled = false;
+      trust.disabled = !loaded;
+    }
+  };
+  create.addEventListener('click', () => submit('identity'));
+  trust.addEventListener('click', () => submit('trust'));
+  local.addEventListener('click', () => local.select());
+  port.addEventListener('input', reset);
+  panel.disposeMTLS = () => port.removeEventListener('input', reset);
+  panel.append(el('div', { class: 'hint', text: 'Exchange public certificates over a trusted channel. Keys stay on each server. Trust is saved immediately for this port.' }),
+    create, local, peer, trust, status);
+  row.append(panel);
+}

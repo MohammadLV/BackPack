@@ -42,7 +42,7 @@ func (s *Server) startPlain(ctx context.Context, tr config.TransportType, onLega
 	}
 
 	// Backpack: the tunnel's encryption; nil (none) leaves the plain wire.
-	layer := core.NewLayer(c.EncryptionConfig, c.Token)
+	layer := core.NewLayer(c.EncryptionConfig, c.Token).WithIdentity("server", c.BindAddr)
 	if tr == config.TCP || tr == config.TCPMUX {
 		layer = layer.WithStripe(c.SpeedConfig)
 	}

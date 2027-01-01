@@ -10,6 +10,7 @@ import (
 	"github.com/backpack/backpack/config"
 	"github.com/backpack/backpack/internal/app"
 	"github.com/backpack/backpack/internal/manage/core"
+	"github.com/backpack/backpack/internal/mtls"
 	"github.com/backpack/backpack/internal/tunnel/naive"
 )
 
@@ -491,6 +492,19 @@ func (s Spec) validateNaive() error {
 }
 
 func (s Spec) validateHelpers() error {
+	// Check the local pair before Save or Apply touches a working service.
+	if s.Encryption.EncryptionMode() == config.EncMTLS {
+		if s.Transport != "tcp" || s.managed() || len(s.FallbackTransports) > 0 {
+			return fmt.Errorf("mutual TLS requires standalone reverse TCP")
+		}
+		addr := s.BindAddr
+		if s.Role == "client" {
+			addr = s.RemoteAddr
+		}
+		if _, err := mtls.Load(mtls.Root, s.Role, addr); err != nil {
+			return fmt.Errorf("mutual TLS: %w", err)
+		}
+	}
 	if err := s.validateNaive(); err != nil {
 		return fmt.Errorf("Native configuration: %w", err)
 	}

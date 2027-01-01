@@ -16,7 +16,7 @@ import (
 // Off by default. Any mode but "none" changes the wire, so a tunnel that sets
 // one no longer speaks to an end without the same setting.
 type EncryptionConfig struct {
-	// Encryption is "none" (or empty), "stealth", "stealth+", "scrap",
+	// Encryption is "none" (or empty), "mtls", "stealth", "stealth+", "scrap",
 	// "sudoku", "ledger", "tide" or "chameleon". See EncryptionModes
 	// for which transport carries which.
 	Encryption string `toml:"encryption"`
@@ -33,6 +33,7 @@ type EncryptionConfig struct {
 // The encryption modes.
 const (
 	EncNone        = "none"
+	EncMTLS        = "mtls"
 	EncStealth     = "stealth"
 	EncStealthPlus = "stealth+"
 	EncScrap       = "scrap"
@@ -67,7 +68,7 @@ func (e EncryptionConfig) Encrypted() bool { return e.EncryptionMode() != EncNon
 // transport.
 func ValidEncryption(v string) bool {
 	switch v {
-	case "", EncNone, EncStealth, EncStealthPlus, EncScrap, EncSudoku, EncLedger, EncTide, EncChameleon:
+	case "", EncNone, EncMTLS, EncStealth, EncStealthPlus, EncScrap, EncSudoku, EncLedger, EncTide, EncChameleon:
 		return true
 	}
 	return false
@@ -80,7 +81,7 @@ func ValidEncryption(v string) bool {
 func EncryptionModes(tr TransportType) []string {
 	switch tr {
 	case TCP:
-		return []string{EncNone, EncStealth, EncStealthPlus, EncScrap}
+		return []string{EncNone, EncStealth, EncStealthPlus, EncScrap, EncMTLS}
 	case TCPMUX:
 		// Sudoku, Ledger, Tide and Chameleon are the Experimental family's
 		// transports, which run on tcpmux.

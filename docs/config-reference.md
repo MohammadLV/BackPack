@@ -67,7 +67,7 @@ them both ends have to agree on. This says what exists.
 | Key | Type | Description |
 |---|---|---|
 | `chameleon` | `[]string` | Chameleon is the covers "chameleon" picks among, each a cover alone (on the tunnel port) or cover:port (on a port of its own): see ChameleonCovers. Empty is every cover on the tunnel port. |
-| `encryption` | `string` | Encryption is "none" (or empty), "stealth", "stealth+", "scrap", "sudoku", "ledger", "tide" or "chameleon". See EncryptionModes for which transport carries which. |
+| `encryption` | `string` | Encryption is "none" (or empty), "mtls", "stealth", "stealth+", "scrap", "sudoku", "ledger", "tide" or "chameleon". See EncryptionModes for which transport carries which. |
 | `splash` | `bool` | Splash pads the first records of every connection to random sizes, so the handshake of whatever runs inside the tunnel cannot be read off the record lengths. Needs encrypted traffic: wss, wssmux, or an encryption. |
 
 ## KCP tuning
@@ -375,4 +375,4 @@ them both ends have to agree on. This says what exists.
 
 ---
 
-*Generated from `config/` on 2026-12-26. Last verified against Backpack v2.2.0.*
+*Generated from `config/` on 2027-01-01. Last verified against Backpack v2.2.0.*

@@ -4,6 +4,8 @@
 
 # بک‌پک 🎒
 
+افزونهٔ این فورک — [راهنمای TLS دوطرفه برای Reverse TCP](docs/reverse-mtls.md)
+
 <p align="center">
   <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/AminMGMT/BackPack?logo=go&label=Go"></a>
   <a href="https://github.com/AminMGMT/BackPack/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/AminMGMT/BackPack?logo=github&label=release&color=blue"></a>

@@ -67,6 +67,7 @@ const samples = {
 
   tunnelDefaults: [[{ preset: 'balanced', role: 'server', transport: 'tcp' }]],
   tunnelToken: [[]], tunnelSuggest: [[]],
+  tunnelMTLS: [[{ action: 'identity', role: 'server', port: '43234', peer: '' }]],
   tunnelCreate: [[{}]], directOptions: [[]], directDefaults: [['iran']], directCreate: [[{}]], nativeOptions: [[], ['awg']], nativeCreate: [[{}]],
   health: [[]], linkTestStatus: [[]], linkTestRun: [['t1']],
   logs: [['t1'], ['t1', 'peer']], history: [['t1'], ['t1', 30]],

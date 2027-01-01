@@ -424,6 +424,7 @@ func (s *server) routes() *http.ServeMux {
 	// Tunnel management — the CLI's setup wizard, edit screen and service
 	// actions, reachable from the browser.
 	mux.HandleFunc("/api/tunnel/options", s.requireAuth(s.handleTunnelOptions))
+	mux.HandleFunc("/api/tunnel/mtls", s.requireAdmin(s.handleTunnelMTLS))
 	mux.HandleFunc("/api/tunnel/suggest", s.requireAuth(s.handleTunnelSuggest))
 	mux.HandleFunc("/api/tunnel/defaults", s.requireAuth(s.handleTunnelDefaults))
 	mux.HandleFunc("/api/tunnel/create", s.requireAuth(s.handleTunnelCreate))

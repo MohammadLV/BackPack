@@ -73,6 +73,10 @@ func (s *Server) startCompat(ctx context.Context, tr config.TransportType) runne
 	if ctx.Err() != nil {
 		return nil
 	}
+	// A compatibility pin from an earlier run must not bypass mTLS.
+	if s.config.EncryptionMode() == config.EncMTLS {
+		return s.startPlain(ctx, tr, nil)
+	}
 	pin := compatPinPath(s.config.PeerPinPath)
 	mode := enginePlain
 	if b, err := os.ReadFile(pin); pin != "" && err == nil && strings.TrimSpace(string(b)) == engineV2 {

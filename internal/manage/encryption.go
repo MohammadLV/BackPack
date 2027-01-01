@@ -20,6 +20,7 @@ var encryptionOptions = []struct {
 	{config.EncStealth, tui.Option{Title: "Stealth", Desc: "encrypted, no fingerprint, silent to probes"}},
 	{config.EncStealthPlus, tui.Option{Title: "Stealth+", Desc: "Stealth that also hides packet sizes and timing"}},
 	{config.EncScrap, tui.Option{Title: "Scrap", Desc: "looks like plain HTTP"}},
+	{config.EncMTLS, tui.Option{Title: "Mutual TLS 1.3", Desc: "Requires backpack mtls init and trust on both hosts before activation"}},
 	{config.EncSudoku, tui.Option{Title: "Sudoku", Desc: "Stealth written as plain text — experimental"}},
 	{config.EncLedger, tui.Option{Title: "Ledger", Desc: "a log agent's uploads — experimental"}},
 	{config.EncTide, tui.Option{Title: "Tide", Desc: "Ledger over several connections — experimental"}},

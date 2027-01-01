@@ -11,6 +11,7 @@ import { $$, el, esc } from '../lib/dom.js';
 import { NUMERIC } from '../lib/numeric.js';
 import { kindLabel, flagMark } from '../lib/format.js';
 import * as api from '../api.js';
+import { showMTLS } from '../ui/mtls.js';
 import * as store from '../store.js';
 import { openScreen } from '../ui/screen.js';
 import { oops, toast } from '../ui/toast.js';
@@ -659,6 +660,10 @@ export async function editView(ctx) {
            family is whichever one lists this tunnel's transport. */
         selectFamilyFor(root, wireControls.opts, settings.transport);
         syncControls(root);
+        const refreshMTLS = () => showMTLS(root, root.querySelector('.sel[data-name="tune.encryption"]'),
+          root.querySelector('input[name="tune.encryption"]')?.value === 'mtls', settings.role || t?.role);
+        refreshMTLS();
+        root.addEventListener('change', refreshMTLS);
         paintDescriptions(root, wireControls.opts);
         root.addEventListener('change', ev => {
           if (ev.target.name === 'transport' || ev.target.name === 'preset') paintDescriptions(root, wireControls.opts);

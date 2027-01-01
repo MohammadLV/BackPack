@@ -12,6 +12,7 @@ import (
 
 	"github.com/backpack/backpack/config"
 	"github.com/backpack/backpack/internal/app"
+	"github.com/backpack/backpack/internal/mtls"
 	"github.com/backpack/backpack/internal/tunnel/l3"
 	"github.com/backpack/backpack/internal/tunnel/naive"
 	"github.com/backpack/backpack/internal/utils/network"
@@ -300,7 +301,7 @@ func checkEncryption(cfg *config.Config) error {
 		mode := side.enc.EncryptionMode()
 		if !config.ValidEncryption(side.enc.Encryption) {
 			return fmt.Errorf("[%s] encryption = %q: use one of %q", side.name, side.enc.Encryption,
-				[]string{config.EncNone, config.EncStealth, config.EncStealthPlus, config.EncScrap, config.EncSudoku, config.EncLedger, config.EncTide, config.EncChameleon})
+				[]string{config.EncNone, config.EncMTLS, config.EncStealth, config.EncStealthPlus, config.EncScrap, config.EncSudoku, config.EncLedger, config.EncTide, config.EncChameleon})
 		}
 		if side.carrier != "" {
 			// A managed HTTPS helper carries stealth or stealth+ inside it.
@@ -317,6 +318,14 @@ func checkEncryption(cfg *config.Config) error {
 				return fmt.Errorf("[%s] encryption = %q: the %s transport carries %q", side.name, mode, side.tr, modes)
 			}
 			return fmt.Errorf("[%s] encryption = %q: only tcp, tcpmux, ws, wss, wsmux and wssmux take an encryption", side.name, mode)
+		}
+		if mode == config.EncMTLS {
+			if (side.name == "server" && len(cfg.Server.FallbackTransports) > 0) || (side.name == "client" && len(cfg.Client.FallbackTransports) > 0) {
+				return fmt.Errorf("[%s] mTLS does not support fallback transports", side.name)
+			}
+			if _, err := mtls.Load(mtls.Root, side.name, side.addr); err != nil {
+				return fmt.Errorf("[%s] mTLS: %w", side.name, err)
+			}
 		}
 		if mode == config.EncChameleon {
 			if _, err := config.ChameleonCovers(side.enc.Chameleon, addrPortNumber(side.addr)); err != nil {

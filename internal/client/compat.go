@@ -39,6 +39,10 @@ func (c *Client) startCompat(ctx context.Context, tr config.TransportType, endpo
 	if ctx.Err() != nil {
 		return nil
 	}
+	// The legacy engine cannot authenticate mTLS peers.
+	if c.config.EncryptionMode() == config.EncMTLS {
+		return c.startPlain(ctx, tr, &core.Route{Endpoints: endpoints, Outbound: outbound}, nil)
+	}
 	cr := &compatRunner{}
 	go func() {
 		legacy := false
