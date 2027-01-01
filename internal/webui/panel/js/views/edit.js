@@ -292,6 +292,8 @@ function setupReverseEditor(root, settings, tunnel) {
   }
   function refresh() {
     const tr = field('transport').value;
+    const throughput = root.querySelector('.sel[data-name="preset"] .selopt[data-value="throughput"]');
+    if (throughput) throughput.hidden = tr !== 'kcp';
     shapeForTransport(root, { ...settings, transport: tr }, tunnel);
     for (const [tab, cls] of [['Ports','ports'], ['Carrier','carrier'], ['Security','sec']]) {
       const pane = root.querySelector(`[data-tab="${tab}"]`);
@@ -357,7 +359,13 @@ function paintDescriptions(root, opts) {
   const entry = (opts.families || []).flatMap(f => f.entries || []).find(e => e.value === tr);
   const preset = (opts.presets || []).find(p => p.value === pr);
   if (trDesc) { trDesc.textContent = entry?.desc || ''; trDesc.hidden = !entry?.desc; }
-  if (prDesc) { prDesc.textContent = preset?.desc || ''; prDesc.hidden = !preset?.desc; }
+  if (prDesc) {
+    const manual = !pr || pr === 'custom';
+    prDesc.textContent = manual ? 'مقادیر فعلی حفظ می‌شوند. برای تغییر دستی به Advanced و سپس Fine Tune بروید.' : preset?.desc || '';
+    prDesc.dir = manual ? 'rtl' : 'auto';
+    prDesc.classList.toggle('ed-help', manual);
+    prDesc.hidden = !prDesc.textContent;
+  }
 }
 
 /* Points the family menu at whichever family offers `transport`, and refreshes
@@ -422,6 +430,7 @@ async function wireControls(root, given) {
 
     const paint = async () => {
       const list = await choicesFor(name, opts, famOf());
+      if (!given && name === 'preset') list.push({ value: 'custom', label: 'Custom' });
       menu.innerHTML = '';
       list.forEach(c => {
         const b = el('button', { type: 'button', class: 'selopt', text: c.label });
@@ -473,6 +482,19 @@ async function wireControls(root, given) {
       menu.hidden = !open;
       sel.classList.toggle('open', open);
       sel.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const bounds = root.querySelector('.panes').getBoundingClientRect();
+        const box = sel.getBoundingClientRect();
+        const above = box.top - bounds.top - 8;
+        const below = bounds.bottom - box.bottom - 8;
+        const up = below < Math.min(220, menu.scrollHeight + 2) && above > below;
+        menu.style.top = up ? 'auto' : '';
+        menu.style.bottom = up ? 'calc(100% + 5px)' : '';
+        menu.style.maxHeight = Math.min(220, Math.max(80, up ? above : below)) + 'px';
+        menu.querySelectorAll('.selopt').forEach(opt => {
+          opt.classList.toggle('current', opt.dataset.value === (input?.value || (name === 'preset' ? 'custom' : sel.dataset.value)));
+        });
+      }
     });
     sel.addEventListener('keydown', ev => {
       if (ev.target === sel && ['Enter',' '].includes(ev.key)) { ev.preventDefault(); sel.click(); }
@@ -507,7 +529,7 @@ function syncControls(root) {
        always goes back to Balance". Say what it is. */
     if (!input.value && sel.dataset.name === 'preset') {
       sel.dataset.value = '';
-      sel.childNodes[0].textContent = 'Custom — tuned by hand';
+      sel.childNodes[0].textContent = 'Custom';
       return;
     }
     if (!input.value) return;
@@ -831,7 +853,9 @@ export async function editView(ctx) {
              and will not reach it. Its setup link describes the tunnel as it
              is now, and applying it on the kharej brings that end into step —
              so the dialog stays open on the one line that does it. */
-          const both = !direct && tunnelIsIranEnd(t, settings) && ['transport', 'tunnelPort', 'preset']
+          const sharedKeys = ['transport', 'tunnelPort'];
+          if (payload.preset !== 'custom') sharedKeys.push('preset');
+          const both = !direct && tunnelIsIranEnd(t, settings) && sharedKeys
             .some(k => payload[k] !== undefined && String(payload[k]) !== String(k === 'tunnelPort' ? bindValue(settings) : settings[k] ?? ''));
           if (both && !r.node) {
             try {

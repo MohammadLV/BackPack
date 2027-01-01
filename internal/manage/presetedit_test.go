@@ -2,8 +2,32 @@ package manage
 
 import (
 	"encoding/json"
+	"reflect"
 	"testing"
 )
+
+func TestExplicitCustomPreservesTuning(t *testing.T) {
+	for _, role := range []string{"server", "client"} {
+		var s TunnelSpec
+		s.Role, s.Transport = role, "tcp"
+		ApplyPreset(&s, PresetAggressive)
+		want := s
+		want.Preset = ""
+		e := TunnelEdit{Preset: "custom"}
+		got, err := e.applyTo(s)
+		if err != nil || !reflect.DeepEqual(got, want) {
+			t.Fatalf("%s: custom should only remove the preset label, err=%v", role, err)
+		}
+		if changed, err := e.editTuning(&got, tuneOf(got)); changed || err != nil {
+			t.Fatalf("%s: repeated custom changed settings", role)
+		}
+		e.Tune = postedTune(t, `{"heartbeat":37}`)
+		got, err = e.applyTo(s)
+		if err != nil || got.Heartbeat != 37 || got.Preset != "" {
+			t.Fatalf("%s: manual value not applied, err=%v", role, err)
+		}
+	}
+}
 
 func postedTune(t *testing.T, js string) *FineTune {
 	t.Helper()

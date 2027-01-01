@@ -912,7 +912,12 @@ func (e TunnelEdit) editTransport(s *TunnelSpec) (bool, error) {
 // changed on the form (compared against shown, what the form was filled with).
 func (e TunnelEdit) editTuning(s *TunnelSpec, shown FineTune) (bool, error) {
 	changed := false
-	if p := strings.TrimSpace(e.Preset); p != "" && p != s.Preset {
+	// An omitted preset keeps the profile. Explicit custom keeps the actual
+	// tuning and removes only the profile name, just like a manual edit.
+	if p := strings.TrimSpace(e.Preset); p == "custom" {
+		changed = s.Preset != ""
+		s.Preset = ""
+	} else if p != "" && p != s.Preset {
 		if !validPreset(p) {
 			return false, fmt.Errorf("unknown preset %q", p)
 		}

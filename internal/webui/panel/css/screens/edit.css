@@ -28,6 +28,8 @@
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   transition:background .16s ease,color .16s ease}
 .dlg .selopt:hover{background:var(--sunk);color:var(--tx)}
+.dlg .selopt.current{background:var(--s3);color:var(--tx)}
+.dlg .selopt.current::after{content:"✓";float:right;color:var(--ok)}
 
 /* A phone: the tabs scroll sideways as one row instead of wrapping their
    labels in two ("Fine-/tune") and pushing History off the edge. */
