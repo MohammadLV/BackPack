@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # LV Tunnel, unofficial fork based on BackPack by Amin Mohammadi (AminMGMT).
-# Source https://github.com/MohammadLV/BackPack/tree/493cf1e756d4d126796b48c23b74c59cd65fdf1a
+# Source https://github.com/MohammadLV/BackPack/tree/c3d477e9c202ff88694df535b4d29243668269c3
 set -euo pipefail
 [[ $EUID == 0 && $(uname -sm) == "Linux x86_64" ]] || { echo "Run as root on Linux amd64." >&2; exit 1; }
 umask 077
-echo "LV Tunnel | unofficial mTLS build 493cf1e | Linux amd64, no PCK"
+echo "LV Tunnel | unofficial mTLS build c3d477e | Linux amd64, no PCK"
 base=https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls
-hash=defcc9b94c43ab9b4dbb93ca78589893a4f8c6b64df69f648e3b6cf41b8e772e
+hash=adadbef8131041608182bee048fde54f196a5d21ebd03ae37a43107a8fcf87d6
 bin=/usr/local/bin/backpack
 unit=backpack-webui.service
 mkdir -p /usr/local/bin
@@ -15,7 +15,7 @@ trap 'rm -f "$tmp/archive.gz" "$tmp/new" "$tmp/old"; rmdir "$tmp"' EXIT
 if [[ -n ${LV_LOCAL_FILE:-} ]]; then
     cp "$LV_LOCAL_FILE" "$tmp/new"
 else
-    curl -fsSL --retry 5 --connect-timeout 15 "$base/packages/lv-493cf1e-linux-amd64.gz" -o "$tmp/archive.gz"
+    curl -fsSL --retry 5 --connect-timeout 15 "$base/packages/lv-c3d477e-linux-amd64.gz" -o "$tmp/archive.gz"
     gzip -dc "$tmp/archive.gz" > "$tmp/new"
 fi
 echo "$hash  $tmp/new" | sha256sum -c -
