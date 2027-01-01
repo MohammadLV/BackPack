@@ -26,6 +26,7 @@ blocked one way — turn it round.
 | Tutorial | Use it when | Needs |
 |---|---|---|
 | **[TCP](tcp.md)** | you are not sure — this is the starting point | — |
+| **[Reverse TCP + mTLS](../docs/reverse-mtls.md)** | both peers must authenticate with certificates | this fork on both hosts, public certificate exchange |
 | **[TCP Mux](tcp-mux.md)** | the service opens many short connections (panels, web) | — |
 | **[TCP + Stealth](tcp-stealth.md)** | the link is DPI-filtered and plain TCP dies | — |
 | **[TCP + PCK](tcp-pck.md)** | TCP connects then stalls, resets or is throttled | Linux, root |
@@ -61,6 +62,8 @@ tutorials leave at their defaults.
 <div dir="rtl">
 
 ## خلاصهٔ فارسی
+
+[راه‌اندازی TLS دوطرفه برای Reverse TCP در این فورک](../docs/reverse-mtls.md) به نصب این نسخه روی هر دو سرور و تبادل گواهی‌های عمومی نیاز دارد.
 
 این پوشه آموزش‌های قدم‌به‌قدم راه‌اندازی است — برای هر ترنسپورت یک صفحه، و در هر
 صفحه دقیقاً همان سؤال‌هایی که ویزارد می‌پرسد، به همان ترتیب، با جوابی که باید بدهی
