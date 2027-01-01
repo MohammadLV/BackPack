@@ -473,7 +473,7 @@ html[lang=fa] .dlg.add .rp2 .rp-load::after{content:"مصرف منابع";font-f
 .dlg.add .add-section{font-size:13px;padding-top:12px;margin:4px 0 10px;border-top:1px solid var(--ln);color:var(--tx);text-align:right}
 .dlg.add:not(.help-off) [data-explained] > .hint:not(.warn),.dlg.add:not(.help-off) [data-explained] .tx > span:not(.warn),.dlg.add:not(.help-off) .rp2 .rp-line,.dlg.add:not(.help-off) .rp2 .rp-tx small,.dlg.add.help-off .add-fa{display:none}
 .dlg.add .ed-cert{font-size:13px;border:1px solid var(--ln2);margin-top:12px;padding:12px;border-radius:11px;background:var(--field)}
-.dlg.add .ed-cert summary{direction:rtl;text-align:right;cursor:pointer;color:var(--tx);font:13px/1.7 Tahoma,sans-serif}
+.dlg.add .ed-cert summary{text-align:start;cursor:pointer;color:var(--tx);font:13px/1.7 Tahoma,sans-serif}
 .dlg.add .ed-cert [data-mtls]{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
 .dlg.add .ed-cert input{direction:ltr;min-width:0;width:100%;font:12px ui-monospace,monospace}
 .dlg.add .ed-cert .ed-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}

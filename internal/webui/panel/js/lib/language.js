@@ -88,7 +88,8 @@ export function startLanguage() {
     const fa = lang === 'fa';
     observer.disconnect();
     menu.value = document.documentElement.lang = fa ? 'fa' : 'en';
-    document.documentElement.dir = fa ? 'rtl' : 'ltr';
+    // Only prose changes direction. Keep controls and charts in the same order.
+    document.documentElement.dir = 'ltr';
     menu.setAttribute('aria-label', fa ? 'زبان پنل' : 'Panel language');
     paint(document.body, fa);
     if (fa) observer.observe(document.body, {

@@ -120,9 +120,7 @@
   .foot b{color:var(--tx2);font-weight:500}
   .foot a{color:inherit}
 
-  html[dir="rtl"] .toggle{right:auto;left:5px}
-  html[dir="rtl"] input{padding:0 12px 0 44px}
-  html[dir="rtl"] .go svg{transform:scaleX(-1)}
+  html[lang=fa] :is(#sub,#pwlabel,#err,#hint,#unlocktxt){direction:rtl;unicode-bidi:isolate}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body[data-t="dark"][data-accent="lagoon"]{--ac:#46e5cf;--ac-on:#081321}
 body[data-t="light"][data-accent="lagoon"]{--ac:#007568;--ac-on:#fff}
@@ -213,7 +211,7 @@ body[data-t="light"][data-accent="lagoon"]{--ac:#007568;--ac-on:#fff}
   function display(lang){
     const fa=lang==='fa';
     document.documentElement.lang=menu.value=fa?'fa':'en';
-    document.documentElement.dir=fa?'rtl':'ltr';
+    document.documentElement.dir='ltr';
     document.title=fa?'LV Tunnel · ورود':title;
     menu.setAttribute('aria-label',fa?'زبان پنل':'Panel language');
     for(const item of items) item.node.textContent=fa?item.fa:item.en;

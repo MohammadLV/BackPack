@@ -105,12 +105,12 @@ body[data-t][data-accent] .HH .mk{color:var(--ac);background:var(--ac-soft);bord
 #ui-language{font:inherit;font-size:12px;background:var(--s2);color:var(--tx);border:1px solid var(--ln2);border-radius:10px;height:36px;padding:0 6px;max-width:96px;cursor:pointer}
 html[lang=fa] body{font-family:Tahoma,"Segoe UI",sans-serif;letter-spacing:normal}
 html[lang=fa] :is(button,h1,h2,h3,h4,label,.hint,.dock span,.gl2,.gl3){letter-spacing:normal;line-height:1.65}
-html[lang=fa] :is(input:not([type=search]),textarea,code,pre,kbd,.mono,.addr,.ad0,.xterm,.route,.now,.tot,.trend,.chart,.tk-num,.ed-routes,.port-preview,.tile b,.ov-fact b,.ov-profiles,.ov-links,.c7 .id,#hdr-sub){direction:ltr;unicode-bidi:isolate}
-html[lang=fa] :is(.HH .who,.c7 .id,.hint,.f3,.tx,.lede,.ed-help,.add-section,.add-fa){text-align:start}
-html[lang=fa] :is(.sel,.sel4,.selopt,.sel4opt){text-align:right}
-html[lang=fa] .boot-read{direction:ltr}
+/* Localize the reading direction of prose without mirroring navigation or form rows. */
+html[lang=fa] :is(p,.hint,.ed-help,.local-help,.add-section,.add-fa,#dirnote,.lv-flow [role=status],.tl-note,.boot-sub,.tk-empty,.qa-tx span){direction:rtl;unicode-bidi:isolate}
+html[lang=fa] :is(.hint,.ed-help,.local-help,.add-section,.add-fa,#dirnote,.lv-flow [role=status],.tl-note){text-align:right}
+html[lang=fa] :is(input,textarea,code,pre,kbd,.mono,.addr,.route,.ed-routes,.port-preview){direction:ltr;unicode-bidi:isolate}
 html[lang=fa] .dock button span:first-of-type{white-space:normal;line-height:1.3}
-html[lang=fa] .dlg.add .route{direction:ltr}
+html[lang=en] .dlg .ed-help{text-align:left}
 html[lang=en] .dlg.add :is(.add-fa,#dirnote,.ed-help,.ed-cert summary,.add-section,.local-help){direction:ltr;text-align:left;line-height:1.55;font-family:inherit}
 html[lang=en] .dlg.add .guide-toggle::before{margin:0 5px 0 0}
 @media(max-width:540px){

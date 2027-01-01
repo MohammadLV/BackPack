@@ -21,7 +21,8 @@ test('language changes preserve the control label and its submitted value', () =
     select();
     assert.equal(leaf.data,' ذخیره ');
     assert.equal(sourceText(root),' Save ');
-    assert.equal(document.documentElement.dir,'rtl');
+    assert.equal(document.documentElement.lang,'fa');
+    assert.equal(document.documentElement.dir,'ltr');
     assert.equal(saved.get('bp_lang'),'fa');
     menu.value='en';
     select();
@@ -51,6 +52,7 @@ test('both authentication steps can switch language without submitting a form', 
   for (const file of ['assets/login.html','assets/twofactor.html']) {
     const page = read(file);
     assert.match(page,/id="ui-language"/);
+    assert.doesNotMatch(page,/document\.documentElement\.dir\s*=.*rtl/);
     assert.match(page,/localStorage\.setItem\('bp_lang'/);
     assert.ok(page.indexOf('id="ui-language"') < page.indexOf('<form'));
     for (const [,code] of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) {
