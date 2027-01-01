@@ -21,9 +21,15 @@
 .panel .dock button{flex:1 1 auto;font:inherit;display:inline-flex;align-items:center;justify-content:center;
   gap:8px;font-size:13px;font-weight:500;height:36px;padding:0 12px;border-radius:10px;
   border:1px solid transparent;background:transparent;color:var(--mu);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
   transition:color .15s var(--spring),background-color .15s var(--spring),border-color .15s var(--spring)}
-.panel .dock button:hover{color:var(--tx);background:var(--sunk)}
+@media (hover:hover){
+  .panel .dock button:hover{color:var(--tx);background:var(--sunk)}
+}
 .panel .dock button.on{color:var(--tx);background:var(--s3);border-color:var(--ln2)}
+/* Paint the press on the rounded tab itself, including taps on its icon or label. */
+.panel .dock button:is(:active,.pressed){color:var(--tx);background:var(--ac-soft);
+  border-color:var(--ac);transition:none}
 
 .panel .dock svg{width:16px;height:16px;flex:none}
 .panel .dock .n{font:400 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);

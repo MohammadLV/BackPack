@@ -287,6 +287,24 @@ document.addEventListener('DOMContentLoaded', () => {
   /* The dock. Only the two sections light it up: a dialog opened over one of
      them — Add tunnel, Settings — leaves the section underneath marked, because
      that is still where you are. */
+  // Touch browsers can delay :active until release. Keep navigation on click
+  // so a scroll or cancelled gesture never selects a tab.
+  const dock = document.getElementById('dock');
+  let pressedTab;
+  const clearPress = () => {
+    pressedTab?.classList.remove('pressed');
+    pressedTab = null;
+  };
+  dock.addEventListener('pointerdown', ev => {
+    if (!ev.isPrimary || ev.pointerType !== 'touch') return;
+    clearPress();
+    pressedTab = ev.target.closest('[data-dock]');
+    pressedTab?.classList.add('pressed');
+  });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    dock.addEventListener(event, clearPress);
+  }
+  window.addEventListener('blur', clearPress);
   bind('#dock', 'click', ev => {
     const b = ev.target.closest('[data-dock]');
     if (b) router.go(b.dataset.dock);

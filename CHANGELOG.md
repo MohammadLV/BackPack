@@ -1,5 +1,9 @@
 # Changelog
 
+## LV Tunnel — Rounded tab feedback (2027-01-01)
+
+- Touch feedback follows the rounded navigation tabs and the selected accent. Cancelling a touch clears the highlight without switching tabs.
+
 ## LV Tunnel — Persian path analysis (2027-01-01)
 
 [Source](https://github.com/MohammadLV/BackPack/tree/0543fd3c11db5dd8e4c2bb5b6ea574a755b63e82) · [Linux amd64 package](packages/lv-0543fd3-linux-amd64.gz) · [Installation](docs/install.md)
