@@ -910,7 +910,7 @@ export function addView(ctx) {
               ['No-delay', d.nodelay ? 'on' : 'off'],
             ].filter(c => c.length === 2);
           }
-          const label = p === 'finland' ? 'Finland Custom' : p[0].toUpperCase() + p.slice(1);
+          const label = p === 'finland' ? 'Custom VIP' : p[0].toUpperCase() + p.slice(1);
           box.innerHTML = `<div class="rp-sets-h"><b>What ${esc(label)} sets</b>
               <small>${direct ? (chosen.carrier === 'pck' ? 'on PCK' : 'on this direct tunnel') : `on ${esc((chosen.transport || '').toUpperCase())}`} · change in ${direct && chosen.carrier === 'pck' ? 'PCK fine-tune' : 'Optional → Fine Tune'}</small></div>
             <div class="rp-sets-g">${cells.map(([k, v], i) =>
@@ -1141,7 +1141,7 @@ export function addView(ctx) {
           const a = PRESET_ART[v];
           if (!a || b.dataset.dressed) return;
           b.dataset.dressed = '1';
-          const label = v === 'finland' ? 'Finland Custom' : v[0].toUpperCase() + v.slice(1);
+          const label = v === 'finland' ? 'Custom VIP' : v[0].toUpperCase() + v.slice(1);
           b.classList.add('rp2');
           b.innerHTML = `<span class="rp-ic">${a.icon}</span>
             <span class="rp-tx"><b>${label}${a.rec ? '<em>Recommended</em>' : ''}</b>

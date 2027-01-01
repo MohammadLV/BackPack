@@ -60,7 +60,7 @@ var PresetOptions = []PresetOption{
 	{"Balance", "light on CPU and RAM — best for small or shared VPS", PresetBalance, false},
 	{"Turbo", "recommended — the tuned default for Iran to abroad links", PresetTurbo, false},
 	{"Aggressive", "highest speed and lowest ping — holds more connections, for strong servers", PresetAggressive, false},
-	{"Finland Custom", "experimental TCP profile with 48 client connections, TCP_NODELAY and a 10s heartbeat", PresetFinland, false},
+	{"Custom VIP", "experimental TCP profile with 48 client connections, TCP_NODELAY and a 10s heartbeat", PresetFinland, false},
 	{"Throughput", "maximum bandwidth for udp+kcp+fec — trades steady ping for speed", PresetThroughput, true},
 }
 

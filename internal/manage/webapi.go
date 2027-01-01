@@ -713,7 +713,7 @@ func specFromNew(n NewTunnel) (TunnelSpec, error) {
 	// path: on a kernel-stack transport this profile's knobs would be written and
 	// then ignored.
 	if n.Preset == PresetFinland && (managed || s.Transport != "tcp") {
-		return s, fmt.Errorf("Finland Custom requires reverse TCP")
+		return s, fmt.Errorf("Custom VIP requires reverse TCP")
 	}
 	if !presetSuitsTransport(n.Preset, s.Transport) {
 		return s, fmt.Errorf("the %s preset applies to the udp+kcp+fec transport only, not %q",
@@ -931,7 +931,7 @@ func (e TunnelEdit) editTuning(s *TunnelSpec, shown FineTune) (bool, error) {
 		// control belongs to the kernel, every knob this profile changes would be
 		// written to the config and ignored, which looks like a setting that took.
 		if p == PresetFinland && selectedTransport(*s) != "tcp" {
-			return false, fmt.Errorf("Finland Custom requires reverse TCP")
+			return false, fmt.Errorf("Custom VIP requires reverse TCP")
 		}
 		if !presetSuitsTransport(p, string(s.Transport)) {
 			return false, fmt.Errorf("the %s preset applies to the udp+kcp+fec transport only, not %q",

@@ -432,7 +432,7 @@ func ChangePreset(name, preset string) error {
 		return err
 	}
 	if preset == PresetFinland && selectedTransport(s) != "tcp" {
-		return fmt.Errorf("Finland Custom requires reverse TCP")
+		return fmt.Errorf("Custom VIP requires reverse TCP")
 	}
 	if !presetSuitsTransport(preset, s.Transport) {
 		return fmt.Errorf("the %s preset applies to the udp+kcp+fec transport only, not %q",
