@@ -9,24 +9,10 @@
 </div>
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
 <div dir="rtl">
-
-<p align="center">
-  <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/AminMGMT/BackPack?logo=go&label=Go"></a>
-  <a href="https://github.com/AminMGMT/BackPack/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/AminMGMT/BackPack?logo=github&label=release&color=blue"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/AminMGMT/BackPack?color=green"></a>
-  <a href="https://github.com/AminMGMT/BackPack/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/AminMGMT/BackPack?style=flat&logo=github&color=yellow"></a>
-  <a href="https://github.com/AminMGMT/BackPack/releases"><img alt="Total downloads across all releases" src="https://img.shields.io/github/downloads/AminMGMT/BackPack/total?logo=github&label=total%20downloads&color=orange"></a>
-</p>
-
-<p align="center">
-  <a href="https://www.star-history.com/aminmgmt/backpack">
-    <img src="https://api.star-history.com/badge?repo=AminMGMT/BackPack&type=trending&theme=dark" alt="GitHub Trending Repository of the Day">
-  </a>
-</p>
 
 **بک‌پک** یک هستهٔ تونل با کارایی بالاست که کاملاً با **Go** نوشته شده و برای
 ست‌آپ سرور ایران ⇄ خارج طراحی شده. یک باینری واحد است با یک منوی تعاملی CLI
@@ -42,8 +28,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/
   <b><a href="tutorial/README.md">📘 آموزش‌های راه‌اندازی</a></b> ·
   <b><a href="docs/README.md">📚 مستندات</a></b> ·
   <b><a href="README.md">🇬🇧 English</a></b> ·
-  <b><a href="README_RU.md">🇷🇺 Русский</a></b> ·
-  <b><a href="https://t.me/BlackProtocols">✈️ تلگرام</a></b>
+  <b><a href="README_RU.md">🇷🇺 Русский</a></b>
 </p>
 
 <div dir="rtl">
@@ -79,7 +64,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/
 </div>
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
 <div dir="rtl">
@@ -89,11 +74,6 @@ bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/
 > برای [نصب آفلاین فورک](docs/install.md#offline-lv-tunnel) نصاب و بستهٔ متناظر را از یک کامیت بردارید. بخش‌های مربوط به انتشار اصلی برای نسخهٔ mTLS این فورک نیستند.
 
 ---
-
-<p align="center">
-  <sub>حامی این پروژه</sub><br>
-  <a href="https://cloudsnap.cloud/"><img src="img/banner.gif" alt="Cloud Snap" width="100%"></a>
-</p>
 
 ## چه چیزهایی داخلش هست
 
@@ -247,17 +227,5 @@ sudo backpack   →  5. Web Panel
 - **از نام خودت استفاده کن.** «BackPack»، نام و لوگو همراه کد لایسنس نشده‌اند —
   یک fork به نام خودش نیاز دارد. گفتن این حقیقت که کارت بر پایهٔ BackPack است یا
   با آن سازگار است همیشه آزاد است. [TRADEMARK.md](TRADEMARK.md) را ببین.
-
----
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=aminmgmt%2Fbackpack&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&legend=top-left" />
- </picture>
-</a>
 
 </div>

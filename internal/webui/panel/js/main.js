@@ -123,7 +123,6 @@ const maintView    = lazy(() => import('./views/maint.js'), 'maintView');
 const undoView     = lazy(() => import('./views/maint.js'), 'undoView');
 const alertsView   = lazy(() => import('./views/monitor.js'), 'alertsView');
 const healthView   = lazy(() => import('./views/monitor.js'), 'healthView');
-const starView     = lazy(() => import('./views/support.js'), 'starView');
 const supportView  = lazy(() => import('./views/support.js'), 'supportView');
 /* The four sections. Each renders into #view; the strip above them is chrome
    and belongs to no section. */
@@ -190,7 +189,6 @@ router.route('/alerts',      over(alertsView));
 router.route('/health',      over(healthView));
 router.route('/maintenance', over(maintView));
 router.route('/support',     over(supportView));
-router.route('/star',        over(starView));
 
 /* ---- boot ----------------------------------------------------------------
    Hold the loading screen until the first read of the host and the tunnels

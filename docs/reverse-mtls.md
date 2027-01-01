@@ -3,7 +3,7 @@
 دستور نصب و به‌روزرسانی روی هر دو سرور لینوکس amd64 با کاربر root
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
 This fork adds `encryption = "mtls"` to standalone reverse TCP. Both ends must run a build with this option. Existing tunnels keep their current settings.

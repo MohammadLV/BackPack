@@ -105,5 +105,5 @@ export function mountInsight(host) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
-  $('#rpGh', host).addEventListener('click', () => open('https://github.com/AminMGMT/BackPack/issues', '_blank', 'noopener'));
+  $('#rpGh', host).addEventListener('click', () => open('https://github.com/MohammadLV/BackPack/issues', '_blank', 'noopener'));
 }

@@ -5,7 +5,7 @@ set -euo pipefail
 [[ $EUID == 0 && $(uname -sm) == "Linux x86_64" ]] || { echo "Run as root on Linux amd64." >&2; exit 1; }
 umask 077
 echo "LV Tunnel | unofficial mTLS build a9292d4 | Linux amd64, no PCK"
-base=https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls
+base=https://raw.githubusercontent.com/MohammadLV/BackPack/main
 hash=e83ba03d777b33a899bb5bf339b69f5f03e1a4367b6d91f5bca63fa0d198286d
 bin=/usr/local/bin/backpack
 unit=backpack-webui.service

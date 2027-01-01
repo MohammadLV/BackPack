@@ -29,14 +29,6 @@ lists them with a green, yellow or red dot, so one glance shows which link is
 slow or down. A tunnel's own screen still has its single **Ping**. Internal plumbing — the relay port, any SOCKS port,
 the API host — never appears in a message.
 
-Once a week, on **Friday from noon Tehran time**, every admin also receives the
-sponsored image the panel's overview shows, with its link as a button under it
-— a GIF plays in the chat. It is uploaded once and sent to the other admins by
-Telegram's own file id, so the relay carries it a single time. A Friday the
-monitor service was not running for is skipped, not sent late; an admin whose
-delivery failed is tried again later the same Friday, and nobody receives it
-twice.
-
 ## Who may do what
 
 The admin set up with the bot is its **owner**. Further admins can be added

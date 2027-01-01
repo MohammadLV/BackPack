@@ -10,48 +10,22 @@ https://github.com/AminMGMT/BackPack
 Run as root on Linux amd64 with systemd. This build excludes PCK. Use this installer for the fork. The upstream update channel can replace it with a build without mTLS.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
 The installer backs up existing settings and restarts the active panel only. See [certificate setup](docs/reverse-mtls.md) before changing a tunnel. [Matching source](https://github.com/MohammadLV/BackPack/tree/a9292d4cda520c30e3242d15de2afabb9daa15c5) was built with Go 1.26.12 using `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -tags netgo,osusergo -ldflags '-s -w' .`.
 
-## Upstream documentation
+## Documentation
 
 <p align="center">
   <b>High-performance tunneling between Iran and abroad — built in Go.</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/AminMGMT/BackPack/releases/latest">
-    <img src="https://img.shields.io/github/v/release/AminMGMT/BackPack?logo=github&label=release&color=orange" alt="Latest release">
-  </a>
-  <a href="go.mod">
-    <img src="https://img.shields.io/github/go-mod/go-version/AminMGMT/BackPack?logo=go&label=Go" alt="Go version">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/AminMGMT/BackPack?color=orange" alt="License">
-  </a>
-  <a href="https://github.com/AminMGMT/BackPack/stargazers">
-    <img src="https://img.shields.io/github/stars/AminMGMT/BackPack?style=flat&logo=github&color=orange" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/AminMGMT/BackPack/releases">
-    <img src="https://img.shields.io/github/downloads/AminMGMT/BackPack/total?logo=github&label=downloads&color=orange" alt="Downloads">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.star-history.com/aminmgmt/backpack">
-    <img src="https://api.star-history.com/badge?repo=AminMGMT/BackPack&type=trending&theme=dark" alt="GitHub Trending Repository of the Day">
-  </a>
-</p>
-
-<p align="center">
   <a href="tutorial/README.md">Tutorials</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="README_FA.md">فارسی</a> ·
-  <a href="README_RU.md">Русский</a> ·
-  <a href="https://t.me/BlackProtocols">Telegram</a> ·
-  <a href="https://t.me/BlackProtocolsGroup">Community</a>
+  <a href="README_RU.md">Русский</a>
 </p>
 
 ---
@@ -127,7 +101,7 @@ Scrap on TCP), and TCP and TCP Mux take [Stripe](docs/speed.md).
 Run as root on both Linux amd64 servers with systemd. This fork excludes PCK.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
 The installer verifies the binary, backs up existing settings and restarts only the active panel. Run `sudo backpack` to open the menu. [Configure mTLS separately](docs/reverse-mtls.md).
@@ -144,11 +118,6 @@ If the server cannot reach GitHub, BackPack also supports a completely offline i
 See [Installation](docs/install.md).
 
 ---
-
-<p align="center">
-  <sub>This project is sponsored by</sub><br>
-  <a href="https://cloudsnap.cloud/"><img src="img/banner.gif" alt="Cloud Snap" width="100%"></a>
-</p>
 
 ## 2. Configure the Iran server
 
@@ -395,15 +364,3 @@ Forks should use their own name and branding.
 It is permitted to truthfully state that a project is based on or compatible with BackPack.
 
 See [TRADEMARK.md](TRADEMARK.md) for the complete terms.
-
----
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=aminmgmt%2Fbackpack&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&legend=top-left" />
- </picture>
-</a>

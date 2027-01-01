@@ -2,15 +2,11 @@
 #
 # Backpack installer — one command on the VPS (as root):
 #
-#   bash <(curl -fsSL https://raw.githubusercontent.com/AminMGMT/BackPack/main/install.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install.sh)
 #
-# It downloads the prebuilt release tar.gz for this architecture into
-# /root/BackPack and installs the binary, verifying it against the checksum
-# published with the release. If run inside a source checkout and the download
-# fails, it builds from source as a last resort.
-# BP_BUILD_FROM_SOURCE=1 deliberately installs this checkout's build instead
-# of the latest release, for features not present in a published release yet.
-#
+# Linux amd64 uses the LV Tunnel package. Set BP_BUILD_FROM_SOURCE=1
+# in a checkout to compile locally. Other architectures need a matching
+# release from this fork or a trusted source checkout.
 # A server that cannot reach GitHub at all installs offline instead: download
 # the archive on a machine that can, copy it over, and follow the offline steps
 # in the README. Third-party GitHub proxies are deliberately not used — the
@@ -27,7 +23,7 @@ info() { echo -e "${WHITE}[*]${NC} $*"; }
 warn() { echo -e "${GRAY}[!]${NC} $*"; }
 err()  { echo -e "${RED}[x]${NC} $*" >&2; }
 
-REPO="AminMGMT/BackPack"
+REPO="MohammadLV/BackPack"
 BIN_PATH="/usr/local/bin/backpack"
 INSTALL_DIR="/root/BackPack"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-/tmp}")" 2>/dev/null && pwd || echo /tmp)"
@@ -539,6 +535,14 @@ if [[ "${BP_BUILD_FROM_SOURCE:-0}" == 1 ]]; then
   trusted_dir "$SCRIPT_DIR" || { err 'The requested source directory is not trusted'; exit 1; }
   build_from_source
   info "Built requested source checkout -> ${BIN_PATH}"
+elif [[ "$ARCH" == amd64 ]]; then
+  (
+    installer="$(mktemp)"
+    trap 'rm -f -- "$installer"' EXIT
+    curl -fsSL --retry 3 "https://raw.githubusercontent.com/$REPO/main/install-mtls.sh" -o "$installer"
+    test -s "$installer"
+    bash "$installer" </dev/null
+  )
 elif install_release; then
   install_binary_from_tar
   info "Installed release binary -> ${BIN_PATH}"

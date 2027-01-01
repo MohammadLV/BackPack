@@ -9,36 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AminMGMT/BackPack/releases/latest">
-    <img src="https://img.shields.io/github/v/release/AminMGMT/BackPack?logo=github&label=release&color=orange" alt="Latest release">
-  </a>
-  <a href="go.mod">
-    <img src="https://img.shields.io/github/go-mod/go-version/AminMGMT/BackPack?logo=go&label=Go" alt="Go version">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/AminMGMT/BackPack?color=orange" alt="License">
-  </a>
-  <a href="https://github.com/AminMGMT/BackPack/stargazers">
-    <img src="https://img.shields.io/github/stars/AminMGMT/BackPack?style=flat&logo=github&color=orange" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/AminMGMT/BackPack/releases">
-    <img src="https://img.shields.io/github/downloads/AminMGMT/BackPack/total?logo=github&label=downloads&color=orange" alt="Downloads">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.star-history.com/aminmgmt/backpack">
-    <img src="https://api.star-history.com/badge?repo=AminMGMT/BackPack&type=trending&theme=dark" alt="GitHub Trending Repository of the Day">
-  </a>
-</p>
-
-<p align="center">
   <a href="tutorial/README.md">Руководства</a> ·
   <a href="docs/README.md">Документация</a> ·
   <a href="README.md">English</a> ·
-  <a href="README_FA.md">فارسی</a> ·
-  <a href="https://t.me/BlackProtocols">Telegram</a> ·
-  <a href="https://t.me/BlackProtocolsGroup">Сообщество</a>
+  <a href="README_FA.md">فارسی</a>
 </p>
 
 ---
@@ -111,7 +85,7 @@ Scrap — для TCP), а для TCP и TCP Mux — [Stripe](docs/speed.md).
 Запустите от root на обоих серверах Linux amd64 с systemd. Сборка не включает PCK.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/main/install-mtls.sh)
 ```
 
 Установщик проверяет файл, сохраняет настройки и перезапускает только активную панель. Для меню используйте `sudo backpack`. [Настройка mTLS](docs/reverse-mtls.md).
@@ -128,11 +102,6 @@ aarch64 → arm64
 Подробнее: [Installation](docs/install.md).
 
 ---
-
-<p align="center">
-  <sub>Проект спонсируется</sub><br>
-  <a href="https://cloudsnap.cloud/"><img src="img/banner.gif" alt="Cloud Snap" width="100%"></a>
-</p>
 
 ## 2. Настройка иранского сервера
 
@@ -383,15 +352,3 @@ Forks should use their own name and branding.
 It is permitted to truthfully state that a project is based on or compatible with BackPack.
 
 See [TRADEMARK.md](TRADEMARK.md) for the complete terms.
-
----
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=aminmgmt%2Fbackpack&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=aminmgmt/backpack&type=date&legend=top-left" />
- </picture>
-</a>

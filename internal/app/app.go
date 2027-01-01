@@ -14,17 +14,11 @@ const (
 
 	// RepoOwner/RepoName identify the GitHub repository used by the installer
 	// and the release-based updater.
-	RepoOwner = "AminMGMT"
+	RepoOwner = "MohammadLV"
 	RepoName  = "BackPack"
 
 	// SourceURL is where the source lives, printed with the version.
 	SourceURL = "https://github.com/" + RepoOwner + "/" + RepoName
-
-	// ShowcaseURL is the manifest of the overview's showcase box, published
-	// in this repository's img folder next to the image it names, so it
-	// changes with a commit and not a release. Empty leaves the box out. See
-	// manage/showcase.go.
-	ShowcaseURL = "https://raw.githubusercontent.com/" + RepoOwner + "/" + RepoName + "/main/img/ad.json"
 
 	// InstallDir is where the release bundle lives on the VPS.
 	InstallDir = "/root/BackPack"

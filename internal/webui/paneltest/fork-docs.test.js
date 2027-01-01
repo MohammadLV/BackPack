@@ -27,3 +27,12 @@ test('README source revision matches the installer and package name', () => {
   assert.ok(read('README.md').includes(source[1]));
   assert.ok(installer.includes('packages/lv-' + source[2].slice(0, 7) + '-linux-amd64.gz'));
 });
+
+test('LV Tunnel uses main without sponsor placements or prompts', () => {
+  assert.match(installer, /^base=https:\/\/raw\.githubusercontent\.com\/MohammadLV\/BackPack\/main$/m);
+  for (const file of ['README.md', 'README_FA.md', 'README_RU.md',
+    'internal/webui/panel/js/views/overview.js', 'internal/webui/panel/views/support.html',
+    'internal/webui/panel/js/api.js', 'internal/webui/server.go']) {
+    assert.doesNotMatch(read(file), /cloudsnap\.cloud|img\/banner\.gif|api\/showcase|ovShow|data-addr=|star-history\.com/i, file);
+  }
+});

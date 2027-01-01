@@ -48,16 +48,6 @@ tunnels carried it, and whatever is currently wrong. Trouble is shown first on
 purpose: a page that opens with healthy numbers and hides the one failure among
 them is a page that gets glanced at and trusted.
 
-Beside the traffic card sits a square **Sponsored** box: an image (GIF, PNG,
-JPEG or WebP) and a link, published in this repository's `img` folder (`ad.json`
-and the image it names) so it changes with a commit, not a release. To change
-it, edit `img/ad.json` (`image`, `link`, `title`) or replace the image file;
-panels pick it up within 30 minutes. The panel fetches it in the background — direct,
-then through the tunnel relay, like an update — every 30 minutes at most, caches
-it under `/etc/backpack/showcase/`, and serves it from its own origin; the
-browser never contacts the publishing server. With nothing cached the box is
-left out and the page looks as it did before.
-
 *CLI: the opening screen, plus Manage → Status.*
 
 ### Servers — `#/servers`
@@ -250,8 +240,7 @@ These belong to the machine rather than to one tunnel.
 | Alerts | `#/alerts` | The alert history: what fired, when, and about which tunnel. | The alert history |
 | Health check | `#/health` | The machine-level checks — the same list the CLI runs, with the same fixes offered. Reached from the warning bar as well as directly. | Manage → Health Check |
 | Maintenance | `#/maintenance` | Update (also from an uploaded archive), restore points with roll back, and backup: download or upload one, the archives kept on this server with Test / Restore / Delete, and the off-site copy command. The fleet key stays in the menu on purpose. | 4 Backup & Restore, 8 Update |
-| Support | `#/support` | Static. Addresses copy on click. | — |
-| Enjoying Backpack? | `#/star` | Static. | — |
+| Support | `#/support` | LV Tunnel help, source and license. | — |
 
 ## Keeping this page honest
 
