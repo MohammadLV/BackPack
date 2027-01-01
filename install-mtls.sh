@@ -5,31 +5,20 @@ set -euo pipefail
 [[ $EUID == 0 && $(uname -sm) == "Linux x86_64" ]] || { echo "Run as root on Linux amd64." >&2; exit 1; }
 umask 077
 echo "LV Tunnel | unofficial mTLS build c680003 | Linux amd64, no PCK"
-rev=c6800033636803ba63718d2ee0bc4e2425d34f4c
+base=https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls
 hash=81ff99f94f2b603200c78aaa792e8b6142288acec433375764096641a1c81242
 bin=/usr/local/bin/backpack
 unit=backpack-webui.service
 mkdir -p /usr/local/bin
 tmp=$(mktemp -d /usr/local/bin/.lv.XXXXXXXX)
-trap 'rm -rf -- "$tmp"' EXIT
+trap 'rm -f "$tmp/archive.gz" "$tmp/new" "$tmp/old"; rmdir "$tmp"' EXIT
 if [[ -n ${LV_LOCAL_FILE:-} ]]; then
     cp "$LV_LOCAL_FILE" "$tmp/new"
-    echo "$hash  $tmp/new" | sha256sum -c -
 else
-    echo "Building pinned source $rev"
-    curl -fsSL --retry 4 "https://codeload.github.com/MohammadLV/BackPack/tar.gz/$rev" -o "$tmp/src.tgz"
-    mkdir "$tmp/src"
-    tar xzf "$tmp/src.tgz" --strip-components=1 -C "$tmp/src"
-    export GOTOOLCHAIN=local
-    if [[ $(go env GOVERSION 2>/dev/null || true) != go1.26.12 ]]; then
-        curl -fsSL --retry 4 https://go.dev/dl/go1.26.12.linux-amd64.tar.gz -o "$tmp/go.tgz"
-        echo "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f  $tmp/go.tgz" | sha256sum -c -
-        tar xzf "$tmp/go.tgz" -C "$tmp"
-        export PATH="$tmp/go/bin:$PATH"
-    fi
-    (cd "$tmp/src" && CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -tags netgo,osusergo -ldflags "-s -w" -o "$tmp/new" .)
-    hash=$(sha256sum "$tmp/new" | cut -d" " -f1)
+    curl -fsSL --retry 5 --connect-timeout 15 "$base/packages/lv-c680003-linux-amd64.gz" -o "$tmp/archive.gz"
+    gzip -dc "$tmp/archive.gz" > "$tmp/new"
 fi
+echo "$hash  $tmp/new" | sha256sum -c -
 chmod 755 "$tmp/new"
 "$tmp/new" -v
 for cfg in /etc/backpack/*.toml; do
