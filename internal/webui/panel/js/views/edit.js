@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Edit one tunnel.
  *
  * The form is the preview's; the values come from /api/tunnel/settings and go
@@ -36,7 +37,7 @@ function handOver(root, info, close) {
     bindSetupLink(panes);
   }
   root.querySelectorAll('.lede, .intro, .dsub').forEach(n => { n.hidden = true; });
-  [...root.querySelectorAll('button')].filter(b => /^cancel$/i.test(b.textContent.trim()))
+  [...root.querySelectorAll('button')].filter(b => /^cancel$/i.test(sourceText(b).trim()))
     .forEach(b => { b.hidden = true; });
   const note = root.querySelector('.note');
   if (note) note.textContent = 'Saved on this server.';
@@ -67,7 +68,7 @@ function setControl(node, v) {
   if (node.tagName !== 'SELECT') { node.value = val; return; }
   const want = val.trim().toLowerCase();
   const hit = [...node.options].find(o =>
-    o.value.trim().toLowerCase() === want || o.textContent.trim().toLowerCase() === want);
+    o.value.trim().toLowerCase() === want || sourceText(o).trim().toLowerCase() === want);
   if (hit) { node.value = hit.value; return; }
   /* Nothing matched: show the server's value rather than a wrong one. */
   const opt = new Option(val, val, true, true);
@@ -254,14 +255,14 @@ function setupReverseEditor(root, settings, tunnel) {
   const warn = root.querySelector('.df .note');
   warn.textContent = 'Saving restarts this tunnel.';
   root.querySelectorAll('[data-unwired]').forEach(n => { n.closest('.f').hidden = true; });
-  const explain = (node, text) => node.append(el('div', {class:'hint ed-help', dir:'rtl', lang:'fa', text}));
-  explain(port.closest('.f'), 'پورت ارتباط بین دو سرور است. شمارهٔ آن باید در هر دو سمت یکسان باشد.');
+  const explain = (node, text) => node.append(el('div', {class:'hint ed-help', text}));
+  explain(port.closest('.f'), 'Use the same tunnel port on both servers.');
   const map = field('ports');
   const rows = el('div', {class:'ed-routes', dir:'ltr'});
   if (server) {
     map.closest('.f').querySelector('.hint').textContent = 'Iran → Kharej   ·   443=8080';
     map.closest('.f').append(rows);
-    explain(map.closest('.f'), 'سمت چپ ورودی ایران و سمت راست مقصد خارج است. برای چند مسیر از ویرگول انگلیسی استفاده کنید.');
+    explain(map.closest('.f'), 'The left port is in Iran and the right port is the remote destination. Separate routes with commas.');
   }
   function render() {
     const p = port.value.trim().split(':').pop();
@@ -274,21 +275,19 @@ function setupReverseEditor(root, settings, tunnel) {
         const [src, dst] = spec.split('=').map(x => x.trim());
         const local = /^127\.|^\[::1\]:/.test(src);
         rows.append(el('div', {}, el('code', {text:src}), el('span',{text:'→'}),
-          el('code',{text:dst || src.split(':').pop()}), local ? el('small',{text:'فقط محلی',lang:'fa'}) : null));
+          el('code',{text:dst || src.split(':').pop()}), local ? el('small',{text:'Local only'}) : null));
       }
       if (mappings.length > 8) rows.append(el('small', {text:'+' + (mappings.length - 8) + ' more'}));
     }
     const value = field('tune.encryption').value;
     const mtls = value === 'mtls' && tr === 'tcp';
-    mode.textContent = mtls ? 'mTLS 1.3' : 'Security · ' + (picker.childNodes[0].textContent.trim() || 'None');
+    mode.textContent = mtls ? 'mTLS 1.3' : 'Security · ' + (sourceText(picker.childNodes[0]).trim() || 'None');
     mode.hidden = root.querySelector('.ed-sec').hidden;
     const hint = picker.closest('.f').querySelector('.hint');
-    hint.dir = 'rtl';
-    hint.lang = 'fa';
     hint.classList.add('ed-help');
     hint.textContent = mtls
-      ? 'هر دو سرور گواهی یکدیگر را بررسی می‌کنند. برای تونل فعال نیازی به ثبت دوبارهٔ گواهی نیست.'
-      : 'حالت رمزنگاری باید در هر دو سمت یکسان باشد. تغییر یک‌طرفه ارتباط را قطع می‌کند.';
+      ? 'Both servers verify each other’s certificates. An active tunnel does not require another exchange.'
+      : 'Match encryption on both ends. Changing one side disconnects the tunnel.';
   }
   function refresh() {
     const tr = field('transport').value;
@@ -369,8 +368,8 @@ function paintDescriptions(root, opts) {
   if (trDesc) { trDesc.textContent = entry?.desc || ''; trDesc.hidden = !entry?.desc; }
   if (prDesc) {
     const manual = !pr || pr === 'custom';
-    prDesc.textContent = manual ? 'مقادیر فعلی حفظ می‌شوند. برای تغییر دستی به Advanced و سپس Fine Tune بروید.' : pr === 'finland' ? 'آزمایشی برای TCP معکوس، با ۴۸ اتصال آماده در کلاینت، TCP_NODELAY روشن و ضربان هر ۱۰ ثانیه. سرعت بیشتر تضمین نمی‌شود.' : preset?.desc || '';
-    prDesc.dir = manual ? 'rtl' : 'auto';
+    prDesc.textContent = manual ? 'Keep the current values. To change them, open Advanced and then Fine Tune.' : pr === 'finland' ? 'Experimental reverse TCP profile with 48 ready client connections, TCP_NODELAY and a 10-second heartbeat. Speed gains vary.' : preset?.desc || '';
+    prDesc.dir = 'auto';
     prDesc.classList.toggle('ed-help', manual || pr === 'finland');
     prDesc.hidden = !prDesc.textContent;
   }
@@ -547,7 +546,7 @@ function syncControls(root) {
     const want = input.value.trim().toLowerCase();
     const opts = [...sel.querySelectorAll('.selopt')];
     const opt = opts.find(o => (o.dataset.value || '').toLowerCase() === want)
-      || opts.find(o => o.textContent.trim().toLowerCase() === want);
+      || opts.find(o => sourceText(o).trim().toLowerCase() === want);
     sel.childNodes[0].textContent = opt ? opt.textContent : input.value;
   });
 }
@@ -705,7 +704,11 @@ export async function editView(ctx) {
       const fl = root.querySelector('.dh .fl');
       if (fl) fl.innerHTML = flagMark(t);
       const ttl = root.querySelector('.dh .ttl input, .dh .ttl > div');
-      if (ttl) { if ('value' in ttl) ttl.value = name; else ttl.textContent = name; }
+      if (ttl) {
+        ttl.translate = false;
+        if ('value' in ttl) ttl.value = name;
+        else ttl.textContent = name;
+      }
       const sub = root.querySelector('.dh .ttl small');
       if (sub && t) sub.textContent = [kindLabel(t), t.addr].filter(Boolean).join(' · ');
 
@@ -797,7 +800,7 @@ export async function editView(ctx) {
 
       /* Random asks the server for a free port rather than rolling one here. */
       [...root.querySelectorAll('button')]
-        .filter(b => /^random$/i.test(b.textContent.trim()))
+        .filter(b => /^random$/i.test(sourceText(b).trim()))
         .forEach(b => b.addEventListener('click', async () => {
           try {
             const r = await api.tunnelSuggest();

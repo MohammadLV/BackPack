@@ -44,16 +44,16 @@ func (s *server) handleChannel(w http.ResponseWriter, r *http.Request) {
 // every installed app at the root, where the panel no longer answers.
 var manifestJSON = []byte(`{
   "id": "./",
-  "name": "Backpack Panel",
-  "short_name": "Backpack",
-  "description": "Live tunnel and server monitoring for Backpack.",
+  "name": "LV Tunnel",
+  "short_name": "LV Tunnel",
+  "description": "Live tunnel and server monitoring for LV Tunnel.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#141415",
-  "theme_color": "#141415",
+  "background_color": "#081321",
+  "theme_color": "#081321",
   "categories": ["utilities", "productivity"],
   "icons": [
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -80,15 +80,8 @@ var (
 //go:embed assets/sw.js
 var serviceWorkerJS []byte
 
-// iconSVG is the Backpack mark, a pack with a terminal prompt cut out of it, on
-// its own dark tile. assets/icons/generate.py draws the same shape as PNG.
-var iconSVG = []byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="23" fill="#0b0b0d"/>
-  <g transform="translate(0 4)">
-    <path fill="none" stroke="#ff6a2b" stroke-width="6" stroke-linecap="round" d="M38 22v-5c0-10 24-10 24 0v5"/>
-    <path fill="#ff6a2b" fill-rule="evenodd" d="M38 21h24a19 19 0 0 1 19 19v27a19 19 0 0 1-19 19H38a19 19 0 0 1-19-19V40a19 19 0 0 1 19-19zM36.5 40.2l12 11a3.75 3.75 0 0 1 0 5.6l-12 11a3.75 3.75 0 0 1-5-5.6l9-8.2-9-8.2a3.75 3.75 0 0 1 5-5.6zM52 64.25h15a3.75 3.75 0 0 1 0 7.5H52a3.75 3.75 0 0 1 0-7.5z"/>
-  </g>
-</svg>`)
+// The LV monogram is also rendered by assets/icons/generate.py.
+var iconSVG = []byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="#081321"/><path fill="#46e5cf" d="M12 22L27 22L27 64L43 64L48 78L12 78ZM32 22L48 22L59 55L73 22L90 22L65 78L53 78Z"/></svg>`)
 
 func handleManifest(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/manifest+json")

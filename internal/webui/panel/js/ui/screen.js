@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Opening a screen.
  *
  * Each screen owns a stylesheet and a markup template, both lifted from the
@@ -189,7 +190,7 @@ function wire(root, close) {
 
   /* Copy buttons sat beside the thing they copy in every preview. */
   root.querySelectorAll('button').forEach(b => {
-    if (!/^copy/i.test(b.textContent.trim()) || b.dataset.copyOwn) return;
+    if (!/^copy/i.test(sourceText(b).trim()) || b.dataset.copyOwn) return;
     b.addEventListener('click', async () => {
       const box = b.closest('div, li, tr') || root;
       const src = box.querySelector('input, code, .mono, .addr, .ad0');
@@ -202,7 +203,7 @@ function wire(root, close) {
   /* Buttons whose whole job is to shut the dialog, however they are labelled. */
   root.querySelectorAll('button').forEach(b => {
     if (b.dataset.fn) return;
-    if (/^(close|cancel|done|not now)$/i.test(b.textContent.trim())) {
+    if (/^(close|cancel|done|not now)$/i.test(sourceText(b).trim())) {
       b.addEventListener('click', close);
     }
   });

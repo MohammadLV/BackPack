@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Backpack</title>
+<title>LV Tunnel</title>
 <meta name="color-scheme" content="dark light">
 <!-- The browser paints its own chrome from this; it has to follow the theme,
      so js/main.js rewrites it whenever the ground changes. -->
-<meta name="theme-color" content="#141415">
+<meta name="theme-color" content="#081321">
 <!-- Named, so the browser does not go looking for /favicon.ico at the host's
      root: the panel answers nowhere outside its base path, and every page load
      logged a 404 for it. -->
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="__BASE_PATH__/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Backpack">
+<meta name="apple-mobile-web-app-title" content="LV Tunnel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <link rel="stylesheet" href="css/tokens.css">
@@ -42,8 +42,12 @@
 <script nonce="__CSP_NONCE__">
   /* The theme is read before first paint so a dark panel never flashes white. */
   try {
+    if (localStorage.getItem('bp_lang') === 'fa') {
+      document.documentElement.lang = 'fa';
+      document.documentElement.dir = 'rtl';
+    }
     var t = localStorage.getItem('bp_theme') || 'dark';
-    var a = localStorage.getItem('bp_accent') || 'orange';
+    var a = localStorage.getItem('bp_accent') || 'lagoon';
     /* the names an earlier panel stored */
     var was = {signal:'orange',ember:'orange',lime:'emerald',azure:'cobalt',crimson:'magenta'};
     if (was[a]) { a = was[a]; localStorage.setItem('bp_accent', a); }
@@ -61,20 +65,13 @@
 <div id="boot">
   <div class="boot-stage">
     <div class="boot-mark packing">
-      <svg class="pk" viewBox="12 -18 76 108" aria-hidden="true">
-        <rect class="pk-drop" x="44" y="-12" width="12" height="12" rx="3.5"/><rect class="pk-drop" x="44" y="-12" width="12" height="12" rx="3.5"/><rect class="pk-drop" x="44" y="-12" width="12" height="12" rx="3.5"/>
-        <g class="pk-bag">
-          <path class="pk-handle" d="M38 22v-5c0-10 24-10 24 0v5"/>
-          <path fill-rule="evenodd" d="M38 21h24a19 19 0 0 1 19 19v27a19 19 0 0 1-19 19H38a19 19 0 0 1-19-19V40a19 19 0 0 1 19-19zM36.5 40.2l12 11a3.75 3.75 0 0 1 0 5.6l-12 11a3.75 3.75 0 0 1-5-5.6l9-8.2-9-8.2a3.75 3.75 0 0 1 5-5.6zM52 64.25h15a3.75 3.75 0 0 1 0 7.5H52a3.75 3.75 0 0 1 0-7.5z"/>
-          <rect class="pk-cur" x="47.5" y="63.5" width="24" height="9" rx="4.5"/>
-        </g>
-      </svg>
+      <svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" transform="translate(-3 -3) scale(.3)" d="M12 22L27 22L27 64L43 64L48 78L12 78ZM32 22L48 22L59 55L73 22L90 22L65 78L53 78Z"/></svg>
     </div>
-    <div class="boot-title">Backpack</div>
+    <div class="boot-title">LV Tunnel</div>
     <div class="boot-sub" id="boot-sub">Loading…</div>
     <div class="boot-reads">
-      <div class="boot-read" id="read-stats"><span>/api/stats</span><span class="ln"><i></i></span></div>
-      <div class="boot-read" id="read-tunnels"><span>/api/tunnels</span><span class="ln"><i></i></span></div>
+      <div class="boot-read" id="read-stats"><span>Server</span><span class="ln"><i></i></span></div>
+      <div class="boot-read" id="read-tunnels"><span>Tunnels</span><span class="ln"><i></i></span></div>
     </div>
   </div>
 </div>
@@ -87,10 +84,14 @@
       <div class="hz">
         <header class="HH">
           <div class="mk" data-icon="pack"></div>
-          <div class="who"><b>Backpack</b><small id="hdr-sub">—</small></div>
+          <div class="who"><b>LV Tunnel</b><small id="hdr-sub">—</small></div>
 
           <span class="sp"></span>
 
+          <select id="ui-language" dir="ltr" translate="no" aria-label="Panel language">
+            <option value="en" lang="en">English</option>
+            <option value="fa" lang="fa">فارسی</option>
+          </select>
           <button class="pal2" id="appearance-btn" title="Appearance"
                   aria-haspopup="true" aria-expanded="false">
             <span class="sw0"></span><span class="t2">Appearance</span>
@@ -180,6 +181,7 @@
   </div>
   <h4>Accent</h4>
   <div class="dots" id="ap-accent">
+    <button data-a="lagoon" style="--c:#46e5cf" title="Lagoon" aria-label="Lagoon accent"></button>
     <button data-a="orange" style="--c:#ff6a2b" title="Orange" aria-label="Orange accent"></button>
     <button data-a="emerald" style="--c:#14c98c" title="Emerald" aria-label="Emerald accent"></button>
     <button data-a="cobalt" style="--c:#4f7cff" title="Cobalt" aria-label="Cobalt accent"></button>

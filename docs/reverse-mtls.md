@@ -10,6 +10,18 @@ This fork adds `encryption = "mtls"` to standalone reverse TCP. Both ends must r
 
 ## راه‌اندازی از پنل
 
+برای نمایش راهنما به فارسی، بالای پنل یا صفحهٔ ورود **فارسی** را انتخاب کنید. در «ساخت تونل» دکمهٔ «راهنمای گزینه‌ها» را روشن کنید. برای ویرایش، از مداد وارد «امنیت» و سپس «تبادل گواهی» شوید.
+
+| English | فارسی |
+| --- | --- |
+| Add tunnel → Reverse | افزودن تونل ← معکوس |
+| Encryption | رمزنگاری |
+| Get local certificate | دریافت گواهی این سرور |
+| Trust peer certificate | اعتماد به گواهی سرور مقابل |
+| Security → Certificate exchange | امنیت ← تبادل گواهی |
+
+Select **English** or **فارسی** on the sign-in screen or in the panel header. **Field help** toggles explanations without changing the tunnel settings.
+
 ۱. نسخهٔ فورک را روی هر دو سرور نصب کنید. در پنل ایران از **Add a tunnel** گزینهٔ **Reverse** را بزنید. در مرحلهٔ **Tunnel** خانواده و نوع انتقال را **TCP** انتخاب کنید. پورت آزاد را تعیین کنید و در **Encryption** گزینهٔ **Mutual TLS 1.3** را بزنید. برای ویرایش تونل موجود، مسیر **مداد ← Security ← Certificate exchange** را باز کنید.
 
 ۲. با **Get local certificate** گواهی عمومی ایران را دریافت کنید. اگر هنوز تونلی روی سرور خارج ندارید، از دستورهای **client** در بخش خط فرمان پایین استفاده کنید. گواهی عمومی هر سرور را از مسیری مطمئن به سرور دیگر بدهید. در پنل با **Trust peer certificate** یا در خط فرمان با `mtls trust` آن را ثبت کنید. ثبت اعتماد فوری است و با لغو ویرایش برنمی‌گردد.

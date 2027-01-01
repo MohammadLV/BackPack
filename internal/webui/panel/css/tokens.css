@@ -39,11 +39,11 @@
   body{min-height:100dvh;background:var(--bg);color:var(--tx);
        font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;
        -webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
-  body[data-t="dark"]{color:#ededed;
-    --bg:#141415;--s1:#19191b;--s2:#1e1e20;--s3:#262628;
+  body[data-t="dark"]{color:#eef6ff;
+    --bg:#081321;--s1:#101f31;--s2:#16283c;--s3:#20354b;
     --ln:rgba(237,237,237,.08);--ln2:rgba(237,237,237,.14);--ln3:rgba(237,237,237,.3);
-    --tx:#ededed;--tx2:#d4d4d6;--mu:#a1a1a6;--dim:#85858b;--faint:#4a4a4f;
-    --sunk:rgba(237,237,237,.05);--lift:0 18px 44px -24px rgba(0,0,0,.8);--spark:#ededed}
+    --tx:#eef6ff;--tx2:#d2e1ef;--mu:#a9bfd3;--dim:#91aac0;--faint:#486078;
+    --sunk:rgba(237,237,237,.05);--lift:0 18px 44px -24px rgba(0,0,0,.8);--spark:#eef6ff}
   body[data-t="light"]{color:#171717;
     --bg:#fafafa;--s1:#ffffff;--s2:#fafafa;--s3:#f4f4f5;
     --ln:rgba(23,23,23,.08);--ln2:rgba(23,23,23,.15);--ln3:rgba(23,23,23,.32);
@@ -52,7 +52,7 @@
   /* The ground of a text field. Two screens defined it for themselves and every
      other screen that used it — Settings, the alerts — got nothing, so their
      fields were transparent. */
-  body[data-t="dark"]{--field:#0f0f10}
+  body[data-t="dark"]{--field:#091725}
   body[data-t="light"]{--field:#ffffff}
   :root{--ok:#22c55e;--wr:#f59e0b;--er:#ef4444;--spring:cubic-bezier(.22,1,.36,1)}
   /* Status colours toned to sit inside the ground rather than shout over it. */

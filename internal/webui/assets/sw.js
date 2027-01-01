@@ -16,9 +16,9 @@
 const OFFLINE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Backpack · Offline</title>
+<title>LV Tunnel · Offline</title>
 <style>
-  :root{color-scheme:dark light;--bg:#141415;--s1:#19191b;--ln:rgba(255,255,255,.1);
+  :root{color-scheme:dark light;--bg:#081321;--s1:#101f31;--ln:rgba(255,255,255,.1);
     --tx:#fafafa;--dim:#8e8e8e}
   @media (prefers-color-scheme:light){:root{--bg:#fafafa;--s1:#ffffff;--ln:rgba(0,0,0,.1);
     --tx:#0a0a0a;--dim:#6b6b6b}}
@@ -29,7 +29,7 @@ const OFFLINE = `<!doctype html>
   .card{width:min(340px,100%);padding:30px 24px 24px;text-align:center;background:var(--s1);
     border:1px solid var(--ln);border-radius:16px}
   .mark{width:46px;height:46px;margin:0 auto 14px;border-radius:14px;display:grid;place-items:center;
-    background:var(--tx);color:var(--bg)}
+    background:#081321;color:#46e5cf}
   svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   .mark svg{width:30px;height:30px}
   h1{font-size:20px;font-weight:500;margin:0 0 6px}
@@ -38,7 +38,7 @@ const OFFLINE = `<!doctype html>
     font:inherit;font-size:13.5px;font-weight:500;color:var(--bg);background:var(--tx)}
 </style></head>
 <body><div class="card">
-  <div class="mark"><svg viewBox="0 0 24 24"><g transform="scale(.2857) translate(-8 -4)"><path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" d="M38 22v-5c0-10 24-10 24 0v5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M38 21h24a19 19 0 0 1 19 19v27a19 19 0 0 1-19 19H38a19 19 0 0 1-19-19V40a19 19 0 0 1 19-19zM36.5 40.2l12 11a3.75 3.75 0 0 1 0 5.6l-12 11a3.75 3.75 0 0 1-5-5.6l9-8.2-9-8.2a3.75 3.75 0 0 1 5-5.6zM52 64.25h15a3.75 3.75 0 0 1 0 7.5H52a3.75 3.75 0 0 1 0-7.5z"/></g></svg></div>
+  <div class="mark"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" transform="translate(-3 -3) scale(.3)" d="M12 22L27 22L27 64L43 64L48 78L12 78ZM32 22L48 22L59 55L73 22L90 22L65 78L53 78Z"/></svg></div>
   <h1>No connection</h1>
   <p>The panel could not be reached. It runs on your server, so this usually
      means this device is offline &mdash; or the server is.</p>

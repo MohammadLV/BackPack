@@ -12,6 +12,7 @@ import { mountStrip } from './ui/strip.js';
 import { startPWA } from './ui/pwa.js';
 import * as api from './api.js';
 import { startSeason } from './ui/season.js';
+import { startLanguage } from './lib/language.js';
 import { holdPage, answered } from './ui/loader.js';
 
 /* ---- appearance ----------------------------------------------------------
@@ -24,7 +25,7 @@ function setTheme(t) {
   /* The browser paints the address bar and the notch from this, so it has to
      follow the ground rather than stay at whatever the markup shipped with. */
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'light' ? '#fafafa' : '#141415');
+  if (meta) meta.setAttribute('content', t === 'light' ? '#fafafa' : '#081321');
   markAppearance();
 }
 
@@ -72,8 +73,8 @@ function toggleAppearance() {
 function paintHeader(state) {
   const s = state.stats;
   if (!s) return;
-  $('.HH .who b').textContent = s.hostname || 'Backpack';
-  $('#hdr-sub').textContent = [s.version, s.location].filter(Boolean).join(' · ') || '—';
+  $('.HH .who b').textContent = 'LV Tunnel';
+  $('#hdr-sub').textContent = [s.hostname, s.version, s.location].filter(Boolean).join(' · ') || '—';
   /* Only speak when something is wrong or actionable. */
   $('#warnbar').hidden = s.monitorRunning !== false;
 }
@@ -244,11 +245,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let theme = 'dark', accent = 'none';
   try {
     theme = localStorage.getItem('bp_theme') || 'dark';
-    accent = localStorage.getItem('bp_accent') || 'orange';
+    accent = localStorage.getItem('bp_accent') || 'lagoon';
   } catch (e) {}
   setTheme(theme);
   setAccent(accent);
   paintIcons();
+  startLanguage();
 
   /* Every binding is optional and independent.
    *

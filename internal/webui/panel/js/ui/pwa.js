@@ -47,14 +47,14 @@ async function install() {
     ev.prompt();
     try {
       const { outcome } = await ev.userChoice;
-      if (outcome === 'accepted') toast('Installing Backpack on this device.');
+      if (outcome === 'accepted') toast('Installing LV Tunnel on this device.');
     } catch (e) { /* the prompt was dismissed */ }
     paintButton();
     return;
   }
   if (isIOS()) {
     await confirmBox({
-      title: 'Install Backpack',
+      title: 'Install LV Tunnel',
       body: 'Install from Safari’s Share sheet.',
       lines: [
         { text: '1. Tap Share' },

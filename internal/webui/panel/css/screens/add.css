@@ -455,14 +455,15 @@ body[data-t][data-accent] .dlg.add .rp2.on .rp-load i.on{background:var(--ac)}
 .dlg.add .guide-toggle[aria-pressed=true]{color:var(--tx);background:var(--s3)}
 .dlg.add .guide-toggle[aria-pressed=true]::before{content:"✓";margin-left:5px;color:var(--ok)}
 .dlg.add #dlgSub{text-align:left}
-.dlg.add .add-fa,.dlg.add [lang=fa]:not(.guide-toggle),.dlg.add #dirnote{font-family:Tahoma,sans-serif;letter-spacing:normal;line-height:1.9}
-.dlg.add .add-fa,.dlg.add #dirnote,.dlg.add .ed-help,.dlg.add .typegrp [lang=fa]{text-align:right;direction:rtl;font-size:12px;color:var(--tx2);white-space:normal;overflow-wrap:anywhere}
+.dlg.add .add-fa,.dlg.add .local-help:not(.guide-toggle),.dlg.add #dirnote{font-family:Tahoma,sans-serif;letter-spacing:normal;line-height:1.9}
+.dlg.add .add-fa,.dlg.add #dirnote,.dlg.add .ed-help,.dlg.add .typegrp .local-help{text-align:right;direction:rtl;font-size:12px;color:var(--tx2);white-space:normal;overflow-wrap:anywhere}
 .dlg.add .add-fa{margin-top:5px}
 .dlg.add .dr2b > .add-fa{padding:0 12px 12px;margin-top:-4px;cursor:default}
 .dlg.add .add-fa:has(+ #trlist){margin-block:9px}
 .dlg.add #dirnote{max-width:none}
 .dlg.add .add-fa:empty{display:none}
-.dlg.add .rp2 .rp-load::after{content:"مصرف منابع";font-family:Tahoma,sans-serif}
+html[lang=en] .dlg.add .rp2 .rp-load::after{content:"Resource use"}
+html[lang=fa] .dlg.add .rp2 .rp-load::after{content:"مصرف منابع";font-family:Tahoma,sans-serif}
 .dlg.add .guide-toggle:focus-visible,.dlg.add summary:focus-visible{outline:2px solid var(--ac,var(--tx));outline-offset:2px}
 .dlg.add .trgrid button:has(.add-fa){display:block;min-width:0;height:auto}
 .dlg.add .trgrid button.rp2:has(.add-fa){display:grid}

@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Everything known about one tunnel: traffic, the peer, limits, the bot relay,
  * the certificate, failover, the connection pool and — on a KCP link — what the
  * error correction is actually repairing.
@@ -74,7 +75,7 @@ function values(t) {
  * badge that sits in it. */
 function setSection(root, heading, html) {
   for (const h of $$('.sec2 h4', root)) {
-    if (h.textContent.trim().toLowerCase() !== heading.toLowerCase()) continue;
+    if (sourceText(h).trim().toLowerCase() !== heading.toLowerCase()) continue;
     const sec = h.closest('.sec2');
     const body = sec.nextElementSibling;
     if (body) body.outerHTML = html;
@@ -228,7 +229,7 @@ function dayChart(days) {
 /* A section is its <h4> heading and the list that follows it. */
 function dropSection(root, heading) {
   for (const h of $$('.sec2 h4', root)) {
-    if (h.textContent.trim().toLowerCase() !== heading.toLowerCase()) continue;
+    if (sourceText(h).trim().toLowerCase() !== heading.toLowerCase()) continue;
     const sec = h.closest('.sec2');
     const list = sec.nextElementSibling;
     sec.remove();
@@ -240,7 +241,7 @@ function dropSection(root, heading) {
 function fill(root, t) {
   const v = values(t);
   for (const row of $$('.dr2', root)) {
-    const k = row.querySelector('.k2')?.textContent.trim();
+    const k = sourceText(row.querySelector('.k2')).trim();
     const val = row.querySelector('.v2');
     if (!k || !val) continue;
     if (!(k in v)) continue;                 /* explanatory rows keep their text */

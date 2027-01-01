@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Add a tunnel: pick the side, then the transport family, then the transport,
  * then the settings that side actually has.
  *
@@ -406,7 +407,7 @@ export function addView(ctx) {
           const input = el('input', { type: 'text', name, hidden: true });
           // The label it was drawn with is the default, so an untouched menu
           // means what it appears to mean.
-          const shown = sel.childNodes[0]?.textContent?.trim() || '';
+          const shown = sourceText(sel.childNodes[0]).trim() || '';
           const start = choices.find(c => c.label === shown) || choices[0];
           input.value = start.value;
           input.dataset.drawn = '1';
@@ -539,8 +540,8 @@ export function addView(ctx) {
            under "Reverse — the kharej server dials in to Iran". */
         const note = root.querySelector('#dirnote');
         if (note) note.textContent = direct
-          ? 'روش اتصال مستقیم را بر اساس امکانات دو سرور انتخاب کنید.'
-          : 'در اتصال معکوس، سرور خارج به ایران وصل می‌شود.';
+          ? 'Select a direct method supported by both servers.'
+          : 'In a reverse tunnel, the remote server connects to Iran.';
         if (direct) suggestDirect(chosen.side);
 
         /* "server" is the Iran side, "client" the kharej side — the words the
@@ -962,7 +963,7 @@ export function addView(ctx) {
       [...root.querySelectorAll('.withb')]
         .filter(w => w.querySelector('input[name="tunnelPort"]'))
         .forEach(wrap => wrap.querySelectorAll('button').forEach(b => {
-          if (!/^random$/i.test(b.textContent.trim())) return;
+          if (!/^random$/i.test(sourceText(b).trim())) return;
           b.addEventListener('click', async () => {
             try {
               const r = await api.tunnelSuggest();
@@ -1002,7 +1003,7 @@ export function addView(ctx) {
       });
 
       [...root.querySelectorAll('button')]
-        .filter(b => /show as a cli command/i.test(b.textContent.trim()))
+        .filter(b => /show as a cli command/i.test(sourceText(b).trim()))
         .forEach(b => b.addEventListener('click', async () => {
           const get = n => root.querySelector(`[name="${n}"], #${n}`)?.value?.trim() || '';
           const line = ['sudo backpack',
@@ -1185,18 +1186,18 @@ export function addView(ctx) {
         const kind = el('div', { class: 'typegrp' });
         kind.innerHTML = `<div class="here-card">
             <span class="here-flag"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
-            <div><b>Iran · راه‌اندازی از ایران</b><small dir="rtl" lang="fa">ساخت تونل را از ایران شروع کنید. روی سرور خارج، لینک راه‌اندازی را در بخش پایین وارد کنید.</small></div></div>
-          <div class="lede2 kindq" dir="rtl" lang="fa">ارتباط بین دو سرور چگونه برقرار شود؟</div>
+            <div><b>Iran · Start here</b><small class="local-help">Start on the Iran server. On the remote server, paste the setup link below.</small></div></div>
+          <div class="lede2 kindq local-help">How should the servers connect?</div>
           <div class="grp3 kindgrp"><div class="choices">
             <button type="button" class="ch4" data-kind="rev">
               <span class="ic4"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></span>
               <b>Reverse<span class="rec">Usual</span></b>
-              <i lang="fa" dir="rtl">خارج به ایران وصل می‌شود. برای تونل معکوس با mTLS این گزینه را انتخاب کنید.</i>
+              <i class="local-help">The remote server connects to Iran. Use this for reverse TCP with mTLS.</i>
               <div class="diagram"><span class="route"><span>kharej</span><i class="rt"></i><span>Iran</span></span></div></button>
             <button type="button" class="ch4" data-kind="dir">
               <span class="ic4"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></span>
               <b>Direct</b>
-              <i lang="fa" dir="rtl">اتصال مستقیم یا شبکهٔ خصوصی بین دو سرور. جهت اتصال به روش انتخابی بستگی دارد.</i>
+              <i class="local-help">Direct link or private network. The selected method determines the direction.</i>
               <div class="diagram"><span class="route"><span>Iran</span><i class="rt"></i><span>kharej</span></span></div></button>
           </div></div>`;
         side.append(kind);
@@ -1221,7 +1222,7 @@ export function addView(ctx) {
         const pane = () => el('div', { class: 'step', hidden: true });
         const perf = pane(), opt = pane();
         root.querySelectorAll('.grp3').forEach(g => {
-          const head = g.querySelector('.gl3')?.childNodes[0]?.textContent?.trim();
+          const head = sourceText(g.querySelector('.gl3')?.childNodes[0]).trim();
           if (head === 'Performance') perf.append(g);
           if (head === 'Optional') opt.append(g);
         });

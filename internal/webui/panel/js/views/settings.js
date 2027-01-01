@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Settings: panel access, security, the bot, and the release channel.
  *
  * CLI: 5 Web Panel, 6 Telegram Bot, 8 Update → Release channel.
@@ -22,7 +23,7 @@ function setControl(node, v) {
   if (node.tagName !== 'SELECT') { node.value = val; return; }
   const want = val.trim().toLowerCase();
   const hit = [...node.options].find(o =>
-    o.value.trim().toLowerCase() === want || o.textContent.trim().toLowerCase() === want);
+    o.value.trim().toLowerCase() === want || sourceText(o).trim().toLowerCase() === want);
   if (hit) { node.value = hit.value; return; }
   /* Nothing matched: show the server's value rather than a wrong one. */
   const opt = new Option(val, val, true, true);
@@ -71,7 +72,7 @@ function fill(root, values, prefix = '') {
  * plausible sentence. */
 function say(root, label, text) {
   for (const b of root.querySelectorAll('b')) {
-    if (b.textContent.trim() !== label) continue;
+    if (sourceText(b).trim() !== label) continue;
     const line = b.nextElementSibling;
     if (line) line.textContent = text || 'could not be read';
     return b;
@@ -148,7 +149,7 @@ export function settingsView(ctx) {
          threw on "Cannot access 'byText' before initialization" — and every
          control after that line, from Revoke to Save bot, was never wired. */
       const byText = re => [...root.querySelectorAll('button')]
-        .filter(b => re.test(b.textContent.trim()));
+        .filter(b => re.test(sourceText(b).trim()));
 
       /* Two panes both call their button "Save" — the panel's port and the
          Telegram bot's settings. Matching on the word alone gave both of them
@@ -158,7 +159,7 @@ export function settingsView(ctx) {
       const inPane = k => root.querySelector(`[data-p="${k}"]`);
       const byTextIn = (k, re) => {
         const pane = inPane(k);
-        return pane ? [...pane.querySelectorAll('button')].filter(b => re.test(b.textContent.trim())) : [];
+        return pane ? [...pane.querySelectorAll('button')].filter(b => re.test(sourceText(b).trim())) : [];
       };
 
       if (tg.status === 'fulfilled') fill(root, tg.value);
@@ -393,7 +394,7 @@ export function settingsView(ctx) {
            strangers as its signed-in devices. They are .arow inside the group
            the heading names. */
         const group = [...root.querySelectorAll('[data-p="security"] .grp2')]
-          .find(g => /signed-in devices/i.test(g.querySelector('.gl2')?.textContent || ''));
+          .find(g => /signed-in devices/i.test(sourceText(g.querySelector('.gl2'))));
         if (group) {
           const rows = ses.value || [];
           group.querySelectorAll('.arow').forEach(r => r.remove());
@@ -528,7 +529,7 @@ export function settingsView(ctx) {
       {
         const pane = inPane('access');
         const portGrp = pane?.querySelector('.grp2:nth-of-type(1)') ? [...pane.querySelectorAll('.grp2')]
-          .find(g => /^port$/i.test(g.querySelector('.gl2')?.textContent.trim() || '')) : null;
+          .find(g => /^port$/i.test(sourceText(g.querySelector('.gl2')).trim() || '')) : null;
         const host = el('div', { class: 'grp2', id: 'pselfgrp' });
         if (pane) (portGrp ? portGrp.after(host) : pane.append(host));
         let self = null;
@@ -700,7 +701,7 @@ export function settingsView(ctx) {
          button here would be a button that cannot work. */
       {
         const label = [...root.querySelectorAll('.gl2')]
-          .find(g => g.textContent.trim().toLowerCase() === 'restore points');
+          .find(g => sourceText(g).trim().toLowerCase() === 'restore points');
         const box = label?.parentElement;
         if (box) {
           /* tunnels is null on a restore point taken while there were none —

@@ -4,14 +4,7 @@
 import { reads } from '../api.js';
 
 const MARK = `
-  <svg class="pk" viewBox="12 -18 76 108" aria-hidden="true">
-    <rect class="pk-drop" x="44" y="-12" width="12" height="12" rx="3.5"/><rect class="pk-drop" x="44" y="-12" width="12" height="12" rx="3.5"/><rect class="pk-drop" x="44" y="-12" width="12" height="12" rx="3.5"/>
-    <g class="pk-bag">
-      <path class="pk-handle" d="M38 22v-5c0-10 24-10 24 0v5"/>
-      <path fill-rule="evenodd" d="M38 21h24a19 19 0 0 1 19 19v27a19 19 0 0 1-19 19H38a19 19 0 0 1-19-19V40a19 19 0 0 1 19-19zM36.5 40.2l12 11a3.75 3.75 0 0 1 0 5.6l-12 11a3.75 3.75 0 0 1-5-5.6l9-8.2-9-8.2a3.75 3.75 0 0 1 5-5.6zM52 64.25h15a3.75 3.75 0 0 1 0 7.5H52a3.75 3.75 0 0 1 0-7.5z"/>
-      <rect class="pk-cur" x="47.5" y="63.5" width="24" height="9" rx="4.5"/>
-    </g>
-  </svg>`;
+  <svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" transform="translate(-3 -3) scale(.3)" d="M12 22L27 22L27 64L43 64L48 78L12 78ZM32 22L48 22L59 55L73 22L90 22L65 78L53 78Z"/></svg>`;
 
 /* Longest a screen is held back for a server that is slow to answer. */
 const CAP = 6000;

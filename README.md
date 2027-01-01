@@ -64,10 +64,11 @@ This fork supports `encryption = "mtls"` on standalone reverse TCP. Install it o
 | --- | --- |
 | Create | **Add a tunnel → Reverse → Tunnel → TCP → Encryption → Mutual TLS 1.3** |
 | Edit | **Pencil → Security → Encryption**. Expand **Certificate exchange** to manage public certificates. |
+| Panel theme | Select **Appearance → Lagoon** for the turquoise LV Tunnel accent. The light and dark modes both support it. |
 | Custom VIP | Experimental reverse TCP preset with 48 client connections, TCP_NODELAY and a 10-second heartbeat. Encryption stays unchanged. |
 | Tune manually | In the reverse editor choose **Connection → Performance preset → Custom**, then **Advanced → Fine Tune**. Custom retains the saved values. Throughput is available only for KCP. |
 | Check forwarding | **Ports** on the Iran side shows the listener and destination. A loopback listener is local only. |
-| Read Persian hints | Toggle **راهنمای فارسی** in the creation wizard. |
+| Panel language | Select **English** or **فارسی** on sign-in or in the header. The browser remembers your choice for this panel. Use **Field help** in the creation wizard to hide or show explanations. |
 
 The setup link carries a secret token. Exchange public certificates separately before activating mTLS. See [completed work and open tasks](TODO.md).
 

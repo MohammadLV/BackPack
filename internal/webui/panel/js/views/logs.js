@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Live log for one tunnel.
  *
  * CLI: Manage → Manage Tunnels → Live Log.
@@ -129,7 +130,7 @@ export async function logsView(ctx) {
       const fl = root.querySelector('.dh .fl');
       if (fl) fl.innerHTML = flagMark(t);
       const ttl = root.querySelector('.dh .ttl > div');
-      if (ttl) ttl.textContent = name;
+      if (ttl) { ttl.translate = false; ttl.textContent = name; }
       const sub = root.querySelector('.dh .ttl small');
       if (sub && t) sub.textContent =
         [t.peerLocation, t.peerISP, kindLabel(t)].filter(Boolean).join(' · ');
@@ -170,11 +171,11 @@ export async function logsView(ctx) {
       };
       const tools = $$('.tool', root);
       (root.querySelector('#copyBtn')
-        || tools.find(b => /copy/i.test(b.textContent)))?.addEventListener('click', copyLog);
+        || tools.find(b => /copy/i.test(sourceText(b))))?.addEventListener('click', copyLog);
 
       /* Saved from what is on screen rather than fetched again: the lines here
          are the ones the operator is looking at, filter and all. */
-      tools.find(b => /download/i.test(b.textContent))?.addEventListener('click', () => {
+      tools.find(b => /download/i.test(sourceText(b)))?.addEventListener('click', () => {
         const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

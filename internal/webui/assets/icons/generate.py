@@ -3,40 +3,13 @@
 
     python3 internal/webui/assets/icons/generate.py internal/webui/assets/icons
 
-Rasterises the Backpack mark, a pack with a terminal prompt cut out of it.
-
-The mark already exists as an SVG (internal/webui/handlers_app.go) and that is
-what desktop browsers use. iOS ignores SVG for a home-screen icon, and Android's
-maskable icons want a real bitmap with a safe zone, so the same artwork is drawn
-here as signed distance fields and written out as PNG. No rasteriser is needed
-on the machine and the geometry stays in one place: the numbers below are the
-SVG's own path data.
+Rasterises the LV monogram on the same 100-unit grid as iconSVG.
 """
 import math, struct, zlib
 
-# --- the artwork, in the SVG's 100x100 coordinate space -----------------------
-DOWN = 4.0                              # the SVG's translate(0 4)
-HANDLE_W = 3.0                          # half of the handle's stroke-width:6
-CUT_W = 3.75                            # half the width of the prompt cut-out
-BODY = (19.0, 21.0, 81.0, 86.0)         # x0,y0,x1,y1
-BODY_R = (19.0, 19.0, 19.0, 19.0)       # tl, tr, br, bl
-CHEVRON = [(34.0, 43.0), (46.0, 54.0), (34.0, 65.0)]
-BAR = [(52.0, 68.0), (67.0, 68.0)]
-GROUND = (0x0b, 0x0b, 0x0d)
-INK = (0xff, 0x6a, 0x2b)
-
-
-def bezier(p0, p1, p2, p3, steps=48):
-    out = []
-    for i in range(steps + 1):
-        t = i / steps
-        u = 1 - t
-        out.append(tuple(u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d
-                         for a, b, c, d in zip(p0, p1, p2, p3)))
-    return out
-
-
-HANDLE = [(38.0, 22.0)] + bezier((38, 17), (38, 7), (62, 7), (62, 17)) + [(62.0, 22.0)]
+POLYGONS = [[(12, 22), (27, 22), (27, 64), (43, 64), (48, 78), (12, 78)], [(32, 22), (48, 22), (59, 55), (73, 22), (90, 22), (65, 78), (53, 78)]]
+GROUND = (8, 19, 33)
+INK = (70, 229, 207)
 
 
 def sd_segment(px, py, ax, ay, bx, by):
@@ -44,10 +17,6 @@ def sd_segment(px, py, ax, ay, bx, by):
     d = vx * vx + vy * vy
     t = 0.0 if d == 0 else max(0.0, min(1.0, (wx * vx + wy * vy) / d))
     return math.hypot(wx - t * vx, wy - t * vy)
-
-
-def sd_line(px, py, points):
-    return min(sd_segment(px, py, *a, *b) for a, b in zip(points, points[1:]))
 
 
 def sd_round_box(px, py, x0, y0, x1, y1, r):
@@ -64,11 +33,16 @@ def sd_round_box(px, py, x0, y0, x1, y1, r):
 
 
 def glyph_distance(x, y):
-    """Distance to the mark: <=0 is ink."""
-    y -= DOWN
-    cut = min(sd_line(x, y, CHEVRON), sd_line(x, y, BAR)) - CUT_W
-    body = max(sd_round_box(x, y, *BODY, BODY_R), -cut)
-    return min(body, sd_line(x, y, HANDLE) - HANDLE_W)
+    distance = math.inf
+    for polygon in POLYGONS:
+        inside = False
+        for (ax, ay), (bx, by) in zip(polygon, polygon[1:] + polygon[:1]):
+            if (ay > y) != (by > y) and x < ax + (y-ay)*(bx-ax)/(by-ay):
+                inside = not inside
+            distance = min(distance, sd_segment(x, y, ax, ay, bx, by))
+        if inside:
+            return -distance
+    return distance
 
 
 def cover(d, px_per_unit):

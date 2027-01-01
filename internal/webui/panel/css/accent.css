@@ -16,6 +16,8 @@ body {
   --ac-soft: var(--sunk);   /* a wash of it */
 }
 
+body[data-t="dark"][data-accent="lagoon"]{--ac:#46e5cf;--ac-on:#081321}
+body[data-t="light"][data-accent="lagoon"]{--ac:#007568;--ac-on:#fff}
 body[data-t="dark"][data-accent="orange"] { --ac: #ff6a2b; --ac-on: #0b0b0d; }
 body[data-t="light"][data-accent="orange"] { --ac: #c2440b; --ac-on: #ffffff; }
 
@@ -90,4 +92,29 @@ body[data-accent="none"] .HH .pal2 .sw0 {
                                  border-radius: 50%; border: 1.5px solid var(--tx); }
 .appear .dots button[data-a="none"] {
   background: linear-gradient(135deg, var(--tx) 50%, var(--s3) 50%);
+}
+
+body[data-t][data-accent] .HH .mk{color:var(--ac);background:var(--ac-soft);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.HH .mk svg{width:28px;height:28px}
+.HH .who{max-width:32%}
+.HH .who b{font-weight:650;letter-spacing:-.025em}
+.appear .dots{gap:6px}
+.appear .dots button{width:24px;height:24px}
+.boot-mark .pk,.packing .pk{height:auto;color:var(--ac)}
+
+#ui-language{font:inherit;font-size:12px;background:var(--s2);color:var(--tx);border:1px solid var(--ln2);border-radius:10px;height:36px;padding:0 6px;max-width:96px;cursor:pointer}
+html[lang=fa] body{font-family:Tahoma,"Segoe UI",sans-serif;letter-spacing:normal}
+html[lang=fa] :is(button,h1,h2,h3,h4,label,.hint,.dock span,.gl2,.gl3){letter-spacing:normal;line-height:1.65}
+html[lang=fa] :is(input:not([type=search]),textarea,code,pre,kbd,.mono,.addr,.ad0,.xterm,.route,.now,.tot,.trend,.chart,.tk-num,.ed-routes,.port-preview,.tile b,.ov-fact b,.ov-profiles,.ov-links,.c7 .id,#hdr-sub){direction:ltr;unicode-bidi:isolate}
+html[lang=fa] :is(.HH .who,.c7 .id,.hint,.f3,.tx,.lede,.ed-help,.add-section,.add-fa){text-align:start}
+html[lang=fa] :is(.sel,.sel4,.selopt,.sel4opt){text-align:right}
+html[lang=fa] .boot-read{direction:ltr}
+html[lang=fa] .dock button span:first-of-type{white-space:normal;line-height:1.3}
+html[lang=fa] .dlg.add .route{direction:ltr}
+html[lang=en] .dlg.add :is(.add-fa,#dirnote,.ed-help,.ed-cert summary,.add-section,.local-help){direction:ltr;text-align:left;line-height:1.55;font-family:inherit}
+html[lang=en] .dlg.add .guide-toggle::before{margin:0 5px 0 0}
+@media(max-width:540px){
+  .HH{gap:6px;padding-inline:8px}
+  #ui-language{font-size:11px;width:72px;padding:0 2px}
+  html[lang=fa] .panel .dock button{font-size:10px;min-width:0}
 }

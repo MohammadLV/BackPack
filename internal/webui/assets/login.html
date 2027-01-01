@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#141415">
+<meta name="theme-color" content="#081321">
 <link rel="manifest" href="__BASE_PATH__/manifest.json">
 <link rel="icon" href="__BASE_PATH__/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="__BASE_PATH__/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Backpack">
+<meta name="apple-mobile-web-app-title" content="LV Tunnel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Backpack · Login</title>
+<title>LV Tunnel · Login</title>
 <script nonce="__CSP_NONCE__">
   /* The panel's own appearance, read before first paint: the ground (dark or
      light) and the accent, under the names js/main.js stores them. Signing in
@@ -21,14 +21,14 @@
      anything else, so it reads the choice itself rather than importing it. */
   (function(){
     var t='dark', a='none';
-    try{ t=localStorage.getItem('bp_theme')||'dark'; a=localStorage.getItem('bp_accent')||'orange'; }catch(e){}
+    try{ t=localStorage.getItem('bp_theme')||'dark'; a=localStorage.getItem('bp_accent')||'lagoon'; }catch(e){}
     a={signal:'orange',ember:'orange',lime:'emerald',azure:'cobalt',crimson:'magenta'}[a]||a;
     if(t!=='light') t='dark';
     document.addEventListener('DOMContentLoaded',function(){
       document.body.dataset.t=t;
       if(a && a!=='none') document.body.dataset.accent=a;
       var m=document.querySelector('meta[name="theme-color"]');
-      if(m) m.setAttribute('content', t==='light' ? '#fafafa' : '#141415');
+      if(m) m.setAttribute('content', t==='light' ? '#fafafa' : '#081321');
     });
   })();
 </script>
@@ -43,10 +43,10 @@
   body[data-t="dark"]{--ok:#4cc38a;--wr:#e5a33d;--er:#e5484d}
   body[data-t="light"]{--ok:#16a34a;--wr:#b45309;--er:#dc2626}
   body[data-t="dark"]{
-    --bg:#141415;--s1:#19191b;--s2:#1e1e20;--s3:#262628;
+    --bg:#081321;--s1:#101f31;--s2:#16283c;--s3:#20354b;
     --ln:rgba(255,255,255,.075);--ln2:rgba(255,255,255,.14);--ln3:rgba(255,255,255,.3);
-    --tx:#ededed;--tx2:#d4d4d6;--mu:#a1a1a6;--dim:#85858b;--faint:#4a4a4f;
-    --sunk:rgba(255,255,255,.055);--field:#0f0f10;}
+    --tx:#eef6ff;--tx2:#d2e1ef;--mu:#a9bfd3;--dim:#91aac0;--faint:#486078;
+    --sunk:rgba(255,255,255,.055);--field:#091725;}
   body[data-t="light"]{
     --bg:#fafafa;--s1:#ffffff;--s2:#fafafa;--s3:#f4f4f5;
     --ln:rgba(23,23,23,.09);--ln2:rgba(23,23,23,.16);--ln3:rgba(23,23,23,.32);
@@ -124,6 +124,23 @@
   html[dir="rtl"] input{padding:0 12px 0 44px}
   html[dir="rtl"] .go svg{transform:scaleX(-1)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body[data-t="dark"][data-accent="lagoon"]{--ac:#46e5cf;--ac-on:#081321}
+body[data-t="light"][data-accent="lagoon"]{--ac:#007568;--ac-on:#fff}
+
+  body{background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--ac) 9%,transparent),transparent 60%),var(--bg)}
+  .card{border-radius:22px;box-shadow:0 22px 64px #02091466}
+  .mk{width:58px;height:58px;border-radius:18px;background:color-mix(in srgb,var(--ac) 9%,var(--s1));color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+  .mk svg{width:44px;height:44px}
+  h1{font-size:24px;letter-spacing:-.035em;font-weight:650}
+  .foot .profiles{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-top:6px}
+  .foot a{display:grid;color:var(--mu);text-decoration:none;line-height:1.6}
+  .foot a b{color:var(--ac)}
+  .foot a:hover{text-decoration:underline}
+  #ui-language{position:absolute;inset-block-start:12px;inset-inline-end:12px;max-width:82px;height:32px;font-size:12px;color:var(--tx);background:var(--s2);border:1px solid var(--ln2);border-radius:8px;cursor:pointer}
+  html[lang=fa] body{font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.6}
+  html[lang=fa] #code{padding-inline:12px}
+  .profiles,input{direction:ltr}
+  @media(max-width:340px){.top{padding-top:52px}}
 </style>
 <!-- The holiday dress, the same as the panel's: panel/js/ui/season.js. -->
 <link rel="stylesheet" href="__BASE_PATH__/season/css/components/season.css">
@@ -132,11 +149,15 @@
 <body data-t="dark">
 
   <main class="card">
+    <select id="ui-language" dir="ltr" translate="no" aria-label="Panel language">
+            <option value="en" lang="en">English</option>
+            <option value="fa" lang="fa">فارسی</option>
+          </select>
     <div class="top">
       <div class="mk" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><g transform="scale(.2857) translate(-8 -4)"><path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" d="M38 22v-5c0-10 24-10 24 0v5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M38 21h24a19 19 0 0 1 19 19v27a19 19 0 0 1-19 19H38a19 19 0 0 1-19-19V40a19 19 0 0 1 19-19zM36.5 40.2l12 11a3.75 3.75 0 0 1 0 5.6l-12 11a3.75 3.75 0 0 1-5-5.6l9-8.2-9-8.2a3.75 3.75 0 0 1 5-5.6zM52 64.25h15a3.75 3.75 0 0 1 0 7.5H52a3.75 3.75 0 0 1 0-7.5z"/></g></svg>
+        <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" transform="translate(-3 -3) scale(.3)" d="M12 22L27 22L27 64L43 64L48 78L12 78ZM32 22L48 22L59 55L73 22L90 22L65 78L53 78Z"/></svg>
       </div>
-      <h1>Backpack</h1>
+      <h1>LV Tunnel</h1>
       <div class="sub" id="sub">Sign in to the panel</div>
     </div>
     <form method="post" action="__BASE_PATH__/login">
@@ -152,7 +173,11 @@
       <button type="submit" class="go" id="unlock"><span id="unlocktxt">Unlock</span><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
     </form>
     <div class="foot">
-      <div>Telegram <b>@BlackProtocols</b> · GitHub <b>AminMGMT</b></div>
+      <b>Mohammad</b>
+      <div class="profiles" dir="ltr">
+        <a href="https://t.me/mohammadseelove" target="_blank" rel="noopener noreferrer">Telegram <b>@mohammadseelove</b></a>
+        <a href="https://github.com/MohammadLV" target="_blank" rel="noopener noreferrer">GitHub <b>@MohammadLV</b></a>
+      </div>
     </div>
   </main>
 <script nonce="__CSP_NONCE__">
@@ -160,7 +185,7 @@
     const i=document.getElementById('pw'), t=document.getElementById('toggle'), e=document.getElementById('eye');
     const show=i.type==='password';
     i.type=show?'text':'password';
-    t.setAttribute('aria-pressed',show); t.setAttribute('aria-label',show?'Hide password':'Show password');
+    t.setAttribute('aria-pressed',show); t.setAttribute('aria-label',document.documentElement.lang==='fa' ? (show?'پنهان کردن رمز':'نمایش رمز') : (show?'Hide password':'Show password'));
     e.innerHTML=show
       ?'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>'
       :'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>';
@@ -177,22 +202,35 @@
   });
 </script>
 <script nonce="__CSP_NONCE__">
-// The language the panel was left in. The login page has no settings of its
-// own — it follows the choice already made, so a Persian reader is not shown an
-// English door to a Persian panel.
 (function(){
-  let lang=null;
-  try{ lang=localStorage.getItem('bp_lang'); }catch(e){}
-  if(lang!=='fa') return;
-  document.documentElement.lang='fa';
-  document.documentElement.dir='rtl';
-  const set=(id,txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
-  set('sub','ورود به پنل');
-  set('pwlabel','رمز عبور');
-  set('unlocktxt','ورود');
-  set('err','رمز عبور اشتباه است. دوباره امتحان کن.');
-  const pw=document.getElementById('pw');
-  if(pw){ pw.placeholder='رمز عبور'; pw.style.direction='ltr'; pw.style.textAlign='left'; }
+  const menu=document.getElementById('ui-language');
+  const labels={"sub": "ورود به پنل", "pwlabel": "رمز عبور", "unlocktxt": "ورود", "err": "رمز عبور اشتباه است. دوباره تلاش کنید."};
+  const title=document.title;
+  const items=Object.entries(labels).map(([id,fa])=>{
+    const node=document.getElementById(id);
+    return {node,fa,en:node.textContent};
+  });
+  function display(lang){
+    const fa=lang==='fa';
+    document.documentElement.lang=menu.value=fa?'fa':'en';
+    document.documentElement.dir=fa?'rtl':'ltr';
+    document.title=fa?'LV Tunnel · ورود':title;
+    menu.setAttribute('aria-label',fa?'زبان پنل':'Panel language');
+    for(const item of items) item.node.textContent=fa?item.fa:item.en;
+    const pw=document.getElementById('pw');
+    if(pw){
+      pw.placeholder=fa?'رمز عبور':'Password';
+      const shown=pw.type==='text';
+      document.getElementById('toggle').setAttribute('aria-label',fa?(shown?'پنهان کردن رمز':'نمایش رمز'):(shown?'Hide password':'Show password'));
+    }
+  }
+  menu.addEventListener('change',()=>{
+    display(menu.value);
+    try{localStorage.setItem('bp_lang',menu.value);}catch{}
+  });
+  let saved;
+  try{saved=localStorage.getItem('bp_lang');}catch{}
+  display(saved);
 })();
 </script>
 <script nonce="__CSP_NONCE__">

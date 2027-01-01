@@ -1,3 +1,4 @@
+import { sourceText } from '../lib/language.js';
 /* Alerts and health check — screens that were designed together and share
  * one stylesheet.
  *
@@ -148,7 +149,7 @@ export function healthView(ctx) {
 
       /* Diagnose runs on the server; asking again is just asking again. */
       $$('button', root)
-        .filter(b2 => /^run again$/i.test((b2.textContent || '').trim()))
+        .filter(b2 => /^run again$/i.test(sourceText(b2).trim()))
         .forEach(b2 => b2.addEventListener('click', () => load()));
 
       ctx.setTeardown(close);

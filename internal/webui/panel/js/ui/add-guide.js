@@ -2,103 +2,103 @@ import { el } from '../lib/dom.js';
 
 // Match the submitted field or its visible control, never its position in the wizard.
 const info = {
-  alink:'لینک راه‌اندازی را از سرور اول بگیرید و اینجا وارد کنید. لینک حاوی توکن است و باید محرمانه بماند.',
-  name:'نامی یکتا برای تشخیص تونل در پنل و گزارش‌ها انتخاب کنید. از حروف انگلیسی، عدد و خط تیره استفاده کنید.',
-  kharejDial:'آدرسی از ایران که سرور خارج به آن وصل می‌شود. اگر آدرس پنل مناسب است، خالی بگذارید.',
-  iranAddr:'آدرس قابل دسترس سرور ایران برای ساخت لینک راه‌اندازی سمت مقابل.',
-  kharejAddr:'آدرس سرور خارج برای تکمیل لینک راه‌اندازی. اگر لازم نیست، خالی بگذارید.',
-  peerAddr:'آدرس عمومی سرور مقابل را وارد کنید، نه نشانی خصوصی داخل تونل.',
-  serverAddr:'آدرس سرور ایران که این سرور به آن وصل می‌شود.',
-  tunnelPort:'پورت ارتباط دو سرور است. در دو سمت یکسان باشد. Random یک پورت آزاد روی همین سرور پیشنهاد می‌دهد.',
-  ports:'مثلاً 443=8080 یعنی ورودی ۴۴۳ ایران به پورت ۸۰۸۰ خارج می‌رود. عدد تنها یعنی پورت یکسان. چند مسیر را با ویرگول انگلیسی جدا کنید.',
-  'ft-portProtocol':'نوع ترافیک سرویس مقصد را انتخاب کنید. TCP برای اتصال‌های جریانی، UDP برای دیتاگرام و TCP + UDP برای هر دو است.',
-  'ft-encryption':'روش رمزنگاری باید در دو سمت یکسان باشد. برای احراز هویت دوطرفه روی TCP گزینهٔ Mutual TLS 1.3 را انتخاب کنید.',
-  'ft-speed':'در حالت عادی هر ارتباط یک مسیر دارد. Stripe آن را روی چند اتصال تقسیم می‌کند و منابع بیشتری می‌خواهد.',
-  'tune.stripeConns':'تعداد اتصال‌های موازی برای هر جریان. مقدار بیشتر مصرف سوکت و حافظه را بالا می‌برد. پیش‌فرض ۸ است.',
-  token:'رمز مشترک دو سمت است. در لینک راه‌اندازی هم قرار می‌گیرد. آن را عمومی نکنید.',
-  tlsName:'نام دامنه‌ای که گواهی TLS برای آن صادر می‌شود. باید به سرور ایران اشاره کند.',
-  visionCover:'سایت جانبی برای درخواست‌های معمول وب. در حالت خالی برنامه انتخاب می‌کند.',
-  'tune.covers':'پورت‌های جانبی این روش را در هر دو سمت یکسان وارد کنید.',
-  kharejEdge:'آدرس لبهٔ CDN که سرور خارج برای اتصال استفاده می‌کند.',
-  kharejBackups:'نشانی‌های جایگزین برای زمانی که آدرس اصلی در دسترس نیست.',
-  'ft-keepAlive':'فاصلهٔ بررسی زنده بودن اتصال TCP به ثانیه. مقدار کمتر، ترافیک کنترلی را بیشتر می‌کند.',
-  'ft-heartbeat':'فاصلهٔ پیام‌های بررسی سلامت تونل به ثانیه. صفر این بررسی را خاموش می‌کند.',
-  'ft-channelSize':'ظرفیت صف داخلی سرور. صف بزرگ‌تر حافظهٔ بیشتری مصرف می‌کند.',
-  'ft-connectionPool':'تعداد اتصال‌های آمادهٔ سمت خارج. اتصال آماده تأخیر شروع درخواست را کم می‌کند.',
-  'ft-logLevel':'سطح جزئیات گزارش‌ها. debug برای عیب‌یابی، info برای کار روزانه و warn یا error برای رخدادهای مهم است.',
-  'ft-mss':'حداکثر اندازهٔ دادهٔ هر قطعهٔ TCP به بایت. صفر یعنی انتخاب خودکار.',
-  'ft-muxCon':'تعداد اتصال‌های پایه که جریان‌های هم‌زمان بین آن‌ها تقسیم می‌شوند.',
-  'ft-muxVersion':'نسخهٔ پروتکل اشتراک اتصال. در دو سمت یکسان انتخاب کنید.',
-  'ft-muxFrameSize':'حد اندازهٔ هر قاب داده در اتصال مشترک، به بایت.',
-  'ft-muxRecvBuffer':'حافظهٔ دریافت برای یک نشست مشترک. افزایش آن مصرف حافظه را بالا می‌برد.',
-  'ft-muxStreamBuffer':'حد حافظهٔ هر جریان داخل نشست. در تعداد زیاد، مصرف کل حافظه بیشتر می‌شود.',
-  'ft-kcpMTU':'اندازهٔ بستهٔ KCP به بایت. مقدار بیش از ظرفیت مسیر ممکن است بسته را چندتکه کند.',
-  'ft-kcpInterval':'فاصلهٔ پردازش KCP به میلی‌ثانیه. مقدار کمتر پردازندهٔ بیشتری می‌خواهد.',
-  'ft-kcpSndWnd':'تعداد بسته‌هایی که فرستنده می‌تواند پیش از دریافت تأیید در مسیر داشته باشد.',
-  'ft-kcpRcvWnd':'تعداد بسته‌هایی که گیرنده می‌تواند هم‌زمان نگه دارد.',
-  'ft-kcpDataShards':'تعداد قطعات اصلی هر گروه تصحیح خطا. صفر آن را خاموش می‌کند. دو سمت باید یکسان باشند.',
-  'ft-kcpParityShards':'تعداد قطعات اضافی برای بازیابی دادهٔ گمشده. سربار شبکه دارد و باید در دو سمت یکسان باشد.',
-  'ft-nodelay':'بسته‌های کوچک را بدون انتظار برای تجمیع ارسال می‌کند. تعداد بسته‌ها ممکن است بیشتر شود.',
-  'ft-logJSON':'گزارش‌ها را برای خواندن توسط ابزارهای پایش در قالب JSON می‌نویسد.',
-  'ft-aggressivePool':'اتصال‌های آماده را سریع‌تر جایگزین می‌کند و سوکت بیشتری مصرف می‌کند.',
-  'ft-zeroCopy':'روش آزمایشی انتقال با کپی کمتر داده در حافظه. مخصوص TCP است.',
-  'ft-splash':'به بسته‌های آغازین دادهٔ اضافی می‌افزاید. باید در دو سمت هماهنگ باشد.',
-  'cn-simpleAuth':'توکن را به شکل ساده منتقل می‌کند. فقط در مسیر محافظت‌شده با TLS و با تنظیم یکسان در دو سمت استفاده شود.',
-  'cn-peerAuth':'هویت سمت مقابل را هم بررسی می‌کند. به نسخهٔ سازگار در هر دو سرور نیاز دارد.',
-  'cn-edgeIP':'آدرس اتصال به لبهٔ CDN را مستقل از نام دامنه تعیین می‌کند.',
-  'cn-proxy':'نشانی پراکسی خروجی اتصال. برای ارتباط مستقیم خالی بگذارید.',
-  'cn-interface':'کارت شبکهٔ خروجی را مشخص می‌کند. حالت خودکار از مسیریابی سیستم استفاده می‌کند.',
-  'cn-localAddr':'آدرس مبدأ محلی اتصال. اگر چند IP ندارید، خالی بگذارید.',
-  'cn-fallbackAddrs':'اگر اتصال اصلی قطع شود، این نشانی‌ها به ترتیب بررسی می‌شوند.',
-  'cn-loadBalance':'اتصال‌ها را بین چند آدرس تقسیم می‌کند. همه باید به همان سرور برسند.',
-  'cn-healthFailover':'با افت سلامت مسیر، آدرس جایگزین سالم‌تر را انتخاب می‌کند.',
-  maxConnections:'حد اتصال‌های هم‌زمان. صفر محدودیت تعداد را برمی‌دارد.',
-  bandwidthMbps:'سقف سرعت به مگابیت بر ثانیه. صفر یعنی بدون محدودیت.',
-  ipv6:'دریافت اتصال از آدرس‌های IPv6 را فعال می‌کند.',
-  proxyProtocol:'آدرس اصلی کاربر را به سرویس مقصد می‌فرستد. مقصد باید PROXY protocol را پشتیبانی کند.',
-  'pk-flags':'الگوی پرچم‌های بسته در حامل PCK را مشخص می‌کند.',
-  'pk-interface':'کارت شبکهٔ خروجی حامل بسته را تعیین می‌کند.',
-  'pk-gatewayMAC':'آدرس سخت‌افزاری دروازهٔ شبکه. حالت خالی یعنی تشخیص خودکار.',
-  'sp-profile':'قالب بسته‌های حامل را تعیین می‌کند. در دو سمت باید هماهنگ باشد.',
-  'sp-uplink':'قالب بسته‌ها از خارج به ایران. پیش‌فرض از پروفایل اصلی گرفته می‌شود.',
-  'sp-downlink':'قالب بسته‌ها از ایران به خارج. پیش‌فرض از پروفایل اصلی گرفته می‌شود.',
-  'sp-peerIP':'آدرس واقعی IPv4 سرور مقابل.',
-  'sp-srcIPs':'فهرست آدرس‌های مبدأ در پیکربندی آزمایشی شبکه.',
-  'sp-interface':'رابط خروجی بسته‌ها در سیستم‌عامل.',
-  'sp-xdpIface':'رابط دریافت بسته با XDP. این قابلیت آزمایشی است.',
-  'sp-peerSrcIP':'آدرس مبدأ مورد انتظار برای ورودی‌های این حامل.',
-  'sp-mtu':'آستانهٔ تقسیم بستهٔ بزرگ، به بایت. صفر یعنی غیرفعال.',
-  'sp-sockBuf':'ظرفیت حافظهٔ سوکت. صفر یعنی پیش‌فرض سیستم.',
-  'sp-icmpReply':'نوع پیام‌های ICMP را تعیین می‌کند. تنظیم دو طرف باید هماهنگ باشد.',
-  'sp-ttlJitter':'مقدار طول عمر بسته‌ها را متغیر می‌کند.',
-  'sp-randomDSCP':'علامت اولویت ترافیک در سرآیند IP را متغیر می‌کند.',
-  'sp-shufflePort':'پورت مبدأ را متغیر می‌کند.',
-  'sp-portMin':'ابتدای محدودهٔ پورت مبدأ.',
-  'sp-portMax':'انتهای محدودهٔ پورت مبدأ.',
-  'sp-padding':'دادهٔ اضافی به بسته‌ها می‌افزاید و پهنای باند مصرف می‌کند.',
-  'sp-paddingMax':'حداکثر حجم دادهٔ اضافی برای هر بسته.',
-  'sp-fakeTLS':'یک سرآیند شبیه TLS اضافه می‌کند و جای رمزنگاری واقعی را نمی‌گیرد.',
-  masqueServerName:'دامنهٔ روی گواهی سرور ایران برای بررسی هویت.',
-  masqueCert:'مسیر فایل زنجیرهٔ گواهی PEM روی سرور ایران.',
-  masqueKey:'مسیر فایل کلید خصوصی روی همین سرور. خود کلید را در فرم وارد نکنید.',
-  masqueTarget:'مقصد خصوصی MASQUE. تنظیمش در دو طرف باید یکسان باشد.',
-  masqueCa:'مسیر گواهی مرجع خصوصی. برای گواهی عمومی معمولاً خالی می‌ماند.',
-  sniDomain:'نام دامنهٔ درج‌شده در بخش SNI اتصال.',
-  spoofPeerIp:'آدرس واقعی سرور ایران در این مسیر.',
-  stealth:'قالب بسته‌ها را تغییر می‌دهد و سربار دارد. جایگزین احراز هویت نیست.',
-  fec:'با ارسال دادهٔ اضافی بخشی از اتلاف بسته را جبران می‌کند و پهنای باند بیشتری می‌خواهد.',
-  localIp:'آدرس خصوصی همین سمت داخل تونل. با آدرس عمومی سرور فرق دارد.',
-  peerIp:'آدرس خصوصی سرور مقابل در شبکهٔ تونل.',
-  greLocal:'آدرس عمومی همین سرور برای GRE. در حالت خالی سیستم انتخاب می‌کند.',
-  greKey:'شناسهٔ مشترک برای تفکیک تونل‌های GRE است و ترافیک را رمز نمی‌کند.',
-  pckConns:'تعداد نشست‌های KCP هم‌زمان. افزایش آن منابع بیشتری نیاز دارد.',
-  'pck-mode':'سرعت کار KCP را تعیین می‌کند. حالت سریع‌تر مصرف پردازنده را افزایش می‌دهد.',
-  'pck-block':'الگوریتم رمزنگاری KCP. انتخاب دو طرف باید یکسان باشد.',
-  localHost:'آدرس عمومی این سرور برای اتصال سمت مقابل.',
-  remoteHost:'آدرس عمومی IPv4 سرور خارج.',
-  port:'پورت UDP ارتباط دو سمت. باید روی میزبان مربوطه آزاد باشد.',
-  mtu:'حداکثر اندازهٔ بسته روی رابط تونل، به بایت.',
-  acceptUdp:'علاوه بر TCP، ترافیک UDP را هم از این پورت‌ها عبور می‌دهد.',
+  alink:'Paste the setup link from the first server. It contains a secret token. Keep it private.',
+  name:'Choose a unique tunnel name using English letters, digits and hyphens.',
+  kharejDial:'The Iran endpoint the remote server will dial. Leave blank to use this panel’s address.',
+  iranAddr:'Reachable address of the Iran server for the setup link.',
+  kharejAddr:'Remote server address for the setup link. Leave blank if unnecessary.',
+  peerAddr:'Enter the public peer address, not the private tunnel address.',
+  serverAddr:'Address of the Iran server to connect to.',
+  tunnelPort:'Both servers must use the same tunnel port. Random suggests a free port on this server.',
+  ports:'443=8080 forwards port 443 in Iran to port 8080 abroad. A single number keeps the port. Separate routes with commas.',
+  'ft-portProtocol':'Choose TCP for streams, UDP for datagrams or both for a mixed service.',
+  'ft-encryption':'Match encryption on both ends. For mutual authentication over TCP, choose Mutual TLS 1.3.',
+  'ft-speed':'Stripe splits a stream across multiple connections and uses more resources.',
+  'tune.stripeConns':'Parallel sockets per stream. Higher values use more memory. The default is 8.',
+  token:'Shared secret for both ends. Setup links include it. Keep it private.',
+  tlsName:'The TLS certificate domain must point to the Iran server.',
+  visionCover:'Website for regular web requests. Leave blank for automatic selection.',
+  'tune.covers':'Use the same additional ports on both servers.',
+  kharejEdge:'CDN endpoint used by the remote server.',
+  kharejBackups:'Alternate addresses if the main one is unavailable.',
+  'ft-keepAlive':'TCP keepalive interval in seconds. Shorter intervals add control traffic.',
+  'ft-heartbeat':'Tunnel health check interval in seconds. Zero turns checks off.',
+  'ft-channelSize':'Internal server queue capacity. Larger queues use more memory.',
+  'ft-connectionPool':'Ready connections on the remote server. More connections use more sockets and may reduce startup delay.',
+  'ft-logLevel':'Use debug for troubleshooting, info for daily use and warn or error for important events.',
+  'ft-mss':'Maximum TCP payload per segment in bytes. Zero selects the automatic value.',
+  'ft-muxCon':'Underlying connections shared by parallel streams.',
+  'ft-muxVersion':'Multiplexing protocol version. Match it on both ends.',
+  'ft-muxFrameSize':'Maximum size of a multiplexed frame in bytes.',
+  'ft-muxRecvBuffer':'Total receive buffer per session. Larger buffers use more memory.',
+  'ft-muxStreamBuffer':'Buffer per stream. Memory use increases with the stream count.',
+  'ft-kcpMTU':'KCP packet size in bytes. Oversized packets may fragment.',
+  'ft-kcpInterval':'KCP processing interval in milliseconds. Shorter intervals use more CPU.',
+  'ft-kcpSndWnd':'Packets that can be in flight before acknowledgement.',
+  'ft-kcpRcvWnd':'Packets the receiver can hold at once.',
+  'ft-kcpDataShards':'Data shards per recovery group. Zero disables recovery. Match both ends.',
+  'ft-kcpParityShards':'Extra recovery shards use more bandwidth. Match both ends.',
+  'ft-nodelay':'Send small packets immediately. This may increase the packet count.',
+  'ft-logJSON':'Write structured JSON logs for monitoring tools.',
+  'ft-aggressivePool':'Refill ready connections faster at the cost of more sockets.',
+  'ft-zeroCopy':'Experimental TCP transfer with fewer memory copies.',
+  'ft-splash':'Adds extra data to initial packets. Match both ends.',
+  'cn-simpleAuth':'Sends a plain token. Use only over TLS with matching settings.',
+  'cn-peerAuth':'Checks the peer identity. Both servers need compatible versions.',
+  'cn-edgeIP':'Choose the CDN endpoint independently of the domain name.',
+  'cn-proxy':'Outbound proxy address. Leave blank for a direct connection.',
+  'cn-interface':'Outbound network interface. Automatic follows system routing.',
+  'cn-localAddr':'Local source address. Leave blank on a single-address host.',
+  'cn-fallbackAddrs':'Try these addresses in order after a disconnect.',
+  'cn-loadBalance':'Spread connections across addresses that reach the same server.',
+  'cn-healthFailover':'Switch to a healthier alternate when the path degrades.',
+  maxConnections:'Maximum concurrent connections. Zero removes the limit.',
+  bandwidthMbps:'Rate cap in megabits per second. Zero means unlimited.',
+  ipv6:'Accept incoming IPv6 connections.',
+  proxyProtocol:'Pass the original address to a service that supports PROXY protocol.',
+  'pk-flags':'Packet flags for the PCK carrier.',
+  'pk-interface':'Outbound network adapter for the carrier.',
+  'pk-gatewayMAC':'Gateway hardware address. Leave blank for automatic detection.',
+  'sp-profile':'Carrier packet format. Match both ends.',
+  'sp-uplink':'Format from the remote server to Iran. Defaults to the main profile.',
+  'sp-downlink':'Format from Iran to the remote server. Defaults to the main profile.',
+  'sp-peerIP':'Peer IPv4 address.',
+  'sp-srcIPs':'Source addresses in the experimental network configuration.',
+  'sp-interface':'Outbound interface for packets.',
+  'sp-xdpIface':'Experimental XDP receive interface.',
+  'sp-peerSrcIP':'Expected source address for this carrier.',
+  'sp-mtu':'Packet splitting threshold in bytes. Zero disables splitting.',
+  'sp-sockBuf':'Socket buffer size. Zero uses the system default.',
+  'sp-icmpReply':'ICMP message type. Match both ends.',
+  'sp-ttlJitter':'Variation in packet lifetime.',
+  'sp-randomDSCP':'Variation in IP priority markings.',
+  'sp-shufflePort':'Variable source port.',
+  'sp-portMin':'Lower bound of the source port range.',
+  'sp-portMax':'Upper bound of the source port range.',
+  'sp-padding':'Additional packet data consumes bandwidth.',
+  'sp-paddingMax':'Maximum extra bytes per packet.',
+  'sp-fakeTLS':'A TLS-like header does not provide encryption.',
+  masqueServerName:'Domain on the Iran server certificate used for verification.',
+  masqueCert:'Path to the PEM certificate chain on the Iran server.',
+  masqueKey:'Local path to the private key. Never paste the key here.',
+  masqueTarget:'Private MASQUE destination. Match both ends.',
+  masqueCa:'Private CA certificate path. Usually blank for public certificates.',
+  sniDomain:'Domain for the SNI field.',
+  spoofPeerIp:'Iran server address for this route.',
+  stealth:'Changes packet format and adds overhead. Does not authenticate the peer.',
+  fec:'Recovery data can compensate for some packet loss at a bandwidth cost.',
+  localIp:'Local private tunnel address, distinct from the public server address.',
+  peerIp:'Private peer address inside the tunnel.',
+  greLocal:'Local public GRE address. Leave blank for automatic selection.',
+  greKey:'A shared GRE identifier separates tunnels but does not encrypt traffic.',
+  pckConns:'Concurrent KCP sessions. More sessions require more resources.',
+  'pck-mode':'Faster KCP modes use more CPU.',
+  'pck-block':'KCP encryption algorithm. Match both ends.',
+  localHost:'Public address of this server for the peer.',
+  remoteHost:'Public IPv4 address of the remote server.',
+  port:'UDP port between peers. It must be free on the host.',
+  mtu:'Maximum packet size on the tunnel interface in bytes.',
+  acceptUdp:'Also forward UDP traffic on these ports.',
 };
 
 const aliases = {
@@ -109,51 +109,51 @@ const aliases = {
 };
 
 const methods = {
-  tcp:'اتصال استاندارد جریانی با امکان فعال‌کردن mTLS داخلی در بخش امنیت.',
-  tcpmux:'چند جریان را روی اتصال‌های مشترک TCP عبور می‌دهد.',
-  udp:'ارسال دیتاگرام بدون تضمین تحویل یا ترتیب بسته‌ها.',
-  ws:'انتقال جریان در اتصال وب‌سوکت.',
-  wss:'وب‌سوکت با رمزنگاری TLS.',
-  wsmux:'چند جریان روی یک وب‌سوکت مشترک.',
-  wssmux:'چند جریان روی وب‌سوکت مشترک با TLS.',
-  kcp:'انتقال قابل‌اعتماد روی UDP با امکان تصحیح خطا.',
-  quic:'جریان‌های رمزگذاری‌شده روی UDP.',
-  xdi:'روش آزمایشی انتقال KCP همراه با تصحیح خطا روی ICMP.',
-  naive:'پراکسی HTTPS با گواهی خصوصی که برنامه می‌سازد.',
-  xhttp:'انتقال روی HTTP با تنظیم نام دامنه.',
-  vision:'اتصال مبتنی بر TLS با تنظیم سایت جانبی.',
-  stealth:'روش رمزنگاری داخلی مبتنی بر توکن.',
-  'stealth+':'نسخهٔ دارای پردازش و سربار اضافه نسبت به Stealth.',
-  scrap:'رمزنگاری با قالب بسته‌های شبیه HTTP.',
-  sudoku:'روش آزمایشی با نمایش متنی داده‌های رمزگذاری‌شده.',
-  ledger:'روش آزمایشی با قالب گزارش متنی.',
-  tide:'روش آزمایشی انتقال داده روی چند اتصال.',
-  chameleon:'روش آزمایشی با قالب متغیر برای هر اتصال.',
-  pck:'حامل مبتنی بر بسته‌های خام. این نسخهٔ نصاب بدون پشتیبانی PCK ساخته شده است.',
-  masque:'انتقال UDP روی HTTP/3 با گواهی معتبر. در این روش ایران گوش می‌دهد.',
-  gre:'تونل شبکه در هستهٔ سیستم‌عامل، بدون رمزنگاری داخلی.',
-  'fou-gre':'انتقال GRE روی UDP برای ترافیک IPv4، بدون رمزنگاری داخلی.',
-  'gue-ipip':'انتقال IPv4 روی UDP با قالب GUE، بدون رمزنگاری داخلی.',
-  xgre:'اتصال به همتای GRE با شناسهٔ ۳۲ بیتی، بدون رمزنگاری داخلی.',
-  awg:'شبکهٔ خصوصی رمزگذاری‌شده با AmneziaWG.',
-  ipip:'انتقال بسته‌های IPv4 داخل IPv4 بدون رمزنگاری داخلی.',
-  sit:'انتقال IPv6 از مسیر IPv4، بدون رمزنگاری داخلی.',
-  ip6tnl:'انتقال بسته‌های شبکه از طریق IPv6.',
-  vxlan:'اتصال شبکه‌های لایهٔ دوم روی UDP.',
-  geneve:'کپسوله‌سازی شبکهٔ مجازی روی UDP.',
-  gretap:'عبور فریم‌های اترنت از طریق GRE.',
-  ip6gre:'انتقال GRE روی شبکهٔ IPv6.',
-  mtls:'گواهی هر دو سرور بررسی می‌شود. ابتدا پورت را تعیین و گواهی‌های عمومی را مبادله کنید.',
-  none:'رمزنگاری اضافهٔ تونل فعال نمی‌شود.',
+  tcp:'Standard stream transport. Built-in mTLS is available under Security.',
+  tcpmux:'Share TCP connections across multiple streams.',
+  udp:'Datagrams without guaranteed delivery or ordering.',
+  ws:'Carry a stream over WebSocket.',
+  wss:'WebSocket encrypted with TLS.',
+  wsmux:'Multiple streams over one WebSocket.',
+  wssmux:'Multiple streams over a TLS-protected WebSocket.',
+  kcp:'Reliable UDP transport with optional error correction.',
+  quic:'Encrypted streams over UDP.',
+  xdi:'Experimental KCP transport with error correction over ICMP.',
+  naive:'HTTPS proxy with an application-generated private certificate.',
+  xhttp:'HTTP transport with a domain name.',
+  vision:'TLS connection with a secondary website.',
+  stealth:'Built-in token-based encryption.',
+  'stealth+':'Additional processing and overhead compared with Stealth.',
+  scrap:'Encryption with HTTP-like packet formatting.',
+  sudoku:'Experimental text representation of encrypted data.',
+  ledger:'Experimental text log format.',
+  tide:'Experimental transfer across several connections.',
+  chameleon:'Experimental per-connection format.',
+  pck:'Raw packet carrier. This installer does not include PCK support.',
+  masque:'UDP over HTTP/3 with a valid certificate. Iran listens.',
+  gre:'Kernel network tunnel without built-in encryption.',
+  'fou-gre':'IPv4 over GRE and UDP without built-in encryption.',
+  'gue-ipip':'IPv4 over UDP using GUE without built-in encryption.',
+  xgre:'GRE with a 32-bit identifier and no built-in encryption.',
+  awg:'Encrypted private network using AmneziaWG.',
+  ipip:'IPv4 inside IPv4 without built-in encryption.',
+  sit:'IPv6 over IPv4 without built-in encryption.',
+  ip6tnl:'Network packets over IPv6.',
+  vxlan:'Layer 2 networks over UDP.',
+  geneve:'Virtual network encapsulation over UDP.',
+  gretap:'Ethernet frames over GRE.',
+  ip6gre:'GRE over IPv6.',
+  mtls:'Both servers verify certificates. Set the port first, then exchange public certificates.',
+  none:'No extra tunnel encryption.',
 };
 const profiles = {
-  balance:'مصرف کمتر حافظه و پردازنده برای سرور کوچک.',
-  turbo:'تعادل بین سرعت و مصرف منابع برای استفادهٔ روزمره.',
-  aggressive:'اتصال‌ها و بافرهای بیشتر با مصرف منابع بالاتر.',
-  finland:'آزمایشی برای TCP معکوس، با ۴۸ اتصال آماده در کلاینت، TCP_NODELAY روشن و ضربان هر ۱۰ ثانیه. سرعت بیشتر تضمین نمی‌شود.',
-  throughput:'اولویت با حجم انتقال است و تأخیر ممکن است نوسان کند.',
+  balance:'Lower CPU and memory use for small servers.',
+  turbo:'A balance of speed and resource use for daily use.',
+  aggressive:'More connections and larger buffers use more resources.',
+  finland:'Experimental reverse TCP profile with 48 ready client connections, TCP_NODELAY and a 10-second heartbeat. Speed gains vary.',
+  throughput:'Prioritizes throughput. Latency may fluctuate.',
 };
-const fa = text => el('div', {class:'add-fa',dir:'rtl',lang:'fa',text});
+const guideNote = text => el('div', {class:'add-fa',text});
 
 let helpID = 0;
 export function explainFields(container) {
@@ -165,7 +165,7 @@ export function explainFields(container) {
     const text = info[aliases[key] || key];
     if (!text) return;
     row.dataset.explained = key;
-    const desc = fa(text);
+    const desc = guideNote(text);
     desc.id = 'add-help-' + key.replaceAll('.', '-') + '-' + (++helpID);
     control.setAttribute('aria-describedby',desc.id);
     const label = row.querySelector('label, .tx b')?.textContent;
@@ -185,7 +185,7 @@ export function explainFields(container) {
           const local = /^(127\.|\[::1\]:)/.test(src);
           preview.append(el('div', {}, el('code', {text:src}), el('span', {text:'→'}),
             el('code', {text:dest || src.split(':').pop()}),
-            local ? el('small', {lang:'fa', text:'فقط محلی'}) : null));
+            local ? el('small', {text:'Local only'}) : null));
         }
         if (routes.length > 5) preview.append(el('small', {text:'+' + (routes.length - 5)}));
       };
@@ -198,12 +198,12 @@ export function explainFields(container) {
 export function explainMethods(grid) {
   grid.querySelectorAll('button').forEach(b => {
     const key = b.dataset.car || b.querySelector('.key2')?.textContent;
-    if (key && !b.querySelector('.add-fa')) b.append(fa(methods[key] || 'روش انتقال شبکه را در هر دو سرور یکسان انتخاب کنید.'));
+    if (key && !b.querySelector('.add-fa')) b.append(guideNote(methods[key] || 'Use the same transport on both servers.'));
   });
 }
 
 export function guideWizard(root) {
-  const toggle = el('button', {type:'button',class:'guide-toggle',lang:'fa',dir:'rtl','aria-pressed':'true',text:'راهنمای فارسی'});
+  const toggle = el('button', {type:'button',class:'guide-toggle','aria-pressed':'true',text:'Field help'});
   root.querySelector('.dh button.x').before(toggle);
   toggle.addEventListener('click', () => {
     const off = root.classList.toggle('help-off');
@@ -211,14 +211,14 @@ export function guideWizard(root) {
   });
   explainFields(root);
   const families = {
-    TCP:'برای سرویس‌هایی که به تحویل مرتب داده نیاز دارند. برای mTLS داخلی، کارت TCP را انتخاب کنید.',
-    UDP:'برای ترافیک بسته‌ای. ابتدا مطمئن شوید UDP بین دو سرور برقرار است.',
-    WebSocket:'برای ارتباط وب‌سوکتی. گزینه‌های WSS از TLS استفاده می‌کنند.',
-    HTTPS:'اتصال رمزگذاری‌شدهٔ مبتنی بر وب. نسخهٔ برنامه در دو سرور باید سازگار باشد.',
-    ICMP:'روش آزمایشی مبتنی بر پیام‌های ICMP که به دسترسی ریشه نیاز دارد.',
-    Experimental:'روش‌های آزمایشی که ممکن است بین نسخه‌ها تغییر کنند. دو سمت را هم‌نسخه نگه دارید.',
+    TCP:'For ordered streams. Choose TCP for built-in mTLS.',
+    UDP:'For datagrams. Check UDP connectivity between servers first.',
+    WebSocket:'WebSocket connections. WSS variants use TLS.',
+    HTTPS:'Encrypted web transport. Both servers need compatible versions.',
+    ICMP:'Experimental ICMP transport requiring root privileges.',
+    Experimental:'Experimental methods may change between versions. Keep both ends on the same version.',
   };
-  const familyHint = fa('');
+  const familyHint = guideNote('');
   root.querySelector('#trlist').before(familyHint);
   const showFamily = () => {
     const name = root.querySelector('[data-fn="setFam"].on b')?.textContent;
@@ -227,35 +227,33 @@ export function guideWizard(root) {
   root.addEventListener('pick', showFamily);
   showFamily();
   for (const [id, text] of Object.entries({
-    'dw-ft':'زمان‌بندی اتصال، حافظه و گزارش‌ها. برای شروع می‌توانید مقادیر پروفایل را نگه دارید.',
-    'dw-cn':'احراز هویت، مسیر اتصال و سقف مصرف منابع.',
-    'dw-pk':'تنظیمات بسته‌ها و کارت شبکهٔ حامل PCK.',
-    'dw-pck':'پارامترهای اختصاصی KCP که جای مقادیر پروفایل را می‌گیرند.',
-    'dw-sp':'گزینه‌های آزمایشی قالب و پردازش بسته‌ها.',
+    'dw-ft':'Connection timing, memory and logs. Start with the preset defaults.',
+    'dw-cn':'Authentication, routing and resource limits.',
+    'dw-pk':'PCK packet and network adapter settings.',
+    'dw-pck':'KCP parameters that override the preset.',
+    'dw-sp':'Experimental packet format and processing options.',
   })) {
     const button = root.querySelector('#' + id + ' > .h4b');
-    if (button) button.after(fa(text));
+    if (button) button.after(guideNote(text));
   }
   root.querySelectorAll('.rp2').forEach(b => {
     const key = b.querySelector('.key2')?.textContent;
-    if (profiles[key]) b.querySelector('.rp-tx').append(fa(profiles[key]));
+    if (profiles[key]) b.querySelector('.rp-tx').append(guideNote(profiles[key]));
   });
   root.querySelectorAll('#ft-encryption .sel4opt').forEach(b => {
-    if (methods[b.dataset.value]) b.append(fa(methods[b.dataset.value]));
+    if (methods[b.dataset.value]) b.append(guideNote(methods[b.dataset.value]));
   });
-  const sections = {aport:'اتصال بین دو سرور', aports:'ورودی و مقصد', 'ft-encryption':'امنیت و رمزنگاری'};
+  const sections = {aport:'Server connection', aports:'Source and destination', 'ft-encryption':'Security and encryption'};
   for (const [id,title] of Object.entries(sections)) {
     const row = root.querySelector('#' + id)?.closest('.f3');
-    if (row) row.prepend(el('div',{class:'add-section',lang:'fa',dir:'rtl',text:title}));
+    if (row) row.prepend(el('div',{class:'add-section',text:title}));
   }
-  const names = ['نوع اتصال','تنظیمات تونل','کارایی','تنظیمات پیشرفته','نتیجه'];
+  const names = ['Connection type','Tunnel settings','Performance','Advanced settings','Result'];
   const header = root.querySelector('#dlgSub');
   const update = () => {
     root.querySelector('.body5').scrollTop = 0;
     const step = root.querySelector('.step:not([hidden])');
     if (step && header) {
-      header.lang = 'fa';
-      header.dir = 'rtl';
       header.textContent = names[Number(step.dataset.s)] || '';
     }
   };
