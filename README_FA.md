@@ -4,8 +4,6 @@
 
 # بک‌پک 🎒
 
-افزونهٔ این فورک — [راهنمای TLS دوطرفه برای Reverse TCP](docs/reverse-mtls.md)
-
 <p align="center">
   <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/AminMGMT/BackPack?logo=go&label=Go"></a>
   <a href="https://github.com/AminMGMT/BackPack/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/AminMGMT/BackPack?logo=github&label=release&color=blue"></a>
@@ -44,7 +42,17 @@
 
 ---
 
+## TLS دوطرفه برای Reverse TCP
+
+در این فورک، گزینهٔ `encryption = "mtls"` فقط برای Reverse TCP ساده فعال می‌شود. روی هر دو سرور همین نسخه را اجرا کنید. در بخش **Fine Tune → Encryption** گزینهٔ **Mutual TLS 1.3** را انتخاب کنید و پیش از ذخیره، گواهی‌های عمومی را بین دو سرور مبادله کنید. تنظیمات تونل‌های فعلی بدون تغییر می‌ماند.
+
+[راهنمای پنل و خط فرمان، تبادل گواهی‌ها و مهاجرت از stunnel](docs/reverse-mtls.md)
+
+---
+
 ## نصب
+
+> اسکریپت زیر نسخهٔ منتشرشدهٔ پروژهٔ اصلی را نصب می‌کند. برای استفاده از mTLS، در لینوکس با Go نسخهٔ 1.26.12 یا جدیدتر، دستور `go build -mod=readonly -o ./backpack .` را در پوشهٔ اصلی این شاخه اجرا کنید. فایل خروجی را روی هر دو سرور نصب کنید.
 
 فقط یک دستور با کاربر root روی VPS. آرشیو ریلیز مخصوص معماری سرورت را دانلود
 می‌کند، **با چک‌سام منتشرشده تأیید می‌کند**، نصب می‌کند و خودش منو را باز می‌کند:
@@ -76,7 +84,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/AminMGMT/BackPack/main/insta
 
 | خانواده | ترنسپورت‌ها | آموزش |
 |---|---|---|
-| TCP | TCP · TCP Mux · TCP + Stealth · TCP + PCK | [TCP](tutorial/tcp.md) · [Mux](tutorial/tcp-mux.md) · [Stealth](tutorial/tcp-stealth.md) · [PCK](tutorial/tcp-pck.md) |
+| TCP | TCP · TCP Mux · TCP + Stealth · TCP + PCK · Reverse TCP + mTLS | [TCP](tutorial/tcp.md) · [Mux](tutorial/tcp-mux.md) · [Stealth](tutorial/tcp-stealth.md) · [PCK](tutorial/tcp-pck.md) · [mTLS](docs/reverse-mtls.md) |
 | UDP | UDP · UDP + KCP + FEC · UDP + QUIC | [UDP](tutorial/udp.md) · [KCP](tutorial/udp-kcp-fec.md) · [QUIC](tutorial/udp-quic.md) |
 | WebSocket | WS · WS Mux · WSS · WSS Mux | [WS](tutorial/websocket.md) · [WSS](tutorial/websocket-tls.md) |
 | HTTPS | Native · XHTTP · Vision | [HTTPS](tutorial/https.md) · [Vision](docs/vision-setup.md) |

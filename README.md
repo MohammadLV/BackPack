@@ -43,6 +43,14 @@
 
 ---
 
+## Mutual TLS 1.3 for reverse TCP
+
+This fork supports optional `encryption = "mtls"` on standalone reverse TCP only. Run this build on both hosts. In **Fine Tune → Encryption**, select **Mutual TLS 1.3** and exchange public certificates before saving. Existing tunnels keep their settings.
+
+[Panel and CLI setup, certificate exchange and migration from stunnel](docs/reverse-mtls.md)
+
+---
+
 # What's inside
 
 One binary, a terminal menu **and** a web panel. It tunnels in two directions:
@@ -53,7 +61,7 @@ builds a private IP tunnel).
 
 | Family | Transports | Guide |
 |---|---|---|
-| TCP | TCP · TCP Mux · TCP + Stealth · TCP + PCK | [TCP](tutorial/tcp.md) · [Mux](tutorial/tcp-mux.md) · [Stealth](tutorial/tcp-stealth.md) · [PCK](tutorial/tcp-pck.md) |
+| TCP | TCP · TCP Mux · TCP + Stealth · TCP + PCK · Reverse TCP + mTLS | [TCP](tutorial/tcp.md) · [Mux](tutorial/tcp-mux.md) · [Stealth](tutorial/tcp-stealth.md) · [PCK](tutorial/tcp-pck.md) · [mTLS](docs/reverse-mtls.md) |
 | UDP | UDP · UDP + KCP + FEC · UDP + QUIC | [UDP](tutorial/udp.md) · [KCP](tutorial/udp-kcp-fec.md) · [QUIC](tutorial/udp-quic.md) |
 | WebSocket | WS · WS Mux · WSS · WSS Mux | [WS](tutorial/websocket.md) · [WSS](tutorial/websocket-tls.md) |
 | HTTPS | Native · XHTTP · Vision | [HTTPS](tutorial/https.md) · [Vision](docs/vision-setup.md) |
@@ -89,6 +97,8 @@ Scrap on TCP), and TCP and TCP Mux take [Stripe](docs/speed.md).
 # Quick Start
 
 ## 1. Install
+
+> The installer below downloads an upstream release. For mTLS, build this branch on Linux with Go 1.26.12 or later using `go build -mod=readonly -o ./backpack .` from the repository root. Deploy the resulting binary on both hosts.
 
 On both servers:
 

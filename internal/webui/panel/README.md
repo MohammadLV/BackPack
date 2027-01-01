@@ -4,6 +4,8 @@ The web UI the Go binary serves at `/panel/`. It is plain ES modules and plain
 CSS — no build step, no bundler, no dependencies. What is in this directory is
 what the browser gets.
 
+For [reverse TCP with mutual TLS](../../../docs/reverse-mtls.md), `js/ui/mtls.js` handles certificate exchange in the panel. The Go handlers in `../mtls.go` manage local credentials. Private keys stay on the host.
+
 ## Where the data comes from
 
 One place: `js/api.js`. Every function in it is one route the Go server serves,

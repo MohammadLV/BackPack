@@ -43,6 +43,14 @@
 
 ---
 
+## Двусторонняя аутентификация TLS 1.3 для обратного TCP
+
+В этом форке параметр `encryption = "mtls"` доступен только для обычного TCP в режиме Reverse. Установите эту сборку на обоих узлах. В разделе **Fine Tune → Encryption** выберите **Mutual TLS 1.3** и обменяйтесь публичными сертификатами до сохранения настроек. Настройки существующих туннелей сохраняются.
+
+[Настройка через панель и CLI, обмен сертификатами и переход со stunnel](docs/reverse-mtls.md)
+
+---
+
 # Что внутри
 
 Один бинарный файл, меню в терминале **и** веб-панель. Туннель строится в двух
@@ -53,7 +61,7 @@
 
 | Семейство | Транспорты | Руководство |
 |---|---|---|
-| TCP | TCP · TCP Mux · TCP + Stealth · TCP + PCK | [TCP](tutorial/tcp.md) · [Mux](tutorial/tcp-mux.md) · [Stealth](tutorial/tcp-stealth.md) · [PCK](tutorial/tcp-pck.md) |
+| TCP | TCP · TCP Mux · TCP + Stealth · TCP + PCK · Reverse TCP + mTLS | [TCP](tutorial/tcp.md) · [Mux](tutorial/tcp-mux.md) · [Stealth](tutorial/tcp-stealth.md) · [PCK](tutorial/tcp-pck.md) · [mTLS](docs/reverse-mtls.md) |
 | UDP | UDP · UDP + KCP + FEC · UDP + QUIC | [UDP](tutorial/udp.md) · [KCP](tutorial/udp-kcp-fec.md) · [QUIC](tutorial/udp-quic.md) |
 | WebSocket | WS · WS Mux · WSS · WSS Mux | [WS](tutorial/websocket.md) · [WSS](tutorial/websocket-tls.md) |
 | HTTPS | Native · XHTTP · Vision | [HTTPS](tutorial/https.md) · [Vision](docs/vision-setup.md) |
@@ -89,6 +97,8 @@ Scrap — для TCP), а для TCP и TCP Mux — [Stripe](docs/speed.md).
 # Быстрый старт
 
 ## 1. Установка
+
+> Приведённый ниже установщик загружает релиз исходного проекта. Для mTLS соберите эту ветку в Linux с Go 1.26.12 или новее командой `go build -mod=readonly -o ./backpack .` из корня репозитория. Установите полученный файл на обоих узлах.
 
 На обоих серверах:
 

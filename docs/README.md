@@ -29,6 +29,7 @@ Reference pages: what each part of Backpack **is**, and every setting it has.
 - [Setting up Vision](vision-setup.md) — the HTTPS carrier that shows a real site's TLS
 - [Kernel tunnels](kernel-tunnels.md) — `[kernel]`: fou-gre, gue-ipip, ipip and sit, the kernel's own tunnel devices
 - [IP Spoofing](ip-spoofing.md) — the forged-source carrier, setting by setting
+- [Mutual TLS 1.3 for reverse TCP](reverse-mtls.md) — panel and CLI setup for this fork, peer trust and certificate rotation
 - [Encryption on the stream transports](encryption.md) — stealth, stealth+, scrap and splash on TCP, TCP Mux and the WebSocket ones
 - [Speed: Stripe](speed.md) — one tunnel connection over several sockets, for throttled or lossy paths
 - [Decoy site (WSS camouflage)](camouflage.md) — v2.0.0's WSS engine
@@ -82,6 +83,8 @@ Reference pages: what each part of Backpack **is**, and every setting it has.
 <div dir="rtl">
 
 ## خلاصهٔ فارسی
+
+[راه‌اندازی TLS دوطرفه برای Reverse TCP در این فورک](reverse-mtls.md) به نصب این نسخه روی هر دو سرور و تبادل گواهی‌های عمومی نیاز دارد.
 
 این پوشه **مرجع** است: هر بخش بک‌پک چیست و چه تنظیماتی دارد. اگر دنبال
 **آموزش قدم‌به‌قدم راه‌اندازی** هستی، به [`tutorial/`](../tutorial/README.md) برو.
