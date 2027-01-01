@@ -225,10 +225,87 @@ function shapeForTransport(root, settings, tunnel) {
   });
 
   /* A drawer with nothing left in it is a drawer that opens onto nothing. */
-  root.querySelectorAll('.dr2b, .drw').forEach(d => {
+  root.querySelectorAll('.dr2b, .drw, .drawer').forEach(d => {
     const rows = [...d.querySelectorAll('[name], [data-name]')];
     if (rows.length) d.hidden = !rows.some(r => !(r.closest('.f, .tg, .two > div') || r).hidden);
   });
+}
+
+function setupReverseEditor(root, settings, tunnel) {
+  const role = settings.role || tunnel?.role;
+  const server = role === 'server';
+  const field = key => root.querySelector(`input[name="${key}"]`);
+  const picker = root.querySelector('.sel[data-name="tune.encryption"]');
+  const port = field('tunnelPort');
+  const connection = root.querySelector('[data-tab="Connection"]');
+  const extra = el('details', {class:'ed-cert ed-network'},
+    el('summary', {text:server ? 'Setup link addresses' : 'Outgoing network'}));
+  const optional = server ? ['iranAddr','kharejAddr'] : ['conn.interface','conn.localAddr'];
+  for (const key of optional) extra.append(field(key).closest('.f'));
+  connection.append(extra);
+  connection.insertBefore(port.closest('.f'), connection.querySelector('.two'));
+  root.querySelector('.tabs').addEventListener('click', () => { root.querySelector('.panes').scrollTop = 0; });
+  const summary = root.querySelector('.lede');
+  const mode = el('button', { class: 'ed-mode', type: 'button', title: 'Encryption settings' });
+  const endpoint = el('b', { dir: 'ltr' });
+  summary.classList.add('ed-summary');
+  summary.replaceChildren(endpoint, mode);
+  mode.addEventListener('click', () => root.querySelector('.ed-sec').click());
+  const warn = root.querySelector('.df .note');
+  warn.textContent = 'Saving restarts this tunnel.';
+  root.querySelectorAll('[data-unwired]').forEach(n => { n.closest('.f').hidden = true; });
+  const explain = (node, text) => node.append(el('div', {class:'hint ed-help', dir:'rtl', lang:'fa', text}));
+  explain(port.closest('.f'), 'پورت ارتباط بین دو سرور است. شمارهٔ آن باید در هر دو سمت یکسان باشد.');
+  const map = field('ports');
+  const rows = el('div', {class:'ed-routes', dir:'ltr'});
+  if (server) {
+    map.closest('.f').querySelector('.hint').textContent = 'Iran → Kharej   ·   443=8080';
+    map.closest('.f').append(rows);
+    explain(map.closest('.f'), 'سمت چپ ورودی ایران و سمت راست مقصد خارج است. برای چند مسیر از ویرگول انگلیسی استفاده کنید.');
+  }
+  function render() {
+    const p = port.value.trim().split(':').pop();
+    const tr = field('transport').value;
+    endpoint.textContent = [server ? 'Iran' : 'Kharej', tr.toUpperCase(), p].filter(Boolean).join(' · ');
+    if (server) {
+      rows.replaceChildren();
+      const mappings = map.value.split(',').map(x => x.trim()).filter(Boolean);
+      for (const spec of mappings.slice(0, 8)) {
+        const [src, dst] = spec.split('=').map(x => x.trim());
+        const local = /^127\.|^\[::1\]:/.test(src);
+        rows.append(el('div', {}, el('code', {text:src}), el('span',{text:'→'}),
+          el('code',{text:dst || src.split(':').pop()}), local ? el('small',{text:'فقط محلی',lang:'fa'}) : null));
+      }
+      if (mappings.length > 8) rows.append(el('small', {text:'+' + (mappings.length - 8) + ' more'}));
+    }
+    const value = field('tune.encryption').value;
+    const mtls = value === 'mtls' && tr === 'tcp';
+    mode.textContent = mtls ? 'mTLS 1.3' : 'Security · ' + (picker.childNodes[0].textContent.trim() || 'None');
+    mode.hidden = root.querySelector('.ed-sec').hidden;
+    const hint = picker.closest('.f').querySelector('.hint');
+    hint.dir = 'rtl';
+    hint.lang = 'fa';
+    hint.classList.add('ed-help');
+    hint.textContent = mtls
+      ? 'هر دو سرور گواهی یکدیگر را بررسی می‌کنند. برای تونل فعال نیازی به ثبت دوبارهٔ گواهی نیست.'
+      : 'حالت رمزنگاری باید در هر دو سمت یکسان باشد. تغییر یک‌طرفه ارتباط را قطع می‌کند.';
+  }
+  function refresh() {
+    const tr = field('transport').value;
+    shapeForTransport(root, { ...settings, transport: tr }, tunnel);
+    for (const [tab, cls] of [['Ports','ports'], ['Carrier','carrier'], ['Security','sec']]) {
+      const pane = root.querySelector(`[data-tab="${tab}"]`);
+      root.querySelector('.ed-' + cls).hidden = !pane.querySelector('.f:not([hidden]), .tg:not([hidden])');
+    }
+    const mtls = tr === 'tcp' && field('tune.encryption').value === 'mtls';
+    showMTLS(root, picker, mtls, role);
+    render();
+  }
+  refresh();
+  root.addEventListener('change', e => {
+    if (['transport','tune.encryption'].includes(e.target.name)) refresh();
+  });
+  root.addEventListener('input', e => { if (e.target === map || e.target === port) render(); });
 }
 
 /* The choices each menu offers. Transport and preset come from the server, so
@@ -315,6 +392,7 @@ async function wireControls(root, given) {
       sw.classList.toggle('on');
       input.checked = sw.classList.contains('on');
       sw.setAttribute('aria-checked', String(input.checked));
+      input.dispatchEvent(new Event('change', { bubbles:true }));
     };
     sw.addEventListener('click', flip);
     sw.addEventListener('keydown', ev => {
@@ -335,6 +413,8 @@ async function wireControls(root, given) {
     const input = posts ? el('input', { type: 'text', name, hidden: true }) : null;
     if (input) sel.after(input);
     sel.setAttribute('role', 'combobox');
+    sel.setAttribute('aria-label', sel.closest('.f')?.querySelector('label')?.textContent || name);
+    sel.setAttribute('aria-expanded', 'false');
     sel.tabIndex = 0;
 
     const menu = el('div', { class: 'selmenu', hidden: true });
@@ -358,6 +438,7 @@ async function wireControls(root, given) {
           }
           menu.hidden = true;
           sel.classList.remove('open');
+          sel.setAttribute('aria-expanded', 'false');
           // Changing the family changes what transports there are.
           if (name === '__family') {
             const tr = root.querySelector('.sel[data-name="transport"]');
@@ -388,19 +469,24 @@ async function wireControls(root, given) {
       if (ev.target.closest('.selopt')) return;
       const open = menu.hidden;
       root.querySelectorAll('.selmenu').forEach(m => { m.hidden = true; });
-      root.querySelectorAll('.sel.open').forEach(x => x.classList.remove('open'));
+      root.querySelectorAll('.sel.open').forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); });
       menu.hidden = !open;
       sel.classList.toggle('open', open);
+      sel.setAttribute('aria-expanded', String(open));
     });
     sel.addEventListener('keydown', ev => {
-      if (ev.key === 'Escape') { menu.hidden = true; sel.classList.remove('open'); }
+      if (ev.target === sel && ['Enter',' '].includes(ev.key)) { ev.preventDefault(); sel.click(); }
+      if (ev.key === 'Escape' && !menu.hidden) {
+        ev.stopPropagation(); menu.hidden = true; sel.classList.remove('open');
+        sel.setAttribute('aria-expanded', 'false'); sel.focus();
+      }
     });
   }
 
   root.addEventListener('click', ev => {
     if (ev.target.closest('.sel')) return;
     root.querySelectorAll('.selmenu').forEach(m => { m.hidden = true; });
-    root.querySelectorAll('.sel.open').forEach(x => x.classList.remove('open'));
+    root.querySelectorAll('.sel.open').forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); });
   });
 }
 
@@ -591,7 +677,7 @@ export async function editView(ctx) {
       const ttl = root.querySelector('.dh .ttl input, .dh .ttl > div');
       if (ttl) { if ('value' in ttl) ttl.value = name; else ttl.textContent = name; }
       const sub = root.querySelector('.dh .ttl small');
-      if (sub && t) sub.textContent = kindLabel(t) + ' · ' + (t.addr || '');
+      if (sub && t) sub.textContent = [kindLabel(t), t.addr].filter(Boolean).join(' · ');
 
       let settings = {};
       let direct = false;
@@ -660,10 +746,7 @@ export async function editView(ctx) {
            family is whichever one lists this tunnel's transport. */
         selectFamilyFor(root, wireControls.opts, settings.transport);
         syncControls(root);
-        const refreshMTLS = () => showMTLS(root, root.querySelector('.sel[data-name="tune.encryption"]'),
-          root.querySelector('input[name="tune.encryption"]')?.value === 'mtls', settings.role || t?.role);
-        refreshMTLS();
-        root.addEventListener('change', refreshMTLS);
+        setupReverseEditor(root, settings, t);
         paintDescriptions(root, wireControls.opts);
         root.addEventListener('change', ev => {
           if (ev.target.name === 'transport' || ev.target.name === 'preset') paintDescriptions(root, wireControls.opts);
@@ -690,7 +773,10 @@ export async function editView(ctx) {
             const r = await api.tunnelSuggest();
             const field = b.closest('div')?.querySelector('input') ||
                           root.querySelector('[name="tunnelPort"]');
-            if (field && r.port) field.value = r.port;
+            if (field && r.port) {
+              field.value = r.port;
+              field.dispatchEvent(new Event('input', { bubbles:true }));
+            }
           } catch (e) { oops(e); }
         }));
 
@@ -700,11 +786,8 @@ export async function editView(ctx) {
          all. It now means what it was drawn to mean. */
       const save = root.querySelector('.save, [data-save], .primary');
       if (save) {
-        const enable = () => { save.disabled = false; };
+        const enable = e => { if (!e.target.closest("[data-mtls]")) save.disabled = false; };
         ['input', 'change'].forEach(ev => root.addEventListener(ev, enable));
-        root.addEventListener('click', ev => {
-          if (ev.target.closest('.sel, .sww, .selopt, .sw3, .sww2')) enable();
-        });
       }
       save?.addEventListener('click', async () => {
         const payload = direct ? { name, direct: readDirect(root) } : { name, ...read(root) };

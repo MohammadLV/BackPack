@@ -47,3 +47,23 @@
   background:color-mix(in srgb,var(--ok) 15%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
 .dlg .ed-ok::after{content:"";position:absolute;left:10px;top:7px;width:6px;height:11px;border:solid var(--ok);
   border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+.dlg .ed-summary,.dlg .ed-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dlg .ed-summary b{font-size:13px;font-weight:500;color:var(--tx2)}
+.dlg .ed-mode,.dlg .ed-cert button{border:1px solid var(--ln2);border-radius:8px;padding:8px 12px;background:var(--sunk);color:var(--tx);font:inherit;cursor:pointer}
+.dlg .ed-mode{color:var(--ac,var(--tx));max-width:58%;overflow-wrap:anywhere}
+.dlg .ed-mode:hover,.dlg .ed-cert button:hover{border-color:var(--ac,var(--ln3))}
+.dlg .ed-cert{margin-top:16px;border-block:1px solid var(--ln);font-size:13px}
+.dlg .ed-cert summary{padding:15px 0;color:var(--tx);cursor:pointer}
+.dlg .ed-cert [data-mtls]{display:grid;gap:10px;padding-bottom:14px;grid-template-columns:minmax(0,1fr)}
+.dlg .ed-cert button:disabled{opacity:.45;cursor:default}
+.dlg .ed-cert input{direction:ltr;font:12px ui-monospace,monospace;min-width:0;width:100%}
+.dlg .ed-cert [role=status]:empty{display:none}
+.dlg .ed-help,.dlg .f .ed-help{font:12px/1.95 Tahoma,sans-serif;color:var(--tx2);text-align:right}
+.dlg .ed-routes>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-block:9px;font-size:12px;color:var(--tx2)}
+.dlg .ed-routes code{overflow-wrap:anywhere}
+.dlg .ed-routes small{margin-left:auto;color:var(--wr);font-size:12px}
+.dlg [hidden]{display:none!important}
+.dlg .tabs{overflow-x:auto}
+.dlg .tabs button{flex:none;white-space:nowrap}
+.dlg .pane[data-tab=Security]{min-height:340px}

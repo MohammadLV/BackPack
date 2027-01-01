@@ -1,4 +1,4 @@
-import { el } from '../lib/dom.js';
+import { el, copyText, flashCopied } from '../lib/dom.js';
 import { tunnelMTLS } from '../api.js';
 
 // The certificate fields have no names. Save and setup links must never
@@ -19,6 +19,8 @@ export function showMTLS(root, picker, enabled, role) {
   const button = (text) => el('button', { type: 'button', class: picker.id ? 'mini3' : 'mini', text });
   const create = button('Get local certificate');
   const trust = button('Trust peer certificate');
+  const copy = button('Copy');
+  copy.addEventListener('click', async () => flashCopied(copy, await copyText(local.value)));
   const local = el('input', { readonly: true, 'aria-label': 'Local public certificate', placeholder: 'Local public certificate' });
   const peer = el('input', { autocomplete: 'off', 'aria-label': 'Peer public certificate', placeholder: 'Paste the peer public certificate' });
   const status = el('div', { class: 'hint', role: 'status' });
@@ -27,7 +29,7 @@ export function showMTLS(root, picker, enabled, role) {
   const reset = () => {
     loaded = local.value = peer.value = '';
     status.textContent = '';
-    trust.disabled = true;
+    copy.disabled = trust.disabled = true;
   };
   reset();
   const submit = async action => {
@@ -47,6 +49,7 @@ export function showMTLS(root, picker, enabled, role) {
       if (action === 'identity') {
         loaded = p;
         local.value = result.public;
+        copy.disabled = false;
         local.select();
         status.textContent = 'Copy this public certificate to the other server.';
       } else {
@@ -67,5 +70,17 @@ export function showMTLS(root, picker, enabled, role) {
   panel.disposeMTLS = () => port.removeEventListener('input', reset);
   panel.append(el('div', { class: 'hint', text: 'Exchange public certificates over a trusted channel. Keys stay on each server. Trust is saved immediately for this port.' }),
     create, local, peer, trust, status);
-  row.append(panel);
+  if (picker.dataset?.name !== 'tune.encryption') { row.append(panel); return; }
+  const fold = el('details', {class:'ed-cert'});
+  const other = role === 'server' ? 'خارج' : 'ایران';
+  const help = text => el('div', {class:'ed-help',dir:'rtl',lang:'fa',text});
+  panel.replaceChildren(
+    help('گواهی عمومی این سرور را کپی کنید و از مسیر مطمئن به سرور ' + other + ' بدهید. کلید خصوصی اینجا می‌ماند.'),
+    el('div', {class:'ed-actions'}, create, copy), local,
+    help('گواهی عمومی سرور ' + other + ' را وارد کنید. ثبت اعتماد فوری است و با لغو ویرایش برنمی‌گردد.'),
+    peer, trust, status);
+  fold.append(el('summary', {text:'Certificate exchange'}), panel);
+  row.append(fold);
+  const dispose = panel.disposeMTLS;
+  panel.disposeMTLS = () => { dispose(); fold.remove(); };
 }
