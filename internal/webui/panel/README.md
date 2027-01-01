@@ -1,5 +1,9 @@
 # The panel
 
+[LV Tunnel installation and updates](../../../docs/install.md) · [راهنمای فارسی](../../../README_FA.md) · [TODO](../../../TODO.md)
+
+The creation wizard uses `js/ui/add-guide.js` for Persian help and port previews. The pencil editor groups encryption under **Security**. Both screens share `js/ui/mtls.js`. When changing options, update the hints, the three top-level READMEs and the [mTLS guide](../../../docs/reverse-mtls.md).
+
 The web UI the Go binary serves at `/panel/`. It is plain ES modules and plain
 CSS — no build step, no bundler, no dependencies. What is in this directory is
 what the browser gets.

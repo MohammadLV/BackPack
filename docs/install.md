@@ -6,7 +6,24 @@ Install LV Tunnel on both Linux amd64 hosts as root. This build excludes PCK. Th
 bash <(curl -fsSL https://raw.githubusercontent.com/MohammadLV/BackPack/feature/reverse-tcp-mtls/install-mtls.sh)
 ```
 
-## The normal way
+## Offline LV Tunnel
+
+Copy `install-mtls.sh` and the archive named in that script from the same trusted commit. Place the archive in a local `packages/` subdirectory next to the installer. Run from that directory as root on Linux amd64 with systemd.
+
+```bash
+(
+  set -eu
+  archive=$(grep -oE 'packages/lv-[0-9a-f]+-linux-amd64.gz' install-mtls.sh)
+  tmp=$(mktemp)
+  trap 'rm -f "$tmp"' EXIT
+  gzip -dc "$archive" > "$tmp"
+  LV_LOCAL_FILE="$tmp" bash install-mtls.sh
+)
+```
+
+The installer checks the uncompressed executable against its embedded SHA-256 and validates existing tunnel files before replacing the executable. Save the backup path printed by the installer. Running tunnels keep their old executable until restarted.
+
+## Upstream installation without this fork’s mTLS option
 
 One command as root on the VPS:
 

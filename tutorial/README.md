@@ -1,5 +1,7 @@
 # Backpack tutorials
 
+[LV Tunnel installation and updates](../docs/install.md) · [راهنمای فارسی](../README_FA.md) · [TODO](../TODO.md)
+
 Step-by-step setup walkthroughs, one per transport. Each page is a complete
 session — every question the wizard asks, in the order it asks it, with the
 answer to give and the reason for it. Pick the transport you want and follow

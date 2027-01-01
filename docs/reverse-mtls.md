@@ -10,9 +10,9 @@ This fork adds `encryption = "mtls"` to standalone reverse TCP. Both ends must r
 
 ## راه‌اندازی از پنل
 
-۱. ابتدا روی هر دو سرور این نسخه را نصب کنید. برای آزمایش، یک تونل **Reverse → TCP** با پورت آزاد بسازید. در قسمت **Fine Tune → Encryption** گزینهٔ **Mutual TLS 1.3** را انتخاب کنید.
+۱. نسخهٔ فورک را روی هر دو سرور نصب کنید. در پنل ایران از **Add a tunnel** گزینهٔ **Reverse** را بزنید. در مرحلهٔ **Tunnel** خانواده و نوع انتقال را **TCP** انتخاب کنید. پورت آزاد را تعیین کنید و در **Encryption** گزینهٔ **Mutual TLS 1.3** را بزنید. برای ویرایش تونل موجود، مسیر **مداد ← Security ← Certificate exchange** را باز کنید.
 
-۲. در هر سمت **Get local certificate** را بزنید. گواهی عمومی ایران را در کادر گواهی طرف مقابل روی سرور خارج قرار دهید و برعکس. از یک مسیر مطمئن برای تبادل استفاده کنید. در هر دو سمت **Trust peer certificate** را بزنید. این کار بلافاصله اعتماد را برای آن نقش و پورت ثبت می‌کند. کلید خصوصی روی همان سرور باقی می‌ماند.
+۲. با **Get local certificate** گواهی عمومی ایران را دریافت کنید. اگر هنوز تونلی روی سرور خارج ندارید، از دستورهای **client** در بخش خط فرمان پایین استفاده کنید. گواهی عمومی هر سرور را از مسیری مطمئن به سرور دیگر بدهید. در پنل با **Trust peer certificate** یا در خط فرمان با `mtls trust` آن را ثبت کنید. ثبت اعتماد فوری است و با لغو ویرایش برنمی‌گردد.
 
 ۳. پورت تونل، توکن و حالت رمزنگاری را در دو سمت هماهنگ کنید. در سمت خارج، آدرس واقعی سرور ایران را وارد کنید. پس از ذخیره، اتصال و سرویس مقصد را آزمایش کنید. تغییر یک‌طرفه باعث قطع ارتباط می‌شود.
 
@@ -20,7 +20,9 @@ This fork adds `encryption = "mtls"` to standalone reverse TCP. Both ends must r
 
 ## Panel setup
 
-Use an authenticated admin session over HTTPS or a trusted local connection. Select **Reverse → TCP → Fine Tune → Encryption → Mutual TLS 1.3** on both hosts. Set the tunnel port before clicking **Get local certificate**. Exchange the displayed public certificates over a trusted channel. On each host paste the other certificate and click **Trust peer certificate**. Provision both sides before saving the tunnel.
+Use an authenticated admin session over HTTPS or a trusted local connection. On Iran choose **Add a tunnel → Reverse → Tunnel → TCP → Encryption → Mutual TLS 1.3**. Set the port before using **Get local certificate**. For existing tunnels open **Pencil → Security → Encryption**, then expand **Certificate exchange**.
+
+For a new remote client, use the client commands below to prepare its identity before applying the setup link. Exchange only public certificates over a trusted channel. Pin each peer with **Trust peer certificate** or `mtls trust` before starting the tunnel.
 
 The credentials are indexed by role and tunnel port. When multiple clients on one host connect to different servers, use distinct tunnel ports for distinct identities. Trust is saved immediately and cannot be overwritten by the panel. A setup link carries the mode and the normal tunnel settings, including the tunnel token. Keep it secret. It does not provision trust.
 

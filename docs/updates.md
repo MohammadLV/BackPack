@@ -1,5 +1,9 @@
 # Updates & rollback
 
+**LV Tunnel** — rerun the [fork installer](install.md) on both hosts. Keep the backup path printed on each host. The upstream updater described below may replace the fork with a binary that cannot load `encryption = "mtls"`.
+
+## Upstream release channel
+
 The **Update** menu detects a newer GitHub release and installs the prebuilt
 `backpack_linux_<arch>.tar.gz`.
 

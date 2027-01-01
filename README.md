@@ -3,7 +3,9 @@
 Unofficial reverse TCP mTLS build. Based on BackPack by Amin Mohammadi (AminMGMT)
 https://github.com/AminMGMT/BackPack
 
-## One-command installation · [راهنمای فارسی](README_FA.md)
+[فارسی](README_FA.md) · [Русский](README_RU.md) · [TODO](TODO.md)
+
+## One-command installation and updates
 
 Run as root on Linux amd64 with systemd. This build excludes PCK. Use this installer for the fork. The upstream update channel can replace it with a build without mTLS.
 
@@ -56,7 +58,16 @@ The installer backs up existing settings and restarts the active panel only. See
 
 ## Mutual TLS 1.3 for reverse TCP
 
-This fork supports optional `encryption = "mtls"` on standalone reverse TCP only. Run this build on both hosts. In **Fine Tune → Encryption**, select **Mutual TLS 1.3** and exchange public certificates before saving. Existing tunnels keep their settings.
+This fork supports `encryption = "mtls"` on standalone reverse TCP. Install it on both hosts. Updating the panel leaves running tunnels on their current configuration and executable until their next restart.
+
+| Task | Panel path |
+| --- | --- |
+| Create | **Add a tunnel → Reverse → Tunnel → TCP → Encryption → Mutual TLS 1.3** |
+| Edit | **Pencil → Security → Encryption**. Expand **Certificate exchange** to manage public certificates. |
+| Check forwarding | **Ports** on the Iran side shows the listener and destination. A loopback listener is local only. |
+| Read Persian hints | Toggle **راهنمای فارسی** in the creation wizard. |
+
+The setup link carries a secret token. Exchange public certificates separately before activating mTLS. See [completed work and open tasks](TODO.md).
 
 [Panel and CLI setup, certificate exchange and migration from stunnel](docs/reverse-mtls.md)
 
